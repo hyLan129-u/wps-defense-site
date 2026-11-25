@@ -1,0 +1,2869 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码地图 · WPS 电子作业自动评阅系统 · 答辩学习站</title>
+<meta name="description" content="按层、按文件、按调用链读源码">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20h8l5 20 5-14h6l5 14 5-20h8l-8 28h-7l-5-13-5 13h-7z' fill='white'/></svg>">
+</head>
+<body data-page="code" data-root="">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html" aria-label="回到知识地图">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text">
+      <strong>WPS 自动评阅</strong>
+      <small>答辩学习站 · 引擎 1.9.34</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅主题" title="切换深浅主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout layout--code">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <nav class="side-nav">
+      <section class="nav-group">
+        <p class="nav-label">零基础</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="index.html">
+              <span class="nav-num">起</span>
+              <span class="nav-title">一次批改的 7 步</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="start.html">
+              <span class="nav-num">认</span>
+              <span class="nav-title">先认 8 个词</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="walk.html">
+              <span class="nav-num">走</span>
+              <span class="nav-title">7 步走完一次批改</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">一次批改的生命周期</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="ch/01-overview.html">
+              <span class="nav-num">01</span>
+              <span class="nav-title">系统全貌：一次提交，怎样变成一份可复核的分数</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/02-data.html">
+              <span class="nav-num">02</span>
+              <span class="nav-title">建题、布置与数据模型：分数在批改之前就已被决定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/03-submit.html">
+              <span class="nav-num">03</span>
+              <span class="nav-title">学生提交：一次上传要过几道门</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/04-parse.html">
+              <span class="nav-num">04</span>
+              <span class="nav-title">解析：把一份 WPS 文件变成可判定的特征</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/05-points.html">
+              <span class="nav-num">05</span>
+              <span class="nav-title">评分点：把“作业要求”翻译成可执行的判定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/06-rules.html">
+              <span class="nav-num">06</span>
+              <span class="nav-title">规则判定：34 条规则，为什么能覆盖真实作业</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/07-score.html">
+              <span class="nav-num">07</span>
+              <span class="nav-title">算分：为什么权重加起来不是 100</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/08-report.html">
+              <span class="nav-num">08</span>
+              <span class="nav-title">报告、证据、复核与导出</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">深入系统</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="ch/09-stack.html">
+              <span class="nav-num">09</span>
+              <span class="nav-title">技术栈：为什么整套系统只有 Flask + SQLite</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/10-architecture.html">
+              <span class="nav-num">10</span>
+              <span class="nav-title">架构与调用链：一次请求到底经过哪些层</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/11-tradeoffs.html">
+              <span class="nav-num">11</span>
+              <span class="nav-title">设计取舍：每个“为什么”都有一笔账</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/12-risk.html">
+              <span class="nav-num">12</span>
+              <span class="nav-title">风险与边界：哪些话不能说</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">答辩训练</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="qa.html">
+              <span class="nav-num">问</span>
+              <span class="nav-title">答辩问答库</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="demo.html">
+              <span class="nav-num">演</span>
+              <span class="nav-title">8 分钟演示</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="quiz.html">
+              <span class="nav-num">测</span>
+              <span class="nav-title">自测题</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="flashcards.html">
+              <span class="nav-num">卡</span>
+              <span class="nav-title">概念闪卡</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="mock.html">
+              <span class="nav-num">模</span>
+              <span class="nav-title">模拟答辩</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <button class="nav-more" type="button" data-nav-more aria-expanded="false" aria-controls="sidebar" hidden>展开全部章节</button>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" class="side-foot-link">知识地图</a>
+      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+<div class="page-head">
+  <p class="eyebrow">第二视图 · 代码地图</p>
+  <h1>源码不是按目录读，是按请求读</h1>
+  <p class="lede">先认层，再认入口，最后跟一条调用链。下面每个文件都标了真实行数、模块职责和顶层符号；点开就能看到它在系统里的位置。所有路径与行号在构建时校验。</p>
+  <div class="code-stats">
+    <span class="stat-chip"><b>55</b> 个 Python 文件</span>
+    <span class="stat-chip"><b>18,070</b> 行</span>
+    <span class="stat-chip"><b>87</b> 个路由</span>
+    <span class="stat-chip"><b>472</b> 个测试</span>
+  </div>
+</div>
+
+<section class="home-section" style="margin-top:44px">
+  <div class="section-head">
+    <p class="eyebrow">读法</p>
+    <h2>五步定位任何一处代码</h2>
+  </div>
+  <ol class="chain">
+    <li><strong>先看请求从哪进来</strong><p><code>app/server.py</code> 是唯一控制器：路由函数只做参数解析、权限判断和模板渲染，业务动作往下传。</p></li>
+    <li><strong>再看业务入口</strong><p>批改只认 <code>app/services/grading.py</code> 的 <code>grade_submission()</code>；建题、布置、导出各有唯一 service。</p></li>
+    <li><strong>解析与判定分层</strong><p><code>app/extract/</code> 只负责把文件读成特征；<code>app/rules/</code> 只负责“特征 → 判定”，不碰数据库。</p></li>
+    <li><strong>用注册表找实现</strong><p>规则看 <code>@rule("docx.heading")</code> 的 kind，操作看 <code>OPERATION_CATALOG</code> 的 id；不要全文搜函数名。</p></li>
+    <li><strong>最后看测试怎么锁行为</strong><p><code>tests/test_*.py</code> 是“这条规则应该怎样”的可执行说明，改规则前先读对应测试。</p></li>
+  </ol>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <p class="eyebrow">按层</p>
+    <h2>六个模块，一张调用图</h2>
+    <p class="section-lede">层与层之间只通过数据结构与 service 函数连接；规则层不依赖 Flask，解析层不依赖数据库。</p>
+  </div>
+
+  <div class="layer-map" aria-label="代码分层">
+    <div class="layer-row"><span class="layer-name">app/server.py</span><span class="layer-desc">HTTP 路由 · 会话 · 模板上下文 · 87 个端点</span></div>
+    <div class="layer-row"><span class="layer-name">app/services/</span><span class="layer-desc">业务编排 · 批改唯一入口 · 题库/评分点/报告/导出</span></div>
+    <div class="layer-row"><span class="layer-name">app/rules/</span><span class="layer-desc">注册表 + 引擎 + 34 条规则 + 评分点 schema</span></div>
+    <div class="layer-row"><span class="layer-name">app/extract/</span><span class="layer-desc">OOXML 解析 · docx/xlsx → 统一特征模型</span></div>
+    <div class="layer-row"><span class="layer-name">app/web/</span><span class="layer-desc">Jinja2 模板 · 原生 JS · 服务端 SVG · 证据渲染</span></div>
+  </div>
+
+  <div class="code-tools">
+    <input class="code-filter" id="code-filter" type="search" placeholder="过滤文件：输入 grading、extract、server…" aria-label="过滤代码文件">
+    <span class="code-count" id="code-count">55 个 Python 文件</span>
+  </div>
+
+  <details class="module-group" open>
+    <summary>
+      <h2>启动与控制器</h2>
+      <span class="layer-desc">请求从这里进来</span>
+    </summary>
+    <div class="module-body">
+      <details class="file-row" data-search="app/db.py sqlite 访问层。所有表结构见 schema.sql。">
+        <summary>
+          <span class="file-path">app/db.py</span>
+          <span class="file-lines">82 行</span>
+          <span class="file-doc">SQLite 访问层。所有表结构见 schema.sql。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">connect</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">init_db</span>
+            <span class="symbol-doc">建库建表并写入演示账号（幂等）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_seed_users</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">standalone</span>
+            <span class="symbol-doc">非 Flask 场景（CLI / 测试）使用的连接。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">row_to_dict</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">rows_to_dicts</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/server.py flask 应用：教师端 / 学生端 / json api。">
+        <summary>
+          <span class="file-path">app/server.py</span>
+          <span class="file-lines">3381 行</span>
+          <span class="file-doc">Flask 应用：教师端 / 学生端 / JSON API。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_session_cookie_name</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_with_prefix</span>
+            <span class="symbol-doc">给文件名加“作业名_”前缀；已经带前缀的不重复加。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_role_blocked</span>
+            <span class="symbol-doc">分端口模式下，本端口是否不该处理该路径。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_port_hint</span>
+            <span class="symbol-doc">给「走错端口」的提示文案。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_bank_editor_catalog</span>
+            <span class="symbol-doc">建题页下拉数据：操作目录 + 默认权重 / 提示 / 可用规则。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">param_summary</span>
+            <span class="symbol-doc">把一行评分点的参数 JSON 压成一句人话，供表格里的“参数”按钮显示。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">rubric_param_issues</span>
+            <span class="symbol-doc">逐行体检评分点参数，返回 ``{评分点编号: [问题]}``。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">point_pass_rates</span>
+            <span class="symbol-doc">统计每条评分点在已批改作业里的通过率。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_bank_editor_kinds</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">create_app</span>
+            <span class="symbol-doc">创建 Flask 应用。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_subject_of_ext</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </details>
+  <details class="module-group" open>
+    <summary>
+      <h2>解析层</h2>
+      <span class="layer-desc">把 WPS 文件变成统一特征模型</span>
+    </summary>
+    <div class="module-body">
+      <details class="file-row" data-search="app/extract/__init__.py 文档特征提取层：xlsx / docx 解析，输出统一 document 特征模型。">
+        <summary>
+          <span class="file-path">app/extract/__init__.py</span>
+          <span class="file-lines">1 行</span>
+          <span class="file-doc">文档特征提取层：xlsx / docx 解析，输出统一 Document 特征模型。</span>
+        </summary>
+      </details>
+      <details class="file-row" data-search="app/extract/docx.py 纯标准库 .docx 解析器。">
+        <summary>
+          <span class="file-path">app/extract/docx.py</span>
+          <span class="file-lines">910 行</span>
+          <span class="file-doc">纯标准库 .docx 解析器。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">w</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_val</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">parse_rPr</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_local_tag</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_read_theme_fonts</span>
+            <span class="symbol-doc">读取 theme1.xml 的 major/minor 字体。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_theme_font</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_resolve_theme_fonts</span>
+            <span class="symbol-doc">把 rFonts 的 *Theme 属性解析成具体字体名；显式字体优先。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">parse_pPr</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Styles（__init__ · _load · _sid · chain · merge_rPr · merge_pPr · name_of · is_heading_style）</span>
+            <span class="symbol-doc">styles.xml 的样式表 + 文档默认格式。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_run_text</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_iter_runs</span>
+            <span class="symbol-doc">按文档顺序收集可见 run：正文、超链接、修订插入、内容控件、域。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_walk_paragraph</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_border_parts</span>
+            <span class="symbol-doc">边框元素的 (线型, 粗细sz, 颜色RRGGBB)；sz 缺省为 None（视为可见）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_cell_field_instrs</span>
+            <span class="symbol-doc">收集单元格里的域指令（把被拆成多段 instrText 的域拼回一条）。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/extract/model.py 统一文档特征模型。">
+        <summary>
+          <span class="file-path">app/extract/model.py</span>
+          <span class="file-lines">371 行</span>
+          <span class="file-doc">统一文档特征模型。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">CellStyle（as_dict）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Cell（ref · is_empty）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Sheet（cell · value · text · merge_at · region_cells · region_values · header_texts · recompute_bounds）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">XlsxDoc（sheet · sheet_names · chart_count）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Run</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Paragraph（is_heading · is_toc · level · visible_text）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">TableCell（formula · ref · end_ref · merge_ref · is_merged）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">TableBlock（cell · merge_at）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Section（paper）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">DocxDoc（section · all_header_text · all_footer_text · all_header_visible_text · all_footer_visible_text · body_paragraphs · full_text）</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/extract/ooxml.py ooxml 包的通用处理（xlsx 与 docx 共用）：解压校验、关系解析、主部件定位。">
+        <summary>
+          <span class="file-path">app/extract/ooxml.py</span>
+          <span class="file-lines">108 行</span>
+          <span class="file-doc">OOXML 包的通用处理（xlsx 与 docx 共用）：解压校验、关系解析、主部件定位。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">open_zip</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">check_bomb</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">read_xml</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">resolve</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">rels</span>
+            <span class="symbol-doc">读取部件的关系表，返回 {Id: (Type, 目标部件路径)}。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">main_part</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">find_rel</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">local</span>
+            <span class="symbol-doc">去掉命名空间，取本地名（如 &#39;{...}pPr&#39; -&gt; &#39;pPr&#39;）。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/extract/reader.py 按扩展名分发解析器。">
+        <summary>
+          <span class="file-path">app/extract/reader.py</span>
+          <span class="file-lines">35 行</span>
+          <span class="file-doc">按扩展名分发解析器。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">parse_document</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">subject_of</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/extract/refs.py 单元格/区域引用与公式工具（纯标准库）。">
+        <summary>
+          <span class="file-path">app/extract/refs.py</span>
+          <span class="file-lines">152 行</span>
+          <span class="file-doc">单元格/区域引用与公式工具（纯标准库）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">col_to_idx</span>
+            <span class="symbol-doc">A -&gt; 1, Z -&gt; 26, AA -&gt; 27.</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">idx_to_col</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">parse_ref</span>
+            <span class="symbol-doc">A1 -&gt; (row=1, col=1)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">make_ref</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">parse_range</span>
+            <span class="symbol-doc">&#39;A1&#39; -&gt; (1,1,1,1); &#39;A1:C3&#39; -&gt; (1,1,3,3)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">range_ref</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">iter_range</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">shift_formula</span>
+            <span class="symbol-doc">把公式中的相对引用整体平移 (dr, dc) 行/列；$ 锁定的部分不动。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">formula_refs</span>
+            <span class="symbol-doc">抽取公式中引用的单元格区域（不含函数名，已去掉工作表前缀）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">formula_functions</span>
+            <span class="symbol-doc">抽取公式中使用的函数名（大写，去重保序）。字符串字面量里的 &#34;SUM(&#34; 不算。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sort_key</span>
+            <span class="symbol-doc">排序键：数值（含 &#34;10分&#34; 这类数字开头文本）按数值比，其余按文本。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">is_sorted</span>
+            <span class="symbol-doc">判断序列是否有序。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/extract/xlsx.py 纯标准库 .xlsx 解析器（zipfile + elementtree）。">
+        <summary>
+          <span class="file-path">app/extract/xlsx.py</span>
+          <span class="file-lines">648 行</span>
+          <span class="file-doc">纯标准库 .xlsx 解析器（zipfile + ElementTree）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">q</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">num_fmt_kind</span>
+            <span class="symbol-doc">把数字格式归类，供规则做“百分比/货币/小数位/日期”判断。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">num_fmt_decimals</span>
+            <span class="symbol-doc">从格式代码推断小数位（&#39;0.00&#39; -&gt; 2）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_parse_shared_strings</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_color_of</span>
+            <span class="symbol-doc">返回 (rgb, theme)。rgb 取后 6 位；theme 仅在无 rgb 时给出。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">_Styles（__init__ · _load · style_for）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_text_of</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_rich_runs</span>
+            <span class="symbol-doc">内联字符串里的富文本 run（每段可有自己的字体/字号），供 font 规则逐段检查。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_numeric</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_parse_sheet</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_collect_charts</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_chart_meta</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">parse_xlsx</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </details>
+  <details class="module-group" >
+    <summary>
+      <h2>规则层</h2>
+      <span class="layer-desc">一条规则一个函数，注册即可用</span>
+    </summary>
+    <div class="module-body">
+      <details class="file-row" data-search="app/rules/__init__.py 评分规则层。">
+        <summary>
+          <span class="file-path">app/rules/__init__.py</span>
+          <span class="file-lines">1 行</span>
+          <span class="file-doc">评分规则层。</span>
+        </summary>
+      </details>
+      <details class="file-row" data-search="app/rules/catalog.py 规则目录（网页 /help/rules 与 1.6 报告共用）。">
+        <summary>
+          <span class="file-path">app/rules/catalog.py</span>
+          <span class="file-lines">324 行</span>
+          <span class="file-doc">规则目录（网页 /help/rules 与 1.6 报告共用）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grouped_catalog</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/rules/checks_docx.py wps 文字（.docx）评分规则：12 条。">
+        <summary>
+          <span class="file-path">app/rules/checks_docx.py</span>
+          <span class="file-lines">1292 行</span>
+          <span class="file-doc">WPS 文字（.docx）评分规则：12 条。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_doc</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_select</span>
+            <span class="symbol-doc">按 para 序号 / contains 文本 / style 选取段落。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_title_style</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_cn_align</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_para_evidence</span>
+            <span class="symbol-doc">段落级证据：报告里显示“第 N 段”，预览按 index 高亮。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_section_evidence</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_index</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_evidence</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_cell_evidence</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_doc_evidence</span>
+            <span class="symbol-doc">整篇级落点（1.9.25）：指向证据视图顶部的统计卡，而不是含糊的「正文」。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_toc_evidence</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_typed_toc_evidence</span>
+            <span class="symbol-doc">手打的目录条目（套了 toc 样式但不在域结果区）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_absent_evidence</span>
+            <span class="symbol-doc">目标在整篇里都不存在时的落点（1.9.29）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/rules/checks_xlsx.py wps 表格（.xlsx）评分规则：21 条。">
+        <summary>
+          <span class="file-path">app/rules/checks_xlsx.py</span>
+          <span class="file-lines">940 行</span>
+          <span class="file-doc">WPS 表格（.xlsx）评分规则：21 条。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_evidence</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sheet_evidence</span>
+            <span class="symbol-doc">工作簿/工作表级检查的落点（1.9.25）：指向工作表标题，不硬造单元格。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sheet_of</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_cols_from</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_rows_from</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_match_value</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">cell_value</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">range_filled</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">header_text</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">sorted_column</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_normalize_formula</span>
+            <span class="symbol-doc">把公式中的相对引用换成相对偏移，用于判断“是否同一公式向下填充”。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">formula</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">formula_refs_rule</span>
+            <span class="symbol-doc">公式引用的区域必须覆盖指定范围（例如合计必须覆盖 B:D 三列）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">internal_consistency</span>
+            <span class="symbol-doc">不依赖标准答案的“内部一致性校验”：合计列是否等于明细列之和。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/rules/common.py 评分规则公共工具。">
+        <summary>
+          <span class="file-path">app/rules/common.py</span>
+          <span class="file-lines">98 行</span>
+          <span class="file-doc">评分规则公共工具。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">require_xlsx</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">resolve_sheet</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">region_of</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">color_text</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">match_color</span>
+            <span class="symbol-doc">颜色比对：返回 (是否匹配, 实际描述)。主题色无法精确判定，按不匹配处理。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">as_number</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">cell_brief</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">sample_refs</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Tally（__init__ · add · total · passed · ratio · failed_labels · __bool__）</span>
+            <span class="symbol-doc">累积多条子检查，得出部分给分比例。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/rules/engine.py 评分引擎：把评分点方案（rubric）施加到统一文档特征模型上。">
+        <summary>
+          <span class="file-path">app/rules/engine.py</span>
+          <span class="file-lines">155 行</span>
+          <span class="file-doc">评分引擎：把评分点方案（Rubric）施加到统一文档特征模型上。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate_points</span>
+            <span class="symbol-doc">校验评分点方案，返回错误列表（空表示合法）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grade</span>
+            <span class="symbol-doc">执行批改，返回可直接落库/渲染的结果字典。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_run_rule</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_as_float</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/rules/registry.py 评分规则注册表。">
+        <summary>
+          <span class="file-path">app/rules/registry.py</span>
+          <span class="file-lines">116 行</span>
+          <span class="file-doc">评分规则注册表。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">rule</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">get_rule</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">all_kinds</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">CheckContext（__init__ · param · has）</span>
+            <span class="symbol-doc">规则执行上下文。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">CheckResult（__init__ · passed · failed · partial · unverifiable · as_dict）</span>
+            <span class="symbol-doc">单条规则的判定结果。ratio ∈ [0,1] 支持部分给分。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/rules/schema.py 规则参数的表单描述（schema）。">
+        <summary>
+          <span class="file-path">app/rules/schema.py</span>
+          <span class="file-lines">1416 行</span>
+          <span class="file-doc">规则参数的表单描述（schema）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_f</span>
+            <span class="symbol-doc">构造一个字段描述。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_opts</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sheet</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_region</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_tolerance</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_xlsx_forms</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">has_form</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">field_keys</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">describe</span>
+            <span class="symbol-doc">把参数压成一句人话摘要，用于日志和测试。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_display</span>
+            <span class="symbol-doc">按字段的显示单位把存储值转成人能读的文字（与服务端保存的值一致）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">schema_payload</span>
+            <span class="symbol-doc">给前端用的整体描述：规则名、能/不能判什么、字段、示例。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">schema_json</span>
+            <span class="symbol-doc">页面内嵌用的 JSON 文本；避免 ``&lt;/`` 提前闭合 script 标签。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_empty</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate_params</span>
+            <span class="symbol-doc">保存前校验一条评分点的参数，返回人话错误列表（空列表 = 通过）。</span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </details>
+  <details class="module-group" >
+    <summary>
+      <h2>业务层</h2>
+      <span class="layer-desc">批改、题库、报告、导出的编排</span>
+    </summary>
+    <div class="module-body">
+      <details class="file-row" data-search="app/services/__init__.py 业务服务层。">
+        <summary>
+          <span class="file-path">app/services/__init__.py</span>
+          <span class="file-lines">1 行</span>
+          <span class="file-doc">业务服务层。</span>
+        </summary>
+      </details>
+      <details class="file-row" data-search="app/services/attachments.py 作业附件（题目 / 答案 / 文本素材）的多文件存储。">
+        <summary>
+          <span class="file-path">app/services/attachments.py</span>
+          <span class="file-lines">139 行</span>
+          <span class="file-doc">作业附件（题目 / 答案 / 文本素材）的多文件存储。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_safe_stem</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">list_attachments</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">get_attachment</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save_attachment</span>
+            <span class="symbol-doc">保存一份附件并落库；同一作业同类同内容不重复保存。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">delete_attachment</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">copy_all</span>
+            <span class="symbol-doc">重新布置时复制题目/答案/素材；返回提示信息。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank.py 题库：题目读写、操作规格校验、覆盖矩阵。">
+        <summary>
+          <span class="file-path">app/services/bank.py</span>
+          <span class="file-lines">505 行</span>
+          <span class="file-doc">题库：题目读写、操作规格校验、覆盖矩阵。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">operation_catalog</span>
+            <span class="symbol-doc">返回操作目录；可按科目过滤。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">default_weight</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">operation_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate_operations</span>
+            <span class="symbol-doc">校验操作规格数组，返回错误列表（空表示合法）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate_item</span>
+            <span class="symbol-doc">校验题目级字段，返回错误列表（空表示合法）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">snapshot_of</span>
+            <span class="symbol-doc">题目 → 快照字典。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">snapshot_json</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">item_from_snapshot</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_assignment_field</span>
+            <span class="symbol-doc">兼容 sqlite3.Row 与 dict；缺列返回 None。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">item_for_assignment</span>
+            <span class="symbol-doc">取作业布置时的题目快照。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">export_item</span>
+            <span class="symbol-doc">题目 → 可写回 samples/题库 的 JSON（能被 load_item / seed_bank 直接读）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">load_item</span>
+            <span class="symbol-doc">从 JSON 文件读取一道题（只做结构归一化，不校验规则参数）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">normalize_item</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save_item</span>
+            <span class="symbol-doc">按 code upsert；已存在时版本号 +1。返回题目 id。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_assets.py 题库素材：参考效果图与可下载文件。">
+        <summary>
+          <span class="file-path">app/services/bank_assets.py</span>
+          <span class="file-lines">133 行</span>
+          <span class="file-doc">题库素材：参考效果图与可下载文件。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_safe</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_dir</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">kind_of</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">list_assets</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">split_assets</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">get_asset</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">asset_path</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save_asset</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">register_asset</span>
+            <span class="symbol-doc">登记一个已存在的文件（例如随样例附带的 preview.png），已登记则跳过。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">delete_asset</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_cases.py 题库错例（`samples/题库/&lt;code&gt;/injectors.json`）的读取、校验、保存与试算。">
+        <summary>
+          <span class="file-path">app/services/bank_cases.py</span>
+          <span class="file-lines">221 行</span>
+          <span class="file-doc">题库错例（`samples/题库/&lt;code&gt;/injectors.json`）的读取、校验、保存与试算。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">path_for</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">backup_dir</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">load_text</span>
+            <span class="symbol-doc">编辑框里的原文：文件不存在时给一份空骨架。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">load</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_number</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate</span>
+            <span class="symbol-doc">结构校验：返回人话错误列表，空列表表示可以保存。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save</span>
+            <span class="symbol-doc">校验后写回夹具；覆盖前先备份。写法先写临时文件再替换，避免半截文件。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">trial</span>
+            <span class="symbol-doc">逐条造出变体并跑真实评分，返回期望 / 实测差异。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_diff.py 题库版本差异：比较作业快照与当前题目，供教师决定是否升级。">
+        <summary>
+          <span class="file-path">app/services/bank_diff.py</span>
+          <span class="file-lines">128 行</span>
+          <span class="file-doc">题库版本差异：比较作业快照与当前题目，供教师决定是否升级。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_ops</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sig</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_weight</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_entry</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">diff_items</span>
+            <span class="symbol-doc">比较两份题目数据，返回按操作排序的差异列表（不含版本号本身）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">summarize</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">drift</span>
+            <span class="symbol-doc">作业快照与当前题目不一致时返回差异信息；一致或非题库作业返回 None。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_grade.py 题库批改：复用现有引擎，再按&#34;操作&#34;聚合。">
+        <summary>
+          <span class="file-path">app/services/bank_grade.py</span>
+          <span class="file-lines">230 行</span>
+          <span class="file-doc">题库批改：复用现有引擎，再按&#34;操作&#34;聚合。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_run_check</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">alternative_score</span>
+            <span class="symbol-doc">评估一条等价实现（不进 engine 权重，单独跑规则）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_review_threshold</span>
+            <span class="symbol-doc">操作级 min_coverage 优先，其次全局默认。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_op_detail</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grade_bank</span>
+            <span class="symbol-doc">题库批改：返回带操作覆盖的结果，可直接落库/渲染。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_io.py 题库 json 导入 / 导出。">
+        <summary>
+          <span class="file-path">app/services/bank_io.py</span>
+          <span class="file-lines">83 行</span>
+          <span class="file-doc">题库 JSON 导入 / 导出。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate_payload</span>
+            <span class="symbol-doc">校验一份 JSON 题目，返回 (归一化后的 item, 错误列表)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">import_payload</span>
+            <span class="symbol-doc">导入单个对象或对象数组；返回逐条结果（ok / error / code / index）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">export_all</span>
+            <span class="symbol-doc">把数据库里所有题目写成 &lt;code&gt;.json，返回写出的路径。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">import_dir</span>
+            <span class="symbol-doc">导入目录下所有 *.json；单个文件坏掉不影响其他文件。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_package.py 题库整题下载：题目要求文档 + 效果图 + 素材文件打成一个 zip。">
+        <summary>
+          <span class="file-path">app/services/bank_package.py</span>
+          <span class="file-lines">55 行</span>
+          <span class="file-doc">题库整题下载：题目要求文档 + 效果图 + 素材文件打成一个 zip。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_unique_name</span>
+            <span class="symbol-doc">同一子目录里重名时追加 _2、_3；Windows 下文件名不区分大小写，按小写判重。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">build</span>
+            <span class="symbol-doc">返回 (zip 字节, 建议下载名)。磁盘上缺失的素材文件跳过，但题目要求总会生成。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_references.py 题库标准作业：页面上的上传 / 替换 / 删除 / 主标准切换。">
+        <summary>
+          <span class="file-path">app/services/bank_references.py</span>
+          <span class="file-lines">148 行</span>
+          <span class="file-doc">题库标准作业：页面上的上传 / 替换 / 删除 / 主标准切换。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_dir</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_rel</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">reference_path</span>
+            <span class="symbol-doc">标准作业的真实文件：先按 BASE_DIR，再按 PKG_DIR（老夹具都在 PKG_DIR 下）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">list_references</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">get_reference</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save_standard</span>
+            <span class="symbol-doc">保存上传的标准作业并登记为唯一主标准；返回登记行。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">set_primary</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">delete_reference</span>
+            <span class="symbol-doc">删一条标准登记。上传件连文件一起删，题库目录里的夹具只删登记、不动仓库文件。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/bank_task_doc.py 题库作业的“题目要求”word 文件。">
+        <summary>
+          <span class="file-path">app/services/bank_task_doc.py</span>
+          <span class="file-lines">164 行</span>
+          <span class="file-doc">题库作业的“题目要求”Word 文件。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_cells</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_emit</span>
+            <span class="symbol-doc">按行写正文：`#` 开头作小标题，`| a | b |` 连续行作表格，其余作段落。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">build_task_docx</span>
+            <span class="symbol-doc">生成“题目要求”文档：标题 + 题目要求 + 文字素材 + 配套素材清单。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">task_docx_text</span>
+            <span class="symbol-doc">从 docx 字节里取出正文纯文本（只读 word/document.xml，够做一致性比对）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">material_names</span>
+            <span class="symbol-doc">题库题目的“作业素材”文件名（不含效果图），用于文档里的配套素材清单。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">ensure_task_attachment</span>
+            <span class="symbol-doc">确保作业有一份“题目要求.docx”；已有同名附件时直接复用（幂等）。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/content_grade.py 内容完成分（f3）：要点覆盖 + 内容实质 + 明显凑数 sanity。">
+        <summary>
+          <span class="file-path">app/services/content_grade.py</span>
+          <span class="file-lines">545 行</span>
+          <span class="file-doc">内容完成分（F3）：要点覆盖 + 内容实质 + 明显凑数 sanity。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grade_content</span>
+            <span class="symbol-doc">返回内容分；不适用/无素材时返回 None。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grade_empty_shell</span>
+            <span class="symbol-doc">通用空壳闸门：只判“有没有交实质内容”，不判内容正确性。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">content_status</span>
+            <span class="symbol-doc">内容状态：不接入 / 内容不足 / 内容偏少 / 已评分。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">effective_score</span>
+            <span class="symbol-doc">格式分是教学分，内容分只是闸门。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_norm</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_num</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_num_eq</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_keywords</span>
+            <span class="symbol-doc">只抽题面明确要求出现的词，不把素材细节/格式术语当内容要点。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_docx_segments</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_keyword_coverage</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_word_target</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_text_substance</span>
+            <span class="symbol-doc">正文实质分、段落结构分；不依赖素材逐句复制。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_substance</span>
+            <span class="symbol-doc">表格实质分、数字单元格数；按表格自身行数归一，不再硬套 8 行/12 个数。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_docx_substance</span>
+            <span class="symbol-doc">返回（内容实质分, 结构分, 表格数字单元格数）。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/diff_rubric.py 按学生差异生成候选评分点（p1）。">
+        <summary>
+          <span class="file-path">app/services/diff_rubric.py</span>
+          <span class="file-lines">291 行</span>
+          <span class="file-doc">按学生差异生成候选评分点（P1）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_parse_params</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_of</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_row_id_number</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_make_row</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_labels_from_item</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_existing</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_existing_texts</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">suggest_from_diff</span>
+            <span class="symbol-doc">返回 {rows, notes, summary}；rows 与“从标准作业生成”共用前端表格格式。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/docx_diff.py wps 文字结构对照：标准作业 vs 学生作业。">
+        <summary>
+          <span class="file-path">app/services/docx_diff.py</span>
+          <span class="file-lines">475 行</span>
+          <span class="file-doc">WPS 文字结构对照：标准作业 vs 学生作业。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_norm</span>
+            <span class="symbol-doc">去空白、统一全角/半角括号，便于跨 8 列/10 列布局匹配。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_norm_fill</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_find_cell</span>
+            <span class="symbol-doc">先精确匹配，再退化为包含匹配；合并区域只看锚点。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_data_like</span>
+            <span class="symbol-doc">排除学生自己填的数据：数字、编号、书名、电话、邮箱、省市地址、长句。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_structural</span>
+            <span class="symbol-doc">判断一个单元格是否值得做结构对照（排除学生自己的数据）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_merge_specs</span>
+            <span class="symbol-doc">提取标准作业的关键合并：首行整行、第一列分组、大跨度横向合并。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_merge_ok</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_effective_edges</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_outer_display</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_item</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_items</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_text_items</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_merge_items</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_fill_items</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/docx_writer.py 极简 .docx 写入器（纯标准库），用于生成演示/评测用的文字作业样例。">
+        <summary>
+          <span class="file-path">app/services/docx_writer.py</span>
+          <span class="file-lines">424 行</span>
+          <span class="file-doc">极简 .docx 写入器（纯标准库），用于生成演示/评测用的文字作业样例。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Para</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Toc</span>
+            <span class="symbol-doc">自动目录：一个真正的 TOC 域，域结果里预置目录条目。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Table</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Picture</span>
+            <span class="symbol-doc">内联图片：写进 word/media/，并生成 w:drawing。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_twips</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">DocxBuilder（__init__ · para · heading · title · table · toc · picture · _rPr · _pPr · _auto_entries · _toc_xml · _para_xml）</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/export.py 成绩导出：csv（带 bom）+ excel（时间列按文本写入，避免被挤成 ####）。">
+        <summary>
+          <span class="file-path">app/services/export.py</span>
+          <span class="file-lines">88 行</span>
+          <span class="file-doc">成绩导出：CSV（带 BOM）+ Excel（时间列按文本写入，避免被挤成 ####）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">assignment_csv</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_rows</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">assignment_xlsx</span>
+            <span class="symbol-doc">导出 Excel：提交时间按字符串写入（文本格式），不会被 WPS/Excel 识别成日期而显示成 ####。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/grading.py 批改编排：解析 → 评分 → 落库。">
+        <summary>
+          <span class="file-path">app/services/grading.py</span>
+          <span class="file-lines">341 行</span>
+          <span class="file-doc">批改编排：解析 → 评分 → 落库。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">GradingError</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grade_submission</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">grade_all</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_gate_brief</span>
+            <span class="symbol-doc">把内容闸门说明压成一行两段关键数，例如「覆盖 16% · 实质 0/100」。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">pending_reason</span>
+            <span class="symbol-doc">复核队列用的轻量摘要：这份报告为什么进复核、失败在哪儿。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">report_detail</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">apply_review</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">assignment_stats</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/legacy_convert.py 旧版 wps / office 二进制格式转换。">
+        <summary>
+          <span class="file-path">app/services/legacy_convert.py</span>
+          <span class="file-lines">162 行</span>
+          <span class="file-doc">旧版 WPS / Office 二进制格式转换。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">is_legacy</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">legacy_kind</span>
+            <span class="symbol-doc">返回 legacy 扩展名对应的作业类型（docx/xlsx）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">convert_bytes</span>
+            <span class="symbol-doc">把旧格式字节流转成 OOXML，返回 (新数据, 新扩展名)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_child_main</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/material_text.py 文字素材的纯文本化。">
+        <summary>
+          <span class="file-path">app/services/material_text.py</span>
+          <span class="file-lines">42 行</span>
+          <span class="file-doc">文字素材的纯文本化。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">flatten_line</span>
+            <span class="symbol-doc">把一行 ``a | b | c`` 变成 ``a  b  c``；不是表格行就原样返回。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">flatten</span>
+            <span class="symbol-doc">整段素材：逐行去掉竖线分隔，空行保留。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/naming.py 作业自动命名：同类型、同班级内“作业n 具体名称”，n 从 1 递增。">
+        <summary>
+          <span class="file-path">app/services/naming.py</span>
+          <span class="file-lines">145 行</span>
+          <span class="file-doc">作业自动命名：同类型、同班级内“作业N 具体名称”，N 从 1 递增。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">strip_prefix</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">next_seq</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">make_title</span>
+            <span class="symbol-doc">返回 (完整标题, 基础名称, 序号)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">safe_dir_name</span>
+            <span class="symbol-doc">把作业标题变成可读的目录名（保留中文、空格）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">unique_dir_name</span>
+            <span class="symbol-doc">生成不与已有作业目录重名的目录名：a作业1_课程通知 / _2 / _3 …</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">assignment_dir</span>
+            <span class="symbol-doc">作业的上传目录名（建作业时必须写好，缺失说明代码写错了）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">subject_group_dir</span>
+            <span class="symbol-doc">上传目录的第二层：wps文字作业 / wps表格作业 / 公共作业。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">assignment_class_name</span>
+            <span class="symbol-doc">作业所属班级名；公共作业（class_id 为 NULL）返回空串。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">upload_root</span>
+            <span class="symbol-doc">作业附件目录的根：uploads/&lt;科目组&gt;/[&lt;班级名&gt;]/&lt;作业目录名&gt;。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">upload_roots</span>
+            <span class="symbol-doc">删除作业时要清理的全部目录：班级作业一份，公共作业按学生班级分散。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/operation_rubric.py 操作规格 → 评分点。">
+        <summary>
+          <span class="file-path">app/services/operation_rubric.py</span>
+          <span class="file-lines">169 行</span>
+          <span class="file-doc">操作规格 → 评分点。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">shares_of</span>
+            <span class="symbol-doc">把 share 归一化到 1.0；未写 share 的按剩余权重均分。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_brief</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">check_label</span>
+            <span class="symbol-doc">一个 operation 展开多条检查时，给每条检查一个能区分的短描述。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_unique_desc</span>
+            <span class="symbol-doc">同一题内评分点描述不重复；重复时补序号，保证报告可区分。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">build_points</span>
+            <span class="symbol-doc">把一道题库题目转成 DSL 评分点 + 操作映射。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">build_rubric</span>
+            <span class="symbol-doc">返回可直接交给 engine.grade / rubric_service.save 的结构。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/preview.py 学生作业效果预览：wps 导出 pdf + 单线程后台队列。">
+        <summary>
+          <span class="file-path">app/services/preview.py</span>
+          <span class="file-lines">398 行</span>
+          <span class="file-doc">学生作业效果预览：WPS 导出 PDF + 单线程后台队列。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">preview_dir</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_row</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">request_preview</span>
+            <span class="symbol-doc">把提交放进预览队列；已 ready/pending 的不重复入队。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">request_for_assignment</span>
+            <span class="symbol-doc">批改/导入后，把该作业下还没有预览的已批改提交入队。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">remove_preview</span>
+            <span class="symbol-doc">重交前删旧 PDF、重置状态（文件删失败不阻塞新提交）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">safe_preview_path</span>
+            <span class="symbol-doc">只允许读 data/previews 下的文件，挡住数据库里的任意路径。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">generate</span>
+            <span class="symbol-doc">同步生成一份预览；返回是否 ready。runner 只用于测试注入。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_make_thumbnail</span>
+            <span class="symbol-doc">把 PDF 第一页渲染成 PNG；没有 pypdfium2 时静默跳过。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">ensure_thumbnail</span>
+            <span class="symbol-doc">旧 PDF 首次访问图片时补生成；失败返回 None。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_mark_error</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_wps_command</span>
+            <span class="symbol-doc">WPS 导出子进程的命令行。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_run_wps</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_ensure_worker</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_worker_loop</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/reference_rubric.py 从“标准作业 / 示例成品”反推候选评分点。">
+        <summary>
+          <span class="file-path">app/services/reference_rubric.py</span>
+          <span class="file-lines">781 行</span>
+          <span class="file-doc">从“标准作业 / 示例成品”反推候选评分点。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_row</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_dominant</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_join_params</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_text</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_data_like</span>
+            <span class="symbol-doc">排除学生自己填的数据：数字、书号、书名、电话、邮箱、省市地址、长句。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_is_option_like</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_header_rows</span>
+            <span class="symbol-doc">自动识别表头行：同一行有 ≥2 个短标签（不要求一定在第 1 行）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_structural_labels</span>
+            <span class="symbol-doc">从标准表格中自动找“固定标签/表头”，不写死任何业务词。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_table_text_ratio</span>
+            <span class="symbol-doc">表格文字占全文的比例；用于判断“表格为主”的文档。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_detect_title</span>
+            <span class="symbol-doc">取表格前字号最大的一段作为标题；字号不够大且不居中时放弃。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_norm_fill</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_significant_merges</span>
+            <span class="symbol-doc">只取对布局有意义的合并：首行整行、第一列分组、大跨度横向合并。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_effective_outer</span>
+            <span class="symbol-doc">外框线型：表格外框 + 首行/末行单元格显式覆盖。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_norm_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/rubric.py 评分点方案（rubric）的版本化存储。">
+        <summary>
+          <span class="file-path">app/services/rubric.py</span>
+          <span class="file-lines">113 行</span>
+          <span class="file-doc">评分点方案（Rubric）的版本化存储。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">RubricError（__init__）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">total_weight</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">normalize_weights</span>
+            <span class="symbol-doc">把评分点权重按比例归一到 100，返回新列表，不改调用方数据。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">latest</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">by_id</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">to_form_rows</span>
+            <span class="symbol-doc">DSL 评分点 → 前端表格行（kind 与 params 分开）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">from_form_rows</span>
+            <span class="symbol-doc">前端表格行 → DSL 评分点。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/rubric_templates.py 评分点模板（1.7 c 方案）：内置常见要求 + 老师自己存的模板。">
+        <summary>
+          <span class="file-path">app/services/rubric_templates.py</span>
+          <span class="file-lines">218 行</span>
+          <span class="file-doc">评分点模板（1.7 C 方案）：内置常见要求 + 老师自己存的模板。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_pt</span>
+            <span class="symbol-doc">一条内置评分点：desc + 权重 + 提示 + 规则参数（kind 写在 check 里）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">rows_of</span>
+            <span class="symbol-doc">把评分点转成前端表格行，并按 P1..Pn 重新编号。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_shape</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">list_builtin</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">list_user</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">list_for</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">get</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">create</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">delete</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/security.py 密码散列（仅演示用途，不引入第三方库）。">
+        <summary>
+          <span class="file-path">app/services/security.py</span>
+          <span class="file-lines">16 行</span>
+          <span class="file-doc">密码散列（仅演示用途，不引入第三方库）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">hash_password</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">verify_password</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/submission.py 提交文件校验与入库。">
+        <summary>
+          <span class="file-path">app/services/submission.py</span>
+          <span class="file-lines">214 行</span>
+          <span class="file-doc">提交文件校验与入库。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_safe</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">classify_ext</span>
+            <span class="symbol-doc">扩展名 → 作业类型（xlsx/docx），OOXML 与旧格式都支持。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">prepare_upload</span>
+            <span class="symbol-doc">统一入口：校验并（必要时）把旧格式转成 OOXML。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">validate_upload</span>
+            <span class="symbol-doc">校验并返回规范化扩展名；不合法时抛 DocumentError（message 面向用户）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_readable_name</span>
+            <span class="symbol-doc">生成可读的学生文件名：学号_姓名_作业名.docx（保留中文）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save_upload</span>
+            <span class="symbol-doc">落盘，返回 (相对路径, sha256, 字节数)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">save_attachment</span>
+            <span class="symbol-doc">保存老师上传的作业附件（题目/答案文档），返回 (相对路径, sha256, 字节数)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">delete_file</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/services/xlsx_writer.py 极简 .xlsx 写入器（纯标准库）。">
+        <summary>
+          <span class="file-path">app/services/xlsx_writer.py</span>
+          <span class="file-lines">558 行</span>
+          <span class="file-doc">极简 .xlsx 写入器（纯标准库）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_col</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_ref</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Fmt（merged）</span>
+            <span class="symbol-doc">单元格格式（不可变，便于去重）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">_Sheet（__init__ · set · put · merge · width · height · freeze_pane · add_cond_format · add_chart · _ref_col_row · _range_values · xml）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sheet_views</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_cell_xml</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">_StyleBook（__init__ · xf_index · xml）</span>
+            <span class="symbol-doc">收集并去重样式，生成 styles.xml。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_anchor_cells</span>
+            <span class="symbol-doc">&#39;F2&#39; -&gt; (5, 1)，0 基行列。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_abs_ref</span>
+            <span class="symbol-doc">&#39;A2:A6&#39; -&gt; &#39;$A$2:$A$6&#39;。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_str_ref_xml</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_num_ref_xml</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_chart_xml</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_drawing_xml</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Workbook（__init__ · add_sheet · save · to_bytes · _write）</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </details>
+  <details class="module-group" >
+    <summary>
+      <h2>展示层</h2>
+      <span class="layer-desc">Jinja2 模板、原生 JS、服务端 SVG</span>
+    </summary>
+    <div class="module-body">
+      <details class="file-row" data-search="app/web/__init__.py web 层（模板渲染、图表、证据视图）。">
+        <summary>
+          <span class="file-path">app/web/__init__.py</span>
+          <span class="file-lines">1 行</span>
+          <span class="file-doc">Web 层（模板渲染、图表、证据视图）。</span>
+        </summary>
+      </details>
+      <details class="file-row" data-search="app/web/charts.py 服务端 svg 图表（无前端图表库依赖，答辩断网可用，截图直接进论文）。">
+        <summary>
+          <span class="file-path">app/web/charts.py</span>
+          <span class="file-lines">124 行</span>
+          <span class="file-doc">服务端 SVG 图表（无前端图表库依赖，答辩断网可用，截图直接进论文）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_score_color</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">donut</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_wrap_label</span>
+            <span class="symbol-doc">按字符宽度折行（中文按 1 字宽估算），超出 max_lines 时末行加省略号。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">point_bars</span>
+            <span class="symbol-doc">每个评分点的达成度横条（左侧两行标签 + 右侧百分比）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">score_histogram</span>
+            <span class="symbol-doc">成绩分布柱状图（按 10 分一档）。</span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/web/render.py 把文档特征渲染成“证据视图”：命中评分点的位置高亮显示。">
+        <summary>
+          <span class="file-path">app/web/render.py</span>
+          <span class="file-lines">485 行</span>
+          <span class="file-doc">把文档特征渲染成“证据视图”：命中评分点的位置高亮显示。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">collect_highlights</span>
+            <span class="symbol-doc">从逐点结果的 evidence 中提取 (单元格集合, 段落序号集合)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_cell_text</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">render_sheet_html</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_paper_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_margin_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_header_footer_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">render_section_html</span>
+            <span class="symbol-doc">节设置/页眉页脚是证据视图原本的盲区，单独渲染成卡片（1.9.23）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">table_starts</span>
+            <span class="symbol-doc">表格序号（从 1 起）→ 该表第一段在 `doc.paragraphs` 里的下标。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">render_docx_html</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_freeze_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_size_label</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_body_word_count</span>
+            <span class="symbol-doc">与 `docx.word_count` 规则同口径：只数正文段落，不含表格与自动目录条目。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">render_stats_html</span>
+            <span class="symbol-doc">整篇/整簿统计卡（1.9.25）。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">render_preview</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </details>
+  <details class="module-group" >
+    <summary>
+      <h2>可选智能层</h2>
+      <span class="layer-desc">默认关闭，不参与教学打分</span>
+    </summary>
+    <div class="module-body">
+      <details class="file-row" data-search="app/ai/__init__.py 可选 ai 增强层（默认关闭，全部能力都有离线兜底）。">
+        <summary>
+          <span class="file-path">app/ai/__init__.py</span>
+          <span class="file-lines">9 行</span>
+          <span class="file-doc">可选 AI 增强层（默认关闭，全部能力都有离线兜底）。</span>
+        </summary>
+      </details>
+      <details class="file-row" data-search="app/ai/base.py 可选的大模型增强层：接口抽象 + 空实现（默认）。">
+        <summary>
+          <span class="file-path">app/ai/base.py</span>
+          <span class="file-lines">52 行</span>
+          <span class="file-doc">可选的大模型增强层：接口抽象 + 空实现（默认）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">LLMResult</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">Provider（available · complete_json · complete_text）</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">NullProvider</span>
+            <span class="symbol-doc">默认实现：所有调用立即失败，上层自动走离线逻辑。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">get_provider</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/ai/deepseek.py deepseek / openai 兼容接口的极简客户端（urllib，无第三方依赖）。">
+        <summary>
+          <span class="file-path">app/ai/deepseek.py</span>
+          <span class="file-lines">76 行</span>
+          <span class="file-doc">DeepSeek / OpenAI 兼容接口的极简客户端（urllib，无第三方依赖）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">class</span>
+            <span class="symbol-name">DeepSeekProvider（__init__ · available · _post · complete_json · complete_text）</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/ai/feedback.py 评语生成：模板兜底 + 可选 llm 润色。">
+        <summary>
+          <span class="file-path">app/ai/feedback.py</span>
+          <span class="file-lines">66 行</span>
+          <span class="file-doc">评语生成：模板兜底 + 可选 LLM 润色。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_top_problems</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">build_feedback</span>
+            <span class="symbol-doc"></span>
+          </li>
+        </ul>
+      </details>
+      <details class="file-row" data-search="app/ai/rubric_suggest.py 把老师的题目要求文本，转成可编辑的评分点草稿。">
+        <summary>
+          <span class="file-path">app/ai/rubric_suggest.py</span>
+          <span class="file-lines">407 行</span>
+          <span class="file-doc">把老师的题目要求文本，转成可编辑的评分点草稿。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sentences</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_region</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_quoted</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_sheet_of</span>
+            <span class="symbol-doc">只有出现“工作表/命名为/重命名”等语境时，才把引号内容当作工作表名。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_size_pt</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_font_name</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_xlsx_checks</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_docx_checks</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_heuristic</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_llm_suggest</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">suggest_rows</span>
+            <span class="symbol-doc">返回 {rows, notes, source}，rows 直接可喂给评分点编辑器。</span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </details>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <p class="eyebrow">按入口</p>
+    <h2>三条最该会讲的调用链</h2>
+  </div>
+  <div class="card-grid three">
+    <article class="feature-card">
+      <span class="feature-kicker">链 1 · 批改</span>
+      <h3>从点击“批改”到报告落库</h3>
+      <p><code>server.py</code> 路由 → <code>grading.grade_submission()</code> → <code>extract.parse_document()</code> → <code>bank_grade.grade_bank()</code> → <code>engine.score()</code> → <code>reports</code>/<code>point_results</code>。</p>
+      <a class="card-link" href="ch/08-report.html">看报告一章 →</a>
+    </article>
+    <article class="feature-card">
+      <span class="feature-kicker">链 2 · 判一条规则</span>
+      <h3>kind 字符串怎么变成函数</h3>
+      <p><code>point.check.kind</code> → <code>REGISTRY[kind]</code> → <code>rule(features, check, ctx)</code> → <code>CheckResult</code>。注册表在 import 时由装饰器填满，没有 switch。</p>
+      <a class="card-link" href="ch/06-rules.html">看规则一章 →</a>
+    </article>
+    <article class="feature-card">
+      <span class="feature-kicker">链 3 · 题库</span>
+      <h3>操作规格怎么变成评分点</h3>
+      <p><code>OPERATION_CATALOG[op]</code> → <code>operation_rubric.build_points()</code> → <code>OP-&lt;op&gt;-n</code> → 快照写进 assignment → 批改读快照。</p>
+      <a class="card-link" href="ch/05-points.html">看评分点一章 →</a>
+    </article>
+  </div>
+</section>
+
+<section class="home-section">
+  <details class="module-group">
+    <summary>
+      <h2>全部 87 个路由</h2>
+      <span class="layer-desc">按路径排序，行号指向 <code>app/server.py</code></span>
+    </summary>
+    <div class="routes-table table-wrap">
+      <table>
+        <thead><tr><th>方法</th><th>路径</th><th>处理函数</th><th>行</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET</code></td><td><code>/</code></td><td><code>index</code></td><td>336</td></tr>
+          <tr><td><code>GET</code></td><td><code>/account/password</code></td><td><code>account_password</code></td><td>665</td></tr>
+          <tr><td><code>POST</code></td><td><code>/account/password</code></td><td><code>account_password</code></td><td>665</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/reports/&lt;int:report_id&gt;</code></td><td><code>api_report</code></td><td>2992</td></tr>
+          <tr><td><code>GET</code></td><td><code>/attachments/&lt;int:attachment_id&gt;/download</code></td><td><code>download_attachment_file</code></td><td>2327</td></tr>
+          <tr><td><code>GET</code></td><td><code>/bank/assets/&lt;int:asset_id&gt;</code></td><td><code>bank_asset_file</code></td><td>1115</td></tr>
+          <tr><td><code>GET</code></td><td><code>/help/rules</code></td><td><code>rules_help</code></td><td>3026</td></tr>
+          <tr><td><code>GET</code></td><td><code>/login</code></td><td><code>login</code></td><td>343</td></tr>
+          <tr><td><code>POST</code></td><td><code>/login</code></td><td><code>login</code></td><td>343</td></tr>
+          <tr><td><code>GET</code></td><td><code>/logout</code></td><td><code>logout</code></td><td>363</td></tr>
+          <tr><td><code>GET</code></td><td><code>/reports/&lt;int:report_id&gt;/preview</code></td><td><code>report_preview_pdf</code></td><td>2705</td></tr>
+          <tr><td><code>POST</code></td><td><code>/reports/&lt;int:report_id&gt;/preview</code></td><td><code>request_report_preview</code></td><td>2745</td></tr>
+          <tr><td><code>GET</code></td><td><code>/reports/&lt;int:report_id&gt;/preview/image</code></td><td><code>report_preview_image</code></td><td>2731</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student</code></td><td><code>student_home</code></td><td>2854</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/assignments/&lt;int:assignment_id&gt;</code></td><td><code>student_assignment</code></td><td>2884</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/assignments/&lt;int:assignment_id&gt;/files.zip</code></td><td><code>download_student_assignment_zip</code></td><td>2929</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/downloads/&lt;subject&gt;.zip</code></td><td><code>download_student_zip</code></td><td>2499</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/reports/&lt;int:report_id&gt;</code></td><td><code>student_report</code></td><td>2986</td></tr>
+          <tr><td><code>POST</code></td><td><code>/student/submissions</code></td><td><code>student_submit</code></td><td>2942</td></tr>
+          <tr><td><code>GET</code></td><td><code>/submissions/&lt;int:submission_id&gt;/download</code></td><td><code>download_submission</code></td><td>2521</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher</code></td><td><code>teacher_home</code></td><td>399</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments</code></td><td><code>teacher_assignments</code></td><td>692</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments</code></td><td><code>create_assignment</code></td><td>758</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;</code></td><td><code>assignment_detail</code></td><td>1649</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/attachment/&lt;kind&gt;</code></td><td><code>download_attachment</code></td><td>2311</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/bank-upgrade</code></td><td><code>apply_bank_version</code></td><td>2138</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/delete</code></td><td><code>delete_assignment_confirm</code></td><td>1849</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/delete</code></td><td><code>delete_assignment</code></td><td>1865</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/download/&lt;kind&gt;.zip</code></td><td><code>download_assignment_zip</code></td><td>2428</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/export.csv</code></td><td><code>export_csv</code></td><td>2678</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/export.xlsx</code></td><td><code>export_xlsx</code></td><td>2689</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/extract-problem</code></td><td><code>extract_problem_text</code></td><td>1999</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/grade</code></td><td><code>grade_assignment</code></td><td>2537</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/import-samples</code></td><td><code>import_samples</code></td><td>2652</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/reassign</code></td><td><code>reassign_assignment</code></td><td>1787</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/reassign</code></td><td><code>reassign_assignment_submit</code></td><td>1799</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric</code></td><td><code>save_rubric</code></td><td>2039</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/from-diff</code></td><td><code>rubric_from_diff</code></td><td>2263</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/from-reference</code></td><td><code>rubric_from_reference</code></td><td>2187</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/suggest</code></td><td><code>suggest_rubric</code></td><td>2178</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates</code></td><td><code>rubric_template_list</code></td><td>2078</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates</code></td><td><code>rubric_template_save</code></td><td>2103</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates/apply</code></td><td><code>rubric_template_apply</code></td><td>2089</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload</code></td><td><code>teacher_upload</code></td><td>2588</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload-conflicts</code></td><td><code>teacher_upload_conflicts</code></td><td>2553</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload/&lt;kind&gt;</code></td><td><code>upload_assignment_files</code></td><td>1885</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/inspect-problem</code></td><td><code>inspect_problem_document</code></td><td>1634</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/attachments/&lt;int:attachment_id&gt;/delete</code></td><td><code>delete_assignment_attachment</code></td><td>1943</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank</code></td><td><code>teacher_bank</code></td><td>853</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;</code></td><td><code>teacher_bank_detail</code></td><td>881</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assets</code></td><td><code>teacher_bank_asset_upload</code></td><td>1079</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assets/&lt;int:asset_id&gt;/delete</code></td><td><code>teacher_bank_asset_delete</code></td><td>1102</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assign</code></td><td><code>teacher_bank_assign</code></td><td>1331</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/cases</code></td><td><code>teacher_bank_cases</code></td><td>948</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/cases</code></td><td><code>teacher_bank_cases</code></td><td>948</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/download.zip</code></td><td><code>teacher_bank_package</code></td><td>933</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/edit</code></td><td><code>teacher_bank_edit</code></td><td>1236</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/edit</code></td><td><code>teacher_bank_edit</code></td><td>1236</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/export.json</code></td><td><code>teacher_bank_export</code></td><td>1257</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/extract-material</code></td><td><code>teacher_bank_extract_material</code></td><td>1047</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/delete</code></td><td><code>teacher_bank_reference_delete</code></td><td>1032</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/file</code></td><td><code>teacher_bank_reference_file</code></td><td>1007</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/primary</code></td><td><code>teacher_bank_reference_primary</code></td><td>1021</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/upload</code></td><td><code>teacher_bank_reference_upload</code></td><td>988</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/status</code></td><td><code>teacher_bank_status</code></td><td>1308</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/task.docx</code></td><td><code>teacher_bank_task_docx</code></td><td>912</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/export/all.json</code></td><td><code>teacher_bank_export_all</code></td><td>1270</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/import</code></td><td><code>teacher_bank_import</code></td><td>1283</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/new</code></td><td><code>teacher_bank_new</code></td><td>1218</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/new</code></td><td><code>teacher_bank_new</code></td><td>1218</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes</code></td><td><code>teacher_class_create</code></td><td>417</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;</code></td><td><code>teacher_class_detail</code></td><td>482</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/delete</code></td><td><code>teacher_class_delete_confirm</code></td><td>437</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/delete</code></td><td><code>teacher_class_delete</code></td><td>446</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students</code></td><td><code>teacher_class_add_student</code></td><td>523</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/&lt;int:user_id&gt;/delete</code></td><td><code>teacher_student_delete</code></td><td>634</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/&lt;int:user_id&gt;/password</code></td><td><code>teacher_student_password</code></td><td>605</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/import</code></td><td><code>teacher_class_import_students</code></td><td>558</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/downloads/&lt;kind&gt;.zip</code></td><td><code>download_batch_zip</code></td><td>2454</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/reports/&lt;int:report_id&gt;</code></td><td><code>teacher_report</code></td><td>2700</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/reports/&lt;int:report_id&gt;/review</code></td><td><code>review_report</code></td><td>2758</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/reviews</code></td><td><code>review_queue</code></td><td>2780</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/reviews/return</code></td><td><code>review_return_batch</code></td><td>2809</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/rubric-templates/&lt;int:template_id&gt;/delete</code></td><td><code>rubric_template_delete</code></td><td>2129</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/students/&lt;int:user_id&gt;/class</code></td><td><code>teacher_student_assign_class</code></td><td>506</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/submissions/&lt;int:submission_id&gt;/delete</code></td><td><code>delete_submission</code></td><td>1955</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/submissions/&lt;int:submission_id&gt;/return</code></td><td><code>return_submission</code></td><td>1983</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+  </main>
+
+</div>
+
+<div class="nav-scrim" data-nav-close hidden></div>
+
+<div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal-card search-card">
+    <h2 id="search-title" class="sr-only">搜索全站</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="search-input" placeholder="搜章节、概念、代码文件或答辩题…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-hint">↑↓ 选择 · Enter 打开 · 支持中文与代码路径</p>
+  </div>
+</div>
+
+<div class="modal ref-modal" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-title" hidden>
+  <div class="modal-card ref-card">
+    <div class="ref-head">
+      <div>
+        <p class="eyebrow">源码定位</p>
+        <h2 id="ref-title">app/…</h2>
+      </div>
+      <button class="icon-btn" type="button" data-ref-close aria-label="关闭源码窗口">✕</button>
+    </div>
+    <div class="ref-body" id="ref-body"></div>
+    <div class="ref-foot">
+      <button class="btn btn-ghost" type="button" data-copy-ref>复制代码</button>
+      <span class="muted small" id="ref-meta"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭大图">✕</button>
+  <img alt="">
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

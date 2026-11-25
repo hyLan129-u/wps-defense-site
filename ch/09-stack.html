@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术栈：为什么整套系统只有 Flask + SQLite · WPS 电子作业自动评阅系统 · 答辩学习站</title>
+<meta name="description" content="这套系统的技术选择不追新，而是围绕“单机、离线、老师一个人用、结果要能解释”做减法。理解了这个约束，才能理解为什么没有 Vue、没有 ORM、没有 python-docx，甚至连前端构建链都没有。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20h8l5 20 5-14h6l5 14 5-20h8l-8 28h-7l-5-13-5 13h-7z' fill='white'/></svg>">
+</head>
+<body data-page="chapter" data-root="../">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="../index.html" aria-label="回到知识地图">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text">
+      <strong>WPS 自动评阅</strong>
+      <small>答辩学习站 · 引擎 1.9.34</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅主题" title="切换深浅主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout layout--chapter">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <nav class="side-nav">
+      <section class="nav-group">
+        <p class="nav-label">零基础</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../index.html">
+              <span class="nav-num">起</span>
+              <span class="nav-title">一次批改的 7 步</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../start.html">
+              <span class="nav-num">认</span>
+              <span class="nav-title">先认 8 个词</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../walk.html">
+              <span class="nav-num">走</span>
+              <span class="nav-title">7 步走完一次批改</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">一次批改的生命周期</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/01-overview.html">
+              <span class="nav-num">01</span>
+              <span class="nav-title">系统全貌：一次提交，怎样变成一份可复核的分数</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/02-data.html">
+              <span class="nav-num">02</span>
+              <span class="nav-title">建题、布置与数据模型：分数在批改之前就已被决定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/03-submit.html">
+              <span class="nav-num">03</span>
+              <span class="nav-title">学生提交：一次上传要过几道门</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/04-parse.html">
+              <span class="nav-num">04</span>
+              <span class="nav-title">解析：把一份 WPS 文件变成可判定的特征</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/05-points.html">
+              <span class="nav-num">05</span>
+              <span class="nav-title">评分点：把“作业要求”翻译成可执行的判定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/06-rules.html">
+              <span class="nav-num">06</span>
+              <span class="nav-title">规则判定：34 条规则，为什么能覆盖真实作业</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/07-score.html">
+              <span class="nav-num">07</span>
+              <span class="nav-title">算分：为什么权重加起来不是 100</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/08-report.html">
+              <span class="nav-num">08</span>
+              <span class="nav-title">报告、证据、复核与导出</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">深入系统</p>
+        <ul>
+          <li>
+            <a class="nav-link is-active" href="../ch/09-stack.html" aria-current="page">
+              <span class="nav-num">09</span>
+              <span class="nav-title">技术栈：为什么整套系统只有 Flask + SQLite</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/10-architecture.html">
+              <span class="nav-num">10</span>
+              <span class="nav-title">架构与调用链：一次请求到底经过哪些层</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/11-tradeoffs.html">
+              <span class="nav-num">11</span>
+              <span class="nav-title">设计取舍：每个“为什么”都有一笔账</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/12-risk.html">
+              <span class="nav-num">12</span>
+              <span class="nav-title">风险与边界：哪些话不能说</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">答辩训练</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../qa.html">
+              <span class="nav-num">问</span>
+              <span class="nav-title">答辩问答库</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../demo.html">
+              <span class="nav-num">演</span>
+              <span class="nav-title">8 分钟演示</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../quiz.html">
+              <span class="nav-num">测</span>
+              <span class="nav-title">自测题</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../flashcards.html">
+              <span class="nav-num">卡</span>
+              <span class="nav-title">概念闪卡</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../mock.html">
+              <span class="nav-num">模</span>
+              <span class="nav-title">模拟答辩</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <button class="nav-more" type="button" data-nav-more aria-expanded="false" aria-controls="sidebar" hidden>展开全部章节</button>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" class="side-foot-link">知识地图</a>
+      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+<article class="chapter" data-chapter="09">
+  <header class="chapter-head">
+    <p class="eyebrow">第 09 章 <span class="dot">·</span> 约 12 分钟</p>
+    <h1>技术栈：为什么整套系统只有 Flask + SQLite</h1>
+<p class="lede">这套系统的技术选择不追新，而是围绕“单机、离线、老师一个人用、结果要能解释”做减法。理解了这个约束，才能理解为什么没有 Vue、没有 ORM、没有 python-docx，甚至连前端构建链都没有。</p>    <div class="pitch">
+      <span class="pitch-label">一句话答辩</span>
+      <p>Python + Flask + Jinja2 服务端渲染 + SQLite 手写 SQL + 原生 JS；解析用手写 OOXML，规则引擎自研，图表服务端拼 SVG；唯一硬依赖 Flask。</p>
+    </div>
+  </header>
+
+  <div class="chapter-body prose">
+    <h2 id="一张真实的依赖图">一张真实的依赖图</h2>
+<pre><code class="language-text">run.py
+  └─ Flask / Werkzeug ── Jinja2 ── MarkupSafe
+       └─ app/server.py（82 个路由）
+            ├─ app/extract/      zipfile + xml.etree（标准库）
+            ├─ app/rules/        自研注册表 + 34 条规则
+            ├─ app/services/     业务编排 + 手写 SQL
+            ├─ app/web/          Jinja2 模板 + 原生 JS + 服务端 SVG
+            └─ sqlite3           标准库，无 ORM
+
+可选：pywin32（WPS COM 转旧格式/导 PDF）、Pillow（缩略图）
+随包：pypdfium2（vendor/，PDF 抽首屏）
+</code></pre>
+<p><code>requirements.txt</code> 的硬依赖只有一行 <code>flask&gt;=2.3</code>。<code>sqlite3</code>、<code>zipfile</code>、<code>xml.etree</code>、<code>csv</code>、<code>hashlib</code>、<code>hmac</code>、<code>http.server</code> 全部是 Python 标准库。这不是“零依赖”，但确实是“一个硬依赖”。</p>
+<h2 id="为什么不用-vue-react">为什么不用 Vue/React</h2>
+<p>系统的交互是典型的“表单 + 页面跳转”：</p>
+<ul>
+<li>老师建作业、传附件、点批改、看报告；</li>
+<li>学生登录、看作业、传文件、看分数；</li>
+<li>没有拖拽编辑器、没有实时协作、没有复杂前端状态。</li>
+</ul>
+<p>服务端渲染 + 表单 POST/Redirect/GET 足够，而且带来三个实际好处：</p>
+<ol>
+<li><strong>没有构建链</strong>：改完模板刷新就见效，答辩机不需要 Node。</li>
+<li><strong>没有前后端契约</strong>：路由直接查库、直接渲染，少一层 JSON 序列化。</li>
+<li><strong>失败模式简单</strong>：页面 500 就是服务端 500，不需要区分“接口挂了/前端崩了”。</li>
+</ol>
+<p>代价是交互不够“丝滑”：筛选、展开、计时这些仍然要原生 JS，<code>app.js</code> 2115 行就是代价。系统没有假装自己是 SPA，只在必要处用 <code>fetch</code>（全站约 6 处）。</p>
+<div class="callout note"><p class="callout-title">这不是“不会前端”</p><p><code>app/web/static/app.js</code> 2115 行、<code>app.css</code> 1429 行、21 个模板，图表还是服务端拼 SVG。选择服务端渲染是约束下的取舍，不是技术栈缺失。被问“为什么不用 Vue”时，先讲使用场景，再讲代价，最后承认“如果要做实时协作，会换”。</p>
+</div>
+
+<h2 id="为什么-sqlite-不是-mysql">为什么 SQLite，不是 MySQL</h2>
+<p>部署形态是“一台 Windows 电脑、双击 exe、老师一个人用”。SQLite 的优势正好对上：</p>
+<ul>
+<li>零安装、零服务、零账号；</li>
+<li>单文件备份，拷走 <code>data/</code> 就是全部数据；</li>
+<li>WAL 模式支持“一个写、多个读”，够一个班并发看报告；</li>
+<li>手写 SQL 让查询计划可见，不需要学 ORM 的隐式行为。</li>
+</ul>
+<p><code>app/db.py</code> 只有 82 行：</p>
+<pre><code class="language-python">conn = sqlite3.connect(str(path), timeout=30, check_same_thread=False)
+conn.row_factory = sqlite3.Row
+conn.execute(&quot;PRAGMA journal_mode=WAL&quot;)
+conn.execute(&quot;PRAGMA foreign_keys=ON&quot;)
+</code></pre>
+<p><code>check_same_thread=False</code> 是因为 Flask 每个请求可能在不同线程；连接按请求创建、请求结束关闭，不跨线程共享。WAL 让读不阻塞写；<code>foreign_keys=ON</code> 是每个连接都要开的，SQLite 默认是关的。</p>
+<figure class="code-card" data-ref="app/db.py:11-18" data-code="import config
+
+
+def connect(db_path: str | Path | None = None) -&gt; sqlite3.Connection:
+    path = Path(db_path or config.DB_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(path), timeout=30, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    conn.execute(&quot;PRAGMA journal_mode=WAL&quot;)
+    conn.execute(&quot;PRAGMA foreign_keys=ON&quot;)
+    return conn
+
+
+def init_db(db_path: str | Path | None = None, *, drop: bool = False) -&gt; None:"><div class="code-head"><span class="code-file">一个连接四行配置</span><span class="code-range">8–21</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos"> 8</span><span class="kn">import</span> <span class="nn">config</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="k">def</span> <span class="nf">connect</span><span class="p">(</span><span class="n">db_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">:</span>
+<span class="linenos">12</span>    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">db_path</span> <span class="ow">or</span> <span class="n">config</span><span class="o">.</span><span class="n">DB_PATH</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">conn</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">check_same_thread</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">conn</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Row</span>
+<span class="linenos">16</span>    <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;PRAGMA journal_mode=WAL&quot;</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;PRAGMA foreign_keys=ON&quot;</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="n">conn</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="k">def</span> <span class="nf">init_db</span><span class="p">(</span><span class="n">db_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">drop</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</pre></div>
+</div></figure>
+
+<p>没有 ORM、没有 Alembic。开发期改表就删库重建，这是明确的开发副本策略；代价是不能平滑升级，收益是少一层迁移状态。答辩时要说清“这是单机交付形态的选择，不是不会用 ORM”。</p>
+<h2 id="为什么手写-ooxml-不用-python-docx-openpyxl">为什么手写 OOXML，不用 python-docx/openpyxl</h2>
+<p>这是最容易被技术老师追问的选择。三个理由：</p>
+<ol>
+<li><strong>证据定位</strong>：报告要指到“第 3 段第 2 个 run”“Sheet1!D8”。python-docx 的对象模型不保留某些底层信息（比如 <code>w:gridSpan</code>、域代码、<code>dxf</code>），拿不到就无法生成锚点。</li>
+<li><strong>WPS 兼容</strong>：WPS 生成的 docx/xlsx 有一些非标准写法（截断的 TOC 域、<code>a:ea</code> 空的主题字体、共享公式），库会直接报错或静默丢信息；自己解析可以写兜底。</li>
+<li><strong>依赖控制</strong>：<code>zipfile + xml.etree</code> 是标准库，打包体积小，离线机器不用 pip。</li>
+</ol>
+<p>代价是工作量大：<code>app/extract/</code> 5 个文件、约 2000 行，还要自己处理样式继承、共享字符串、合并单元格、公式平移。这是这个系统真正的工程量所在。</p>
+<h2 id="前端-服务端渲染-原生-js-svg">前端：服务端渲染 + 原生 JS + SVG</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层</th>
+  <th>实现</th>
+  <th>规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>模板</td>
+  <td>Jinja2，21 个</td>
+  <td>3271 行</td>
+</tr>
+<tr>
+  <td>样式</td>
+  <td>单文件 CSS，<code>:root</code> token</td>
+  <td>1429 行</td>
+</tr>
+<tr>
+  <td>脚本</td>
+  <td>原生 JS，无框架</td>
+  <td>2115 行</td>
+</tr>
+<tr>
+  <td>图表</td>
+  <td>服务端拼 SVG（<code>app/web/charts.py</code>）</td>
+  <td>无图表库</td>
+</tr>
+<tr>
+  <td>字体/图标</td>
+  <td>系统字体 + 内联 SVG</td>
+  <td>无 CDN</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有前端构建、没有 npm、没有 CDN。所有资源随包发布，断网可用。代价是组件复用靠模板 include 和 CSS 类，不靠组件框架。</p>
+<h2 id="运行形态-双端口-单进程-共享一个库">运行形态：双端口、单进程、共享一个库</h2>
+<p><code>create_app(role)</code> 被调用两次：</p>
+<pre><code class="language-python">teacher_app = create_app(&quot;teacher&quot;)
+student_app = create_app(&quot;student&quot;)
+</code></pre>
+<p>两个 Flask app 共用同一个 <code>data/app.db</code>，只是路由前缀和 cookie 名不同。<code>run.py</code> 用 <code>make_server()</code> 起两个 WSGI server，主线程 <code>Event.wait()</code>。</p>
+<p>为什么不用一个端口加角色判断？因为“教师端/学生端”在演示时需要同时打开两个窗口，双端口让 cookie 自然分开，也避免老师误点到学生页。代价是浏览器不按端口隔离 cookie，所以服务端还要用 <code>ROLE_ONLY_PREFIXES</code> + <code>before_request</code> 做越界 404。</p>
+<figure class="code-card" data-ref="app/server.py:218-253" data-code="_ANSWER_FILENAME_RE = re.compile(r&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;)
+
+
+def create_app(role: str | None = None) -&gt; Flask:
+    &quot;&quot;&quot;创建 Flask 应用。
+
+    role 为 None 时是 1.8 那样的单端口模式（一个端口同时服务教师与学生）；
+    传 &quot;teacher&quot; / &quot;student&quot; 时进入 1.9 的分端口模式：
+    - 两个端口的 cookie 名不同（浏览器 cookie 不按端口隔离，同名会互相顶掉登录态）；
+    - 教师端口只服务 /teacher/*，学生端口只服务 /student/*，越界一律 404；
+    - 登录时校验账号角色，走错端口会提示去另一个端口。
+    &quot;&quot;&quot;
+    # 模板/静态文件用绝对路径，打包成 exe 后也能找到（资源随 _MEIPASS 一起释放）
+    web_root = config.PKG_DIR / &quot;app&quot; / &quot;web&quot;
+    app = Flask(
+        __name__,
+        template_folder=str(web_root / &quot;templates&quot;),
+        static_folder=str(web_root / &quot;static&quot;),
+    )
+    app.secret_key = config.SECRET_KEY
+    app.config[&quot;MAX_CONTENT_LENGTH&quot;] = config.MAX_UPLOAD_BYTES * 10
+    app.config[&quot;JSON_AS_ASCII&quot;] = False
+    app.config[&quot;APP_ROLE&quot;] = role or &quot;&quot;
+    app.config[&quot;SESSION_COOKIE_NAME&quot;] = _session_cookie_name(role)
+    app.config[&quot;SESSION_COOKIE_SAMESITE&quot;] = &quot;Lax&quot;
+    # 表格题的文字素材在 JSON 里用竖线分隔单元格；展示时去掉竖线、一行一条
+    app.add_template_filter(material_text.flatten, &quot;material_text&quot;)
+    # 页面与下载统一用“作业名_文件名”，避免一叠同名文件分不清
+    app.add_template_filter(lambda name, prefix: _with_prefix(prefix, name), &quot;with_prefix&quot;)
+
+    db.init_db()
+
+    # ---------------- 请求生命周期 ----------------
+    @app.before_request
+    def _open_db():
+        # 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）
+        if role and _role_blocked(role, request.path):
+            abort(404)
+        g.db = db.connect()
+
+    @app.teardown_appcontext
+    def _close_db(exc):"><div class="code-head"><span class="code-file">create_app 与角色隔离</span><span class="code-range">215–256</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">215</span><span class="n">_ANSWER_FILENAME_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;</span><span class="p">)</span>
+<span class="linenos">216</span>
+<span class="linenos">217</span>
+<span class="linenos">218</span><span class="k">def</span> <span class="nf">create_app</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span>
+<span class="linenos">219</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;创建 Flask 应用。</span>
+<span class="linenos">220</span>
+<span class="linenos">221</span><span class="sd">    role 为 None 时是 1.8 那样的单端口模式（一个端口同时服务教师与学生）；</span>
+<span class="linenos">222</span><span class="sd">    传 &quot;teacher&quot; / &quot;student&quot; 时进入 1.9 的分端口模式：</span>
+<span class="linenos">223</span><span class="sd">    - 两个端口的 cookie 名不同（浏览器 cookie 不按端口隔离，同名会互相顶掉登录态）；</span>
+<span class="linenos">224</span><span class="sd">    - 教师端口只服务 /teacher/*，学生端口只服务 /student/*，越界一律 404；</span>
+<span class="linenos">225</span><span class="sd">    - 登录时校验账号角色，走错端口会提示去另一个端口。</span>
+<span class="linenos">226</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">227</span>    <span class="c1"># 模板/静态文件用绝对路径，打包成 exe 后也能找到（资源随 _MEIPASS 一起释放）</span>
+<span class="linenos">228</span>    <span class="n">web_root</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">PKG_DIR</span> <span class="o">/</span> <span class="s2">&quot;app&quot;</span> <span class="o">/</span> <span class="s2">&quot;web&quot;</span>
+<span class="linenos">229</span>    <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span>
+<span class="linenos">230</span>        <span class="vm">__name__</span><span class="p">,</span>
+<span class="linenos">231</span>        <span class="n">template_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;templates&quot;</span><span class="p">),</span>
+<span class="linenos">232</span>        <span class="n">static_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;static&quot;</span><span class="p">),</span>
+<span class="linenos">233</span>    <span class="p">)</span>
+<span class="linenos">234</span>    <span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">SECRET_KEY</span>
+<span class="linenos">235</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;MAX_CONTENT_LENGTH&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_UPLOAD_BYTES</span> <span class="o">*</span> <span class="mi">10</span>
+<span class="linenos">236</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;JSON_AS_ASCII&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">237</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROLE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">role</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">238</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_NAME&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_session_cookie_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+<span class="linenos">239</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_SAMESITE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Lax&quot;</span>
+<span class="linenos">240</span>    <span class="c1"># 表格题的文字素材在 JSON 里用竖线分隔单元格；展示时去掉竖线、一行一条</span>
+<span class="linenos">241</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="n">material_text</span><span class="o">.</span><span class="n">flatten</span><span class="p">,</span> <span class="s2">&quot;material_text&quot;</span><span class="p">)</span>
+<span class="linenos">242</span>    <span class="c1"># 页面与下载统一用“作业名_文件名”，避免一叠同名文件分不清</span>
+<span class="linenos">243</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">name</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="n">_with_prefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="s2">&quot;with_prefix&quot;</span><span class="p">)</span>
+<span class="linenos">244</span>
+<span class="linenos">245</span>    <span class="n">db</span><span class="o">.</span><span class="n">init_db</span><span class="p">()</span>
+<span class="linenos">246</span>
+<span class="linenos">247</span>    <span class="c1"># ---------------- 请求生命周期 ----------------</span>
+<span class="linenos">248</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">before_request</span>
+<span class="linenos">249</span>    <span class="k">def</span> <span class="nf">_open_db</span><span class="p">():</span>
+<span class="linenos">250</span>        <span class="c1"># 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）</span>
+<span class="linenos">251</span>        <span class="k">if</span> <span class="n">role</span> <span class="ow">and</span> <span class="n">_role_blocked</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">):</span>
+<span class="linenos">252</span>            <span class="n">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
+<span class="linenos">253</span>        <span class="n">g</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+<span class="linenos">254</span>
+<span class="linenos">255</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">teardown_appcontext</span>
+<span class="linenos">256</span>    <span class="k">def</span> <span class="nf">_close_db</span><span class="p">(</span><span class="n">exc</span><span class="p">):</span>
+</pre></div>
+</div></figure>
+
+<h2 id="打包-pyinstaller-vendor">打包：PyInstaller + vendor</h2>
+<p><code>tools/build_exe.py</code> 把 Python 运行时、模板、静态资源、<code>vendor/pypdfium2</code> 一起打进目录。冻结态用 <code>sys.frozen or sys._MEIPASS</code> 判定；<code>BASE_DIR</code> 是 exe 所在目录，数据整目录拷贝。</p>
+<p>打包版的价值是答辩机不装 Python 也能跑；代价是路径、子进程、编码问题会被放大，所以有 <code>tools/exe_smoke.py</code> 的 7 项冒烟。</p>
+<div class="callout quote"><p class="callout-title">一句话答辩</p><p>技术栈是约束的函数：单机离线、一个老师用、结果要可解释，所以选 Flask + SQLite + 服务端渲染；手写 OOXML 是为了证据锚点和 WPS 兼容，不是重复造轮子。</p>
+</div>
+
+<div class="callout exam"><p class="callout-title">这一章最可能被问</p><p>“为什么不用现成的库？”——先讲证据锚点拿不到底层信息，再讲 WPS 非标准写法，最后讲离线打包；不要只说“自己写更可控”。“为什么不用 MySQL？”——部署形态是单机单文件，SQLite 的零运维正好匹配；承认并发上限，不吹成通用架构。</p>
+</div>
+
+<p><a class="ch-link" href="../ch/10-architecture.html">10 · 架构与调用链：一次请求到底经过哪些层</a> 技术栈讲的是“用了什么”。下一章讲“这些东西怎么串起来”：一次请求从入口到数据库，经过哪些层。</p>
+
+  </div>
+
+  <section class="inline-quiz" aria-labelledby="quiz-title">
+    <div class="section-head">
+      <p class="eyebrow">读完就验</p>
+      <h2 id="quiz-title">本章自测</h2>
+    </div>
+    <div class="quiz-card" data-quiz-id="q09-1">
+      <p class="quiz-q"><span class="q-index">1</span>这套系统的硬依赖有几个？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>只有 Flask 一个</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>Flask + SQLAlchemy + pandas</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>Vue + Flask</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>没有任何依赖</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <div class="quiz-card" data-quiz-id="q09-2">
+      <p class="quiz-q"><span class="q-index">2</span>为什么图表用服务端 SVG，而不是前端图表库？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>因为 SVG 更好看</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>因为不想引入前端构建链和 CDN，离线可用</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>因为浏览器不支持 canvas</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>因为图表是 WPS 生成的</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <p class="quiz-note">答案只在本页判定，不记录、不上传。</p>
+  </section>
+
+  <footer class="chapter-foot">
+    <a class="foot-nav prev" href="08-report.html">
+      <span>上一章</span>
+      <strong>08 · 报告、证据、复核与导出</strong>
+    </a>
+    <a class="foot-nav next" href="10-architecture.html">
+      <span>下一章</span>
+      <strong>10 · 架构与调用链：一次请求到底经过哪些层</strong>
+    </a>
+  </footer>
+</article>
+  </main>
+
+<aside class="rail" aria-label="本章导航">
+  <div class="rail-inner">
+    <div class="rail-block">
+      <p class="rail-label">本章地图</p>
+      <nav class="toc" aria-label="本章小节">
+        <a class="toc-link toc-l2" href="#一张真实的依赖图">一张真实的依赖图</a>
+        <a class="toc-link toc-l2" href="#为什么不用-vue-react">为什么不用 Vue/React</a>
+        <a class="toc-link toc-l2" href="#为什么-sqlite-不是-mysql">为什么 SQLite，不是 MySQL</a>
+        <a class="toc-link toc-l2" href="#为什么手写-ooxml-不用-python-docx-openpyxl">为什么手写 OOXML，不用 python-docx/openpyxl</a>
+        <a class="toc-link toc-l2" href="#前端-服务端渲染-原生-js-svg">前端：服务端渲染 + 原生 JS + SVG</a>
+        <a class="toc-link toc-l2" href="#运行形态-双端口-单进程-共享一个库">运行形态：双端口、单进程、共享一个库</a>
+        <a class="toc-link toc-l2" href="#打包-pyinstaller-vendor">打包：PyInstaller + vendor</a>
+      </nav>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">关键数字</p>
+      <ul class="num-list">
+<li>55 个 Python 文件</li><li>18070 行</li><li>21 个模板</li><li>1429 行 CSS</li><li>2115 行 JS</li><li>1 个硬依赖</li>      </ul>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">相关源码</p>
+      <ul class="ref-list">
+        <li><button class="ref ref-quiet" type="button" data-ref="app/db.py:11-18">app/db.py:11-18</button></li>
+        <li><button class="ref ref-quiet" type="button" data-ref="app/server.py:218-253">app/server.py:218-253</button></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="nav-scrim" data-nav-close hidden></div>
+
+<div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal-card search-card">
+    <h2 id="search-title" class="sr-only">搜索全站</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="search-input" placeholder="搜章节、概念、代码文件或答辩题…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-hint">↑↓ 选择 · Enter 打开 · 支持中文与代码路径</p>
+  </div>
+</div>
+
+<div class="modal ref-modal" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-title" hidden>
+  <div class="modal-card ref-card">
+    <div class="ref-head">
+      <div>
+        <p class="eyebrow">源码定位</p>
+        <h2 id="ref-title">app/…</h2>
+      </div>
+      <button class="icon-btn" type="button" data-ref-close aria-label="关闭源码窗口">✕</button>
+    </div>
+    <div class="ref-body" id="ref-body"></div>
+    <div class="ref-foot">
+      <button class="btn btn-ghost" type="button" data-copy-ref>复制代码</button>
+      <span class="muted small" id="ref-meta"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭大图">✕</button>
+  <img alt="">
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

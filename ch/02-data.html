@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建题、布置与数据模型：分数在批改之前就已被决定 · WPS 电子作业自动评阅系统 · 答辩学习站</title>
+<meta name="description" content="一道题不是一段文字，而是一组“可判定的操作 + 评分点 + 权重 + 快照”。这一章解释分数为什么可复现，以及它在哪一刻被冻结。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20h8l5 20 5-14h6l5 14 5-20h8l-8 28h-7l-5-13-5 13h-7z' fill='white'/></svg>">
+</head>
+<body data-page="chapter" data-root="../">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="../index.html" aria-label="回到知识地图">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text">
+      <strong>WPS 自动评阅</strong>
+      <small>答辩学习站 · 引擎 1.9.34</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅主题" title="切换深浅主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout layout--chapter">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <nav class="side-nav">
+      <section class="nav-group">
+        <p class="nav-label">零基础</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../index.html">
+              <span class="nav-num">起</span>
+              <span class="nav-title">一次批改的 7 步</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../start.html">
+              <span class="nav-num">认</span>
+              <span class="nav-title">先认 8 个词</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../walk.html">
+              <span class="nav-num">走</span>
+              <span class="nav-title">7 步走完一次批改</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">一次批改的生命周期</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/01-overview.html">
+              <span class="nav-num">01</span>
+              <span class="nav-title">系统全貌：一次提交，怎样变成一份可复核的分数</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link is-active" href="../ch/02-data.html" aria-current="page">
+              <span class="nav-num">02</span>
+              <span class="nav-title">建题、布置与数据模型：分数在批改之前就已被决定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/03-submit.html">
+              <span class="nav-num">03</span>
+              <span class="nav-title">学生提交：一次上传要过几道门</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/04-parse.html">
+              <span class="nav-num">04</span>
+              <span class="nav-title">解析：把一份 WPS 文件变成可判定的特征</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/05-points.html">
+              <span class="nav-num">05</span>
+              <span class="nav-title">评分点：把“作业要求”翻译成可执行的判定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/06-rules.html">
+              <span class="nav-num">06</span>
+              <span class="nav-title">规则判定：34 条规则，为什么能覆盖真实作业</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/07-score.html">
+              <span class="nav-num">07</span>
+              <span class="nav-title">算分：为什么权重加起来不是 100</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/08-report.html">
+              <span class="nav-num">08</span>
+              <span class="nav-title">报告、证据、复核与导出</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">深入系统</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/09-stack.html">
+              <span class="nav-num">09</span>
+              <span class="nav-title">技术栈：为什么整套系统只有 Flask + SQLite</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/10-architecture.html">
+              <span class="nav-num">10</span>
+              <span class="nav-title">架构与调用链：一次请求到底经过哪些层</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/11-tradeoffs.html">
+              <span class="nav-num">11</span>
+              <span class="nav-title">设计取舍：每个“为什么”都有一笔账</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/12-risk.html">
+              <span class="nav-num">12</span>
+              <span class="nav-title">风险与边界：哪些话不能说</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">答辩训练</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../qa.html">
+              <span class="nav-num">问</span>
+              <span class="nav-title">答辩问答库</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../demo.html">
+              <span class="nav-num">演</span>
+              <span class="nav-title">8 分钟演示</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../quiz.html">
+              <span class="nav-num">测</span>
+              <span class="nav-title">自测题</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../flashcards.html">
+              <span class="nav-num">卡</span>
+              <span class="nav-title">概念闪卡</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../mock.html">
+              <span class="nav-num">模</span>
+              <span class="nav-title">模拟答辩</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <button class="nav-more" type="button" data-nav-more aria-expanded="false" aria-controls="sidebar" hidden>展开全部章节</button>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" class="side-foot-link">知识地图</a>
+      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+<article class="chapter" data-chapter="02">
+  <header class="chapter-head">
+    <p class="eyebrow">第 02 章 <span class="dot">·</span> 约 12 分钟</p>
+    <h1>建题、布置与数据模型：分数在批改之前就已被决定</h1>
+<p class="lede">一道题不是一段文字，而是一组“可判定的操作 + 评分点 + 权重 + 快照”。这一章解释分数为什么可复现，以及它在哪一刻被冻结。</p>    <div class="pitch">
+      <span class="pitch-label">一句话答辩</span>
+      <p>题库存的是操作规格，布置时生成评分点并写快照；批改只读快照，所以改题库不会悄悄改掉已布置作业的判分。</p>
+    </div>
+  </header>
+
+  <div class="chapter-body prose">
+    <h2 id="先把-题-拆开">先把“题”拆开</h2>
+<p>一份作业在系统里有四种不同形态，混在一起讲就会乱：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>形态</th>
+  <th>存在哪</th>
+  <th>作用</th>
+  <th>会不会变</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>题库题目</td>
+  <td><code>bank_items</code> + <code>samples/题库/*.json</code></td>
+  <td>可复用的出题模板</td>
+  <td>会，教师可改</td>
+</tr>
+<tr>
+  <td>布置记录</td>
+  <td><code>assignments</code></td>
+  <td>某个班、某个时间的一次作业</td>
+  <td>定稿后基本不变</td>
+</tr>
+<tr>
+  <td>评分点方案</td>
+  <td><code>rubrics</code> + <code>points_json</code></td>
+  <td>这次作业到底按什么判、每点多重要</td>
+  <td>可多版本，取最新</td>
+</tr>
+<tr>
+  <td>判分快照</td>
+  <td><code>assignments.bank_snapshot_json</code></td>
+  <td>布置那一刻的题目与评分规格</td>
+  <td><strong>冻结</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>答辩里最容易被追问的是第四种：为什么已经有题库，还要再存一份快照？</p>
+<div class="callout quote"><p class="callout-title">一句话答辩</p><p>因为题库是“活”的，作业是“死”的。老师期中改了题库里的标准答案，不能反过来把已经发出去的作业重新判一遍；要改，就重新布置。快照让“这一次作业按什么判”成为可追溯的事实。</p>
+</div>
+
+<h2 id="14-张表-五组关系">14 张表，五组关系</h2>
+<p>打开 <code>schema.sql</code>，14 张表可以按职责分成五组。不要按字母顺序背，按数据流记。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>表</th>
+  <th>关键关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人</td>
+  <td><code>classes</code>、<code>users</code></td>
+  <td>班级 1–n 学生；<code>class_id</code> 是逻辑引用，<strong>没有外键</strong></td>
+</tr>
+<tr>
+  <td>作业</td>
+  <td><code>assignments</code>、<code>attachments</code></td>
+  <td>作业 1–n 附件；附件分题目/答案/素材</td>
+</tr>
+<tr>
+  <td>判分</td>
+  <td><code>rubrics</code>、<code>submissions</code>、<code>reports</code>、<code>point_results</code></td>
+  <td>提交 1–1 报告；报告 1–n 逐点结果</td>
+</tr>
+<tr>
+  <td>复核</td>
+  <td><code>reviews</code></td>
+  <td>报告 1–n 复核记录，只增不改</td>
+</tr>
+<tr>
+  <td>题库</td>
+  <td><code>bank_items</code>、<code>bank_references</code>、<code>bank_assets</code>、<code>rubric_templates</code></td>
+  <td>题目 1–n 标准作业/素材</td>
+</tr>
+<tr>
+  <td>审计</td>
+  <td><code>llm_calls</code></td>
+  <td>可选 LLM 调用的留痕，默认不写</td>
+</tr>
+</tbody>
+</table></div>
+<p>外键只加在“删掉父行就必须删子行”的地方：删作业级联删附件/评分方案/提交；删提交级联删报告；删报告级联删逐点结果和复核。<code>rubrics</code> 到 <code>reports</code> 的反向引用<strong>不级联</strong>——删评分方案会被报告挡住，这是有意的：已出的报告不能因为改方案而失去依据。</p>
+<div class="callout note"><p class="callout-title">为什么班级/学生关系不加外键</p><p><code>users.class_id</code>、<code>assignments.class_id</code> 是逻辑引用。历史上班级合并、学生转班时，硬外键会让“先删班级还是先删学生”变成操作顺序问题；系统选择在服务层校验，把约束留在代码里。代价是数据库本身不保证引用完整性，所以自检脚本要单独查孤儿行。</p>
+</div>
+
+<figure class="code-card" data-ref="schema.sql:23-42" data-code=");
+
+-- 作业（一次布置）
+CREATE TABLE IF NOT EXISTS assignments (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    title          TEXT NOT NULL,              -- 完整显示名：作业N 具体名称
+    base_title     TEXT NOT NULL DEFAULT &#x27;&#x27;,   -- 老师输入的原始名称（不含“作业N”前缀）
+    seq_no         INTEGER NOT NULL DEFAULT 0, -- 同类型内的序号，从 1 开始
+    subject        TEXT NOT NULL CHECK (subject IN (&#x27;xlsx&#x27;, &#x27;docx&#x27;)),  -- 表格/文字
+    description_md TEXT NOT NULL DEFAULT &#x27;&#x27;,   -- 题目要求原文
+    created_by     INTEGER REFERENCES users(id),
+    created_at     TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)),
+    due_at         TEXT,
+    -- 题库模式（1.6）：为空表示自由作业，走原有流程
+    bank_item_id   INTEGER,                    -- 题库题目 id
+    bank_version   INTEGER NOT NULL DEFAULT 0, -- 布置时锁定的题目版本
+    bank_snapshot_json TEXT,                   -- 布置时锁定的题目快照（JSON，1.7）
+    variant_json   TEXT NOT NULL DEFAULT &#x27;{}&#x27;, -- 该次布置的数据变体
+    hint_mode      TEXT NOT NULL DEFAULT &#x27;&#x27;,   -- goal / operations；空 = 用题目默认值
+    -- 班级化（1.7.3）
+    class_id       INTEGER,                    -- 所属班级；公共作业为空
+    dir_name       TEXT NOT NULL DEFAULT &#x27;&#x27;    -- 上传目录名，必填（naming.unique_dir_name 生成）；空值自检报错
+);
+
+-- 作业附件（题目 / 答案 / 素材，均支持多文件）
+CREATE TABLE IF NOT EXISTS attachments ("><div class="code-head"><span class="code-file">assignments：一次布置的完整上下文</span><span class="code-range">20–45</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">20</span><span class="p">);</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span><span class="o">--</span><span class="w"> </span><span class="n">作业</span><span class="err">（</span><span class="n">一次布置</span><span class="err">）</span>
+<span class="linenos">23</span><span class="k">CREATE</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="ow">EXISTS</span><span class="w"> </span><span class="n">assignments</span><span class="w"> </span><span class="p">(</span>
+<span class="linenos">24</span><span class="w">    </span><span class="n">id</span><span class="w">             </span><span class="k">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span><span class="p">,</span>
+<span class="linenos">25</span><span class="w">    </span><span class="n">title</span><span class="w">          </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">              </span><span class="o">--</span><span class="w"> </span><span class="n">完整显示名</span><span class="err">：</span><span class="n">作业N</span><span class="w"> </span><span class="n">具体名称</span>
+<span class="linenos">26</span><span class="w">    </span><span class="n">base_title</span><span class="w">     </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="w">   </span><span class="o">--</span><span class="w"> </span><span class="n">老师输入的原始名称</span><span class="err">（</span><span class="n">不含</span><span class="err">“</span><span class="n">作业N</span><span class="err">”</span><span class="n">前缀</span><span class="err">）</span>
+<span class="linenos">27</span><span class="w">    </span><span class="n">seq_no</span><span class="w">         </span><span class="k">INTEGER</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="n">同类型内的序号</span><span class="err">，</span><span class="n">从</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">开始</span>
+<span class="linenos">28</span><span class="w">    </span><span class="n">subject</span><span class="w">        </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">subject</span><span class="w"> </span><span class="ow">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;xlsx&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;docx&#39;</span><span class="p">)),</span><span class="w">  </span><span class="o">--</span><span class="w"> </span><span class="n">表格</span><span class="o">/</span><span class="n">文字</span>
+<span class="linenos">29</span><span class="w">    </span><span class="n">description_md</span><span class="w"> </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="w">   </span><span class="o">--</span><span class="w"> </span><span class="n">题目要求原文</span>
+<span class="linenos">30</span><span class="w">    </span><span class="n">created_by</span><span class="w">     </span><span class="k">INTEGER</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+<span class="linenos">31</span><span class="w">    </span><span class="n">created_at</span><span class="w">     </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="p">(</span><span class="nc">datetime</span><span class="p">(</span><span class="s1">&#39;now&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;localtime&#39;</span><span class="p">)),</span>
+<span class="linenos">32</span><span class="w">    </span><span class="n">due_at</span><span class="w">         </span><span class="nc">TEXT</span><span class="p">,</span>
+<span class="linenos">33</span><span class="w">    </span><span class="o">--</span><span class="w"> </span><span class="n">题库模式</span><span class="err">（</span><span class="mf">1.6</span><span class="err">）：</span><span class="n">为空表示自由作业</span><span class="err">，</span><span class="n">走原有流程</span>
+<span class="linenos">34</span><span class="w">    </span><span class="n">bank_item_id</span><span class="w">   </span><span class="k">INTEGER</span><span class="p">,</span><span class="w">                    </span><span class="o">--</span><span class="w"> </span><span class="n">题库题目</span><span class="w"> </span><span class="n">id</span>
+<span class="linenos">35</span><span class="w">    </span><span class="n">bank_version</span><span class="w">   </span><span class="k">INTEGER</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="n">布置时锁定的题目版本</span>
+<span class="linenos">36</span><span class="w">    </span><span class="n">bank_snapshot_json</span><span class="w"> </span><span class="nc">TEXT</span><span class="p">,</span><span class="w">                   </span><span class="o">--</span><span class="w"> </span><span class="n">布置时锁定的题目快照</span><span class="err">（</span><span class="n">JSON</span><span class="err">，</span><span class="mf">1.7</span><span class="err">）</span>
+<span class="linenos">37</span><span class="w">    </span><span class="n">variant_json</span><span class="w">   </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;{}&#39;</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="n">该次布置的数据变体</span>
+<span class="linenos">38</span><span class="w">    </span><span class="n">hint_mode</span><span class="w">      </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="w">   </span><span class="o">--</span><span class="w"> </span><span class="n">goal</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">operations</span><span class="err">；</span><span class="n">空</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">用题目默认值</span>
+<span class="linenos">39</span><span class="w">    </span><span class="o">--</span><span class="w"> </span><span class="n">班级化</span><span class="err">（</span><span class="mf">1.7.3</span><span class="err">）</span>
+<span class="linenos">40</span><span class="w">    </span><span class="n">class_id</span><span class="w">       </span><span class="k">INTEGER</span><span class="p">,</span><span class="w">                    </span><span class="o">--</span><span class="w"> </span><span class="n">所属班级</span><span class="err">；</span><span class="n">公共作业为空</span>
+<span class="linenos">41</span><span class="w">    </span><span class="n">dir_name</span><span class="w">       </span><span class="nc">TEXT</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w">    </span><span class="o">--</span><span class="w"> </span><span class="n">上传目录名</span><span class="err">，</span><span class="n">必填</span><span class="err">（</span><span class="n">naming</span><span class="p">.</span><span class="n">unique_dir_name</span><span class="w"> </span><span class="n">生成</span><span class="err">）；</span><span class="n">空值自检报错</span>
+<span class="linenos">42</span><span class="p">);</span>
+<span class="linenos">43</span>
+<span class="linenos">44</span><span class="o">--</span><span class="w"> </span><span class="n">作业附件</span><span class="err">（</span><span class="n">题目</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">答案</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">素材</span><span class="err">，</span><span class="n">均支持多文件</span><span class="err">）</span>
+<span class="linenos">45</span><span class="k">CREATE</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="ow">EXISTS</span><span class="w"> </span><span class="n">attachments</span><span class="w"> </span><span class="p">(</span>
+</pre></div>
+</div></figure>
+
+<h2 id="题库题目长什么样">题库题目长什么样</h2>
+<p>题库 JSON 的核心不是“标准答案文本”，而是 <code>operations</code>：把这道题拆成若干可判定的操作，每个操作挂 1–n 个 check。15 道题合计 74 个 operation、102 个 check，平均每题 4–6 个操作。</p>
+<p>一个操作大致是：</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;docx.page_setup&quot;,
+  &quot;weight&quot;: 6,
+  &quot;checks&quot;: [
+    {&quot;kind&quot;: &quot;docx.page_setup&quot;, &quot;paper&quot;: &quot;A4&quot;,
+     &quot;margin_top&quot;: 72, &quot;margin_bottom&quot;: 72,
+     &quot;margin_left&quot;: 90, &quot;margin_right&quot;: 90}
+  ]
+}
+</code></pre>
+<p>注意三个细节：</p>
+<ol>
+<li><strong>参数用磅，不用厘米。</strong> 题面写“上下 2.54cm”，JSON 写 <code>72</code>。换算在出题时完成，判分时不再猜单位。</li>
+<li><strong><code>kind</code> 是规则注册表里的字符串键。</strong> 写错不会在保存时报错，要到批改时才变成 <code>error</code>；所以出题后有 <code>tools</code> 里的校验脚本兜底。</li>
+<li><strong>权重是相对值，不必和为 100。</strong> 真实题目的操作权重和只有 28–55。算分时用“可判定权重”做分母，满分恒为 100。</li>
+</ol>
+<figure class="code-card" data-ref="app/services/bank.py:25-48" data-code="
+# 第一批 20 个操作原子：全部有现成规则支撑（见 docs / 设计文档第四节）
+# kinds 只用于校验与展示；真正执行的是题目 JSON 里 checks 的 kind。
+OPERATION_CATALOG: dict[str, dict[str, Any]] = {
+    # ---- WPS 文字 ----
+    &quot;docx.set_page&quot;: {&quot;label&quot;: &quot;设置页面&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 6,
+                      &quot;kinds&quot;: [&quot;docx.page_setup&quot;], &quot;hint&quot;: &quot;页面布局 → 页边距/纸张&quot;},
+    &quot;docx.apply_heading&quot;: {&quot;label&quot;: &quot;应用标题样式&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 8,
+                           &quot;kinds&quot;: [&quot;docx.heading&quot;], &quot;hint&quot;: &quot;开始 → 样式 → 标题 N&quot;},
+    &quot;docx.insert_toc&quot;: {&quot;label&quot;: &quot;插入自动目录&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 10,
+                        &quot;kinds&quot;: [&quot;docx.toc&quot;], &quot;hint&quot;: &quot;引用 → 目录 → 自动目录&quot;},
+    &quot;docx.set_header_footer&quot;: {&quot;label&quot;: &quot;设置页眉页脚&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 8,
+                               &quot;kinds&quot;: [&quot;docx.header_footer&quot;], &quot;hint&quot;: &quot;插入 → 页眉和页脚&quot;},
+    &quot;docx.set_body_format&quot;: {&quot;label&quot;: &quot;设置正文格式&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 10,
+                             &quot;kinds&quot;: [&quot;docx.body_format&quot;], &quot;hint&quot;: &quot;开始 → 字体/段落&quot;},
+    &quot;docx.set_title_format&quot;: {&quot;label&quot;: &quot;设置标题格式&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 10,
+                              &quot;kinds&quot;: [&quot;docx.body_format&quot;], &quot;hint&quot;: &quot;开始 → 字体/字号/居中&quot;},
+    &quot;docx.set_body_paragraph&quot;: {&quot;label&quot;: &quot;设置正文段落格式&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 8,
+                                &quot;kinds&quot;: [&quot;docx.body_format&quot;], &quot;hint&quot;: &quot;正文长段：字体/字号/对齐&quot;},
+    &quot;docx.insert_table&quot;: {&quot;label&quot;: &quot;插入表格&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 10, &quot;gate&quot;: True,
+                          &quot;kinds&quot;: [&quot;docx.table&quot;], &quot;hint&quot;: &quot;插入 → 表格&quot;},
+    &quot;docx.merge_cells&quot;: {&quot;label&quot;: &quot;合并单元格&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 12,
+                         &quot;kinds&quot;: [&quot;docx.table_layout&quot;], &quot;hint&quot;: &quot;选中单元格 → 合并&quot;},
+    &quot;docx.set_cell_fill&quot;: {&quot;label&quot;: &quot;设置单元格底纹&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 8,
+                           &quot;kinds&quot;: [&quot;docx.cell_format&quot;], &quot;hint&quot;: &quot;表格工具 → 底纹&quot;},
+    &quot;docx.set_table_border&quot;: {&quot;label&quot;: &quot;设置表格边框&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 8,
+                              &quot;kinds&quot;: [&quot;docx.table_border&quot;], &quot;hint&quot;: &quot;表格工具 → 边框&quot;},
+    &quot;docx.set_table_formula&quot;: {&quot;label&quot;: &quot;设置表格公式&quot;, &quot;subject&quot;: &quot;docx&quot;, &quot;weight&quot;: 10,
+                               &quot;kinds&quot;: [&quot;docx.table_formula&quot;],
+                               &quot;hint&quot;: &quot;表格工具 → 公式，如 =单价*数量，再更新域&quot;},"><div class="code-head"><span class="code-file">操作原子目录的前几项</span><span class="code-range">22–51</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">22</span><span class="c1"># 第一批 20 个操作原子：全部有现成规则支撑（见 docs / 设计文档第四节）</span>
+<span class="linenos">23</span><span class="c1"># kinds 只用于校验与展示；真正执行的是题目 JSON 里 checks 的 kind。</span>
+<span class="linenos">24</span><span class="n">OPERATION_CATALOG</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">25</span>    <span class="c1"># ---- WPS 文字 ----</span>
+<span class="linenos">26</span>    <span class="s2">&quot;docx.set_page&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置页面&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+<span class="linenos">27</span>                      <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.page_setup&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;页面布局 → 页边距/纸张&quot;</span><span class="p">},</span>
+<span class="linenos">28</span>    <span class="s2">&quot;docx.apply_heading&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;应用标题样式&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+<span class="linenos">29</span>                           <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.heading&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;开始 → 样式 → 标题 N&quot;</span><span class="p">},</span>
+<span class="linenos">30</span>    <span class="s2">&quot;docx.insert_toc&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;插入自动目录&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+<span class="linenos">31</span>                        <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.toc&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;引用 → 目录 → 自动目录&quot;</span><span class="p">},</span>
+<span class="linenos">32</span>    <span class="s2">&quot;docx.set_header_footer&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置页眉页脚&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+<span class="linenos">33</span>                               <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.header_footer&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;插入 → 页眉和页脚&quot;</span><span class="p">},</span>
+<span class="linenos">34</span>    <span class="s2">&quot;docx.set_body_format&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置正文格式&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+<span class="linenos">35</span>                             <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.body_format&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;开始 → 字体/段落&quot;</span><span class="p">},</span>
+<span class="linenos">36</span>    <span class="s2">&quot;docx.set_title_format&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置标题格式&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+<span class="linenos">37</span>                              <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.body_format&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;开始 → 字体/字号/居中&quot;</span><span class="p">},</span>
+<span class="linenos">38</span>    <span class="s2">&quot;docx.set_body_paragraph&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置正文段落格式&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+<span class="linenos">39</span>                                <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.body_format&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;正文长段：字体/字号/对齐&quot;</span><span class="p">},</span>
+<span class="linenos">40</span>    <span class="s2">&quot;docx.insert_table&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;插入表格&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="linenos">41</span>                          <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.table&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;插入 → 表格&quot;</span><span class="p">},</span>
+<span class="linenos">42</span>    <span class="s2">&quot;docx.merge_cells&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;合并单元格&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+<span class="linenos">43</span>                         <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.table_layout&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;选中单元格 → 合并&quot;</span><span class="p">},</span>
+<span class="linenos">44</span>    <span class="s2">&quot;docx.set_cell_fill&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置单元格底纹&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+<span class="linenos">45</span>                           <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.cell_format&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;表格工具 → 底纹&quot;</span><span class="p">},</span>
+<span class="linenos">46</span>    <span class="s2">&quot;docx.set_table_border&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置表格边框&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+<span class="linenos">47</span>                              <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.table_border&quot;</span><span class="p">],</span> <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;表格工具 → 边框&quot;</span><span class="p">},</span>
+<span class="linenos">48</span>    <span class="s2">&quot;docx.set_table_formula&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;设置表格公式&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="s2">&quot;docx&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+<span class="linenos">49</span>                               <span class="s2">&quot;kinds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;docx.table_formula&quot;</span><span class="p">],</span>
+<span class="linenos">50</span>                               <span class="s2">&quot;hint&quot;</span><span class="p">:</span> <span class="s2">&quot;表格工具 → 公式，如 =单价*数量，再更新域&quot;</span><span class="p">},</span>
+</pre></div>
+</div></figure>
+
+<h2 id="从题库到评分点-op--op---n">从题库到评分点：<code>OP-&lt;op&gt;-&lt;n&gt;</code></h2>
+<p>布置题库作业时，<code>operation_rubric.build_points()</code> 把每个 operation 展开成评分点。命名规则是 <code>OP-&lt;operation id&gt;-&lt;序号&gt;</code>，例如 <code>OP-docx.page_setup-1</code>。</p>
+<p>为什么保留点号？因为报告、证据、复核都靠这个 id 串联；如果把 <code>docx.page_setup</code> 改成 <code>docx_page_setup</code>，历史报告里的 id 就对不上了。</p>
+<p>一个 operation 下有多个 check 时，权重按 <code>share</code> 分：</p>
+<ul>
+<li>每个 check 都写了 <code>share</code>：按总和归一。</li>
+<li>只写了一部分：剩下的 <code>1 - 已写</code> 在未写的 check 间均分。</li>
+<li>一个都没写：均分。</li>
+<li>最后整体再归一到 1，保证这个 operation 的权重不会外溢。</li>
+</ul>
+<p>这套规则在 <code>operation_rubric.shares_of()</code> 里，只有二十行，但它是“同一操作内多个检查点如何分摊权重”的唯一入口。</p>
+<h2 id="评分点方案为什么要版本化">评分点方案为什么要版本化</h2>
+<p><code>rubrics</code> 表有 <code>UNIQUE(assignment_id, version)</code>。批改时取<strong>最新版本</strong>，但旧报告仍指向它当时用的 <code>rubric_id</code>。</p>
+<p>这带来两个好处：</p>
+<ul>
+<li>老师改评分点后重批，新报告用新方案，旧报告的分数和依据不会被“追溯篡改”。</li>
+<li>同一份提交可以对比“改规则前/后”的差异，差异来源是方案版本，而不是玄学。</li>
+</ul>
+<p>代价是 <code>rubrics</code> 只增不删，表会慢慢变大。对教学规模（几十个班、几百份提交）来说，这个成本可以接受。</p>
+<h2 id="文件路径-数据库只存相对路径">文件路径：数据库只存相对路径</h2>
+<p><code>assignments.dir_name</code> 是目录名的唯一来源，形如 <code>a成绩统计</code>。上传根目录由 <code>naming.upload_root()</code> 计算：</p>
+<pre><code class="language-text">data/uploads/&lt;科目组&gt;/&lt;班级&gt;/&lt;dir_name&gt;/{题目,答案,文本素材,学生作业}/
+</code></pre>
+<p>数据库里存的是<strong>相对 <code>BASE_DIR</code></strong> 的路径，所以整个 <code>data/</code> 目录可以拷到另一台机器继续用。这也是答辩现场能直接换演示库的原因。</p>
+<div class="callout warn"><p class="callout-title">一个真实踩过的坑</p><p>作业目录名不是从标题实时拼出来的，而是建作业时写进 <code>dir_name</code> 并保持稳定。改作业标题不会改目录；如果代码里临时用标题拼路径，就会找不到文件。<code>naming.py</code> 对没有 <code>dir_name</code> 的作业直接抛错，不回落旧布局——这是开发期“不写兼容分支”的明确选择。</p>
+</div>
+
+<h2 id="数据层为什么是-sqlite-手写-sql">数据层为什么是 SQLite + 手写 SQL</h2>
+<p>三个现实约束：</p>
+<ol>
+<li><strong>部署环境是教师机</strong>，不能假设有 DBA、不能要求装数据库服务。</li>
+<li><strong>双端口两个进程 + 预览线程</strong>要并发读写同一个库，SQLite 的 WAL 模式足够，且不需要额外进程。</li>
+<li><strong>数据量和并发都很小</strong>：一个班几十人，批改是短事务；真正的瓶颈在解析和规则，不在数据库。</li>
+</ol>
+<p>因此 <code>app/db.py</code> 只有 82 行：一请求一连接、<code>sqlite3.Row</code>、WAL、<code>foreign_keys=ON</code>、<code>timeout=30</code>。没有 ORM，也没有迁移框架。开发期改表结构就删库重建、重新灌题库；这条规则写进了项目约定，答辩时要主动说，而不是被问出来才承认。</p>
+<div class="callout exam"><p class="callout-title">这一章最可能被问</p><p>“如果题库改了，已经批过的作业怎么办？”——不追溯。批改读的是布置时快照；要按新题库判，重新布置或显式重批。下一问常是“那快照会不会很大”，答案是每题几 KB 到几十 KB，15 道题规模完全可接受。</p>
+</div>
+
+<p><a class="ch-link" href="../ch/03-submit.html">03 · 学生提交：一次上传要过几道门</a> 题和评分点都定了，接下来看学生的一次上传怎样落盘、怎样触发批改。</p>
+
+  </div>
+
+  <section class="inline-quiz" aria-labelledby="quiz-title">
+    <div class="section-head">
+      <p class="eyebrow">读完就验</p>
+      <h2 id="quiz-title">本章自测</h2>
+    </div>
+    <div class="quiz-card" data-quiz-id="q02-1">
+      <p class="quiz-q"><span class="q-index">1</span>布置题库题时，为什么要写 bank_snapshot_json？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>为了加快数据库查询</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>为了保存布置时的题目副本，避免后来改题库静默改变判分依据</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>为了给学生看题面</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>为了压缩存储</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <div class="quiz-card" data-quiz-id="q02-2">
+      <p class="quiz-q"><span class="q-index">2</span>评分点权重合计 79.98，说明什么？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>系统算错了，必须凑到 100</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>权重是相对值，算分时按可判定权重归一到 100</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>有 20.02 分被丢弃</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>题库 JSON 损坏</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <p class="quiz-note">答案只在本页判定，不记录、不上传。</p>
+  </section>
+
+  <footer class="chapter-foot">
+    <a class="foot-nav prev" href="01-overview.html">
+      <span>上一章</span>
+      <strong>01 · 系统全貌：一次提交，怎样变成一份可复核的分数</strong>
+    </a>
+    <a class="foot-nav next" href="03-submit.html">
+      <span>下一章</span>
+      <strong>03 · 学生提交：一次上传要过几道门</strong>
+    </a>
+  </footer>
+</article>
+  </main>
+
+<aside class="rail" aria-label="本章导航">
+  <div class="rail-inner">
+    <div class="rail-block">
+      <p class="rail-label">本章地图</p>
+      <nav class="toc" aria-label="本章小节">
+        <a class="toc-link toc-l2" href="#先把-题-拆开">先把“题”拆开</a>
+        <a class="toc-link toc-l2" href="#14-张表-五组关系">14 张表，五组关系</a>
+        <a class="toc-link toc-l2" href="#题库题目长什么样">题库题目长什么样</a>
+        <a class="toc-link toc-l2" href="#从题库到评分点-op--op---n">从题库到评分点：OP-&lt;op&gt;-&lt;n&gt;</a>
+        <a class="toc-link toc-l2" href="#评分点方案为什么要版本化">评分点方案为什么要版本化</a>
+        <a class="toc-link toc-l2" href="#文件路径-数据库只存相对路径">文件路径：数据库只存相对路径</a>
+        <a class="toc-link toc-l2" href="#数据层为什么是-sqlite-手写-sql">数据层为什么是 SQLite + 手写 SQL</a>
+      </nav>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">关键数字</p>
+      <ul class="num-list">
+<li>14 张表</li><li>15 道题</li><li>28 个操作</li><li>74 个 operation</li><li>102 个 check</li>      </ul>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">相关源码</p>
+      <ul class="ref-list">
+        <li><button class="ref ref-quiet" type="button" data-ref="schema.sql:23-42">schema.sql:23-42</button></li>
+        <li><button class="ref ref-quiet" type="button" data-ref="app/services/bank.py:25-48">app/services/bank.py:25-48</button></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="nav-scrim" data-nav-close hidden></div>
+
+<div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal-card search-card">
+    <h2 id="search-title" class="sr-only">搜索全站</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="search-input" placeholder="搜章节、概念、代码文件或答辩题…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-hint">↑↓ 选择 · Enter 打开 · 支持中文与代码路径</p>
+  </div>
+</div>
+
+<div class="modal ref-modal" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-title" hidden>
+  <div class="modal-card ref-card">
+    <div class="ref-head">
+      <div>
+        <p class="eyebrow">源码定位</p>
+        <h2 id="ref-title">app/…</h2>
+      </div>
+      <button class="icon-btn" type="button" data-ref-close aria-label="关闭源码窗口">✕</button>
+    </div>
+    <div class="ref-body" id="ref-body"></div>
+    <div class="ref-foot">
+      <button class="btn btn-ghost" type="button" data-copy-ref>复制代码</button>
+      <span class="muted small" id="ref-meta"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭大图">✕</button>
+  <img alt="">
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

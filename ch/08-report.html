@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报告、证据、复核与导出 · WPS 电子作业自动评阅系统 · 答辩学习站</title>
+<meta name="description" content="分数算完只是数据库里一行。真正让老师敢用的，是“每个扣分都能点到文件里的位置”，以及“系统不确定时把决定权交回给人”。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20h8l5 20 5-14h6l5 14 5-20h8l-8 28h-7l-5-13-5 13h-7z' fill='white'/></svg>">
+</head>
+<body data-page="chapter" data-root="../">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="../index.html" aria-label="回到知识地图">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text">
+      <strong>WPS 自动评阅</strong>
+      <small>答辩学习站 · 引擎 1.9.34</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅主题" title="切换深浅主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout layout--chapter">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <nav class="side-nav">
+      <section class="nav-group">
+        <p class="nav-label">零基础</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../index.html">
+              <span class="nav-num">起</span>
+              <span class="nav-title">一次批改的 7 步</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../start.html">
+              <span class="nav-num">认</span>
+              <span class="nav-title">先认 8 个词</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../walk.html">
+              <span class="nav-num">走</span>
+              <span class="nav-title">7 步走完一次批改</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">一次批改的生命周期</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/01-overview.html">
+              <span class="nav-num">01</span>
+              <span class="nav-title">系统全貌：一次提交，怎样变成一份可复核的分数</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/02-data.html">
+              <span class="nav-num">02</span>
+              <span class="nav-title">建题、布置与数据模型：分数在批改之前就已被决定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/03-submit.html">
+              <span class="nav-num">03</span>
+              <span class="nav-title">学生提交：一次上传要过几道门</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/04-parse.html">
+              <span class="nav-num">04</span>
+              <span class="nav-title">解析：把一份 WPS 文件变成可判定的特征</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/05-points.html">
+              <span class="nav-num">05</span>
+              <span class="nav-title">评分点：把“作业要求”翻译成可执行的判定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/06-rules.html">
+              <span class="nav-num">06</span>
+              <span class="nav-title">规则判定：34 条规则，为什么能覆盖真实作业</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/07-score.html">
+              <span class="nav-num">07</span>
+              <span class="nav-title">算分：为什么权重加起来不是 100</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link is-active" href="../ch/08-report.html" aria-current="page">
+              <span class="nav-num">08</span>
+              <span class="nav-title">报告、证据、复核与导出</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">深入系统</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/09-stack.html">
+              <span class="nav-num">09</span>
+              <span class="nav-title">技术栈：为什么整套系统只有 Flask + SQLite</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/10-architecture.html">
+              <span class="nav-num">10</span>
+              <span class="nav-title">架构与调用链：一次请求到底经过哪些层</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/11-tradeoffs.html">
+              <span class="nav-num">11</span>
+              <span class="nav-title">设计取舍：每个“为什么”都有一笔账</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/12-risk.html">
+              <span class="nav-num">12</span>
+              <span class="nav-title">风险与边界：哪些话不能说</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">答辩训练</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../qa.html">
+              <span class="nav-num">问</span>
+              <span class="nav-title">答辩问答库</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../demo.html">
+              <span class="nav-num">演</span>
+              <span class="nav-title">8 分钟演示</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../quiz.html">
+              <span class="nav-num">测</span>
+              <span class="nav-title">自测题</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../flashcards.html">
+              <span class="nav-num">卡</span>
+              <span class="nav-title">概念闪卡</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../mock.html">
+              <span class="nav-num">模</span>
+              <span class="nav-title">模拟答辩</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <button class="nav-more" type="button" data-nav-more aria-expanded="false" aria-controls="sidebar" hidden>展开全部章节</button>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" class="side-foot-link">知识地图</a>
+      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+<article class="chapter" data-chapter="08">
+  <header class="chapter-head">
+    <p class="eyebrow">第 08 章 <span class="dot">·</span> 约 13 分钟</p>
+    <h1>报告、证据、复核与导出</h1>
+<p class="lede">分数算完只是数据库里一行。真正让老师敢用的，是“每个扣分都能点到文件里的位置”，以及“系统不确定时把决定权交回给人”。</p>    <div class="pitch">
+      <span class="pitch-label">一句话答辩</span>
+      <p>报告页把逐点判定、证据锚点和复核串成一条链；预览是 WPS 导出的 PDF，证据视图是 HTML 重渲染，两者不是一回事；导出时待复核报告不冒充最终成绩。</p>
+    </div>
+  </header>
+
+  <div class="chapter-body prose">
+    <h2 id="报告页的阅读顺序">报告页的阅读顺序</h2>
+<p>老师打开一份报告，从上到下是四块：</p>
+<ol>
+<li><strong>顶部横幅</strong>：格式分、内容分、有效分、最终分，以及“待复核/已复核”状态。gate 没过时这里会出现“关键操作未完成，总分封顶 40”的提示。</li>
+<li><strong>逐点判定</strong>：每个评分点一行，显示要求、实际、状态、权重、得分、证据按钮。<code>pass/partial/fail/unverifiable/error</code> 用不同颜色。</li>
+<li><strong>证据视图</strong>：点“查看证据”跳到文档/表格的 HTML 渲染，命中位置高亮。</li>
+<li><strong>复核卡</strong>：确认系统评分，或改分并填理由；下面列出历史复核记录。</li>
+</ol>
+<p>学生视图是同一份数据的裁剪版：只看自己的报告，不显示复核队列和他人信息。</p>
+<h2 id="证据锚点-从-第-3-段-到可点击的位置">证据锚点：从“第 3 段”到可点击的位置</h2>
+<p>规则返回的 <code>evidence</code> 是一个列表，每个元素至少有 <code>scope</code> 和 <code>location</code>，可选 <code>refs</code>。渲染层把它翻译成页面锚点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>文档类型</th>
+  <th>锚点</th>
+  <th>生成位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>docx 段落</td>
+  <td><code>p{index}</code></td>
+  <td><code>render_docx_html</code></td>
+</tr>
+<tr>
+  <td>docx 表格</td>
+  <td><code>t{n}</code></td>
+  <td><code>render_docx_html</code></td>
+</tr>
+<tr>
+  <td>docx 节</td>
+  <td><code>sec{n}</code></td>
+  <td><code>render_section_html</code></td>
+</tr>
+<tr>
+  <td>xlsx 单元格</td>
+  <td><code>x{sheet}-{r}-{c}</code></td>
+  <td><code>render_sheet_html</code></td>
+</tr>
+<tr>
+  <td>文档统计</td>
+  <td><code>docstats</code></td>
+  <td>报告页统计卡</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>anchor_for_evidence()</code> 是翻译器：它按 <code>scope</code> 找对应锚点，找不到就退回 <code>docstats</code>。<code>point_anchors()</code> 再把一个评分点的多条证据聚成可点击的按钮。</p>
+<figure class="code-card" data-ref="app/web/render.py:409-449" data-code="    return {sheet.name: sheet_prefix(doc, i) for i, sheet in enumerate(doc.sheets)}
+
+
+def anchor_for_evidence(doc: XlsxDoc | DocxDoc, ev: Any) -&gt; str:
+    &quot;&quot;&quot;把一条 evidence 映射成证据视图里元素 id；定位不到返回空串。
+
+    只认**确实会渲染出来**的目标：超出 `max_paras`/`max_rows`/`max_cols` 的不给锚点，
+    否则点过去是空链接。
+    &quot;&quot;&quot;
+    if not isinstance(ev, dict):
+        return &quot;&quot;
+    for para in ev.get(&quot;para&quot;) or []:
+        if not isinstance(para, dict):
+            continue
+        try:
+            index = int(para[&quot;index&quot;])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not isinstance(doc, DocxDoc):
+            continue
+        if 0 &lt;= index &lt; min(len(doc.paragraphs), MAX_PREVIEW_PARAS):
+            return f&quot;p{index}&quot;
+    if isinstance(doc, DocxDoc):
+        anchor = _docx_block_anchor(doc, ev)
+        if anchor:
+            return anchor
+    sheet = ev.get(&quot;sheet&quot;)
+    refs = ev.get(&quot;refs&quot;)
+    prefix = _sheet_prefixes(doc).get(str(sheet)) if sheet else &quot;&quot;
+    if prefix:
+        if refs:
+            for ref in refs:
+                try:
+                    r1, c1, _r2, _c2 = parse_range(str(ref))
+                except ValueError:
+                    continue
+                if 1 &lt;= r1 &lt;= MAX_PREVIEW_ROWS and 1 &lt;= c1 &lt;= MAX_PREVIEW_COLS:
+                    return f&quot;{prefix}-{r1}-{c1}&quot;
+        # 工作簿级/工作表级检查没有单元格可指，或目标单元格超出预览窗口：
+        # 退到工作表标题，比“点了没反应”有用（1.9.25）。
+        return prefix
+    if str(ev.get(&quot;scope&quot;) or &quot;&quot;) in {&quot;doc&quot;, &quot;absent&quot;}:
+        return DOC_STATS_ID
+    return &quot;&quot;
+
+
+def _docx_block_anchor(doc: DocxDoc, ev: dict[str, Any]) -&gt; str:"><div class="code-head"><span class="code-file">证据 scope 到页面锚点</span><span class="code-range">406–452</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">406</span>    <span class="k">return</span> <span class="p">{</span><span class="n">sheet</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">sheet_prefix</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sheet</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">sheets</span><span class="p">)}</span>
+<span class="linenos">407</span>
+<span class="linenos">408</span>
+<span class="linenos">409</span><span class="k">def</span> <span class="nf">anchor_for_evidence</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">XlsxDoc</span> <span class="o">|</span> <span class="n">DocxDoc</span><span class="p">,</span> <span class="n">ev</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos">410</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;把一条 evidence 映射成证据视图里元素 id；定位不到返回空串。</span>
+<span class="linenos">411</span>
+<span class="linenos">412</span><span class="sd">    只认**确实会渲染出来**的目标：超出 `max_paras`/`max_rows`/`max_cols` 的不给锚点，</span>
+<span class="linenos">413</span><span class="sd">    否则点过去是空链接。</span>
+<span class="linenos">414</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">415</span>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ev</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+<span class="linenos">416</span>        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">417</span>    <span class="k">for</span> <span class="n">para</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;para&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+<span class="linenos">418</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">para</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+<span class="linenos">419</span>            <span class="k">continue</span>
+<span class="linenos">420</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos">421</span>            <span class="n">index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">para</span><span class="p">[</span><span class="s2">&quot;index&quot;</span><span class="p">])</span>
+<span class="linenos">422</span>        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+<span class="linenos">423</span>            <span class="k">continue</span>
+<span class="linenos">424</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">DocxDoc</span><span class="p">):</span>
+<span class="linenos">425</span>            <span class="k">continue</span>
+<span class="linenos">426</span>        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">paragraphs</span><span class="p">),</span> <span class="n">MAX_PREVIEW_PARAS</span><span class="p">):</span>
+<span class="linenos">427</span>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;p</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">428</span>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">DocxDoc</span><span class="p">):</span>
+<span class="linenos">429</span>        <span class="n">anchor</span> <span class="o">=</span> <span class="n">_docx_block_anchor</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">ev</span><span class="p">)</span>
+<span class="linenos">430</span>        <span class="k">if</span> <span class="n">anchor</span><span class="p">:</span>
+<span class="linenos">431</span>            <span class="k">return</span> <span class="n">anchor</span>
+<span class="linenos">432</span>    <span class="n">sheet</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sheet&quot;</span><span class="p">)</span>
+<span class="linenos">433</span>    <span class="n">refs</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;refs&quot;</span><span class="p">)</span>
+<span class="linenos">434</span>    <span class="n">prefix</span> <span class="o">=</span> <span class="n">_sheet_prefixes</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sheet</span><span class="p">))</span> <span class="k">if</span> <span class="n">sheet</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">435</span>    <span class="k">if</span> <span class="n">prefix</span><span class="p">:</span>
+<span class="linenos">436</span>        <span class="k">if</span> <span class="n">refs</span><span class="p">:</span>
+<span class="linenos">437</span>            <span class="k">for</span> <span class="n">ref</span> <span class="ow">in</span> <span class="n">refs</span><span class="p">:</span>
+<span class="linenos">438</span>                <span class="k">try</span><span class="p">:</span>
+<span class="linenos">439</span>                    <span class="n">r1</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">_r2</span><span class="p">,</span> <span class="n">_c2</span> <span class="o">=</span> <span class="n">parse_range</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">ref</span><span class="p">))</span>
+<span class="linenos">440</span>                <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">441</span>                    <span class="k">continue</span>
+<span class="linenos">442</span>                <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">r1</span> <span class="o">&lt;=</span> <span class="n">MAX_PREVIEW_ROWS</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">c1</span> <span class="o">&lt;=</span> <span class="n">MAX_PREVIEW_COLS</span><span class="p">:</span>
+<span class="linenos">443</span>                    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">r1</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">c1</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">444</span>        <span class="c1"># 工作簿级/工作表级检查没有单元格可指，或目标单元格超出预览窗口：</span>
+<span class="linenos">445</span>        <span class="c1"># 退到工作表标题，比“点了没反应”有用（1.9.25）。</span>
+<span class="linenos">446</span>        <span class="k">return</span> <span class="n">prefix</span>
+<span class="linenos">447</span>    <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;scope&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;doc&quot;</span><span class="p">,</span> <span class="s2">&quot;absent&quot;</span><span class="p">}:</span>
+<span class="linenos">448</span>        <span class="k">return</span> <span class="n">DOC_STATS_ID</span>
+<span class="linenos">449</span>    <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">450</span>
+<span class="linenos">451</span>
+<span class="linenos">452</span><span class="k">def</span> <span class="nf">_docx_block_anchor</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">DocxDoc</span><span class="p">,</span> <span class="n">ev</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</pre></div>
+</div></figure>
+
+<p>为什么不用“截图 + 红框”？因为截图会随字体、缩放、WPS 版本变化，且无法被读屏和搜索；HTML 重渲染是确定性的，锚点可以测。代价是它看起来不完全等于 WPS 里的样子，所以另有 PDF 预览补“真实外观”。</p>
+<div class="callout warn"><p class="callout-title">预览不是证据</p><p>PDF 预览由 WPS COM 导出，用于“看排版效果”；证据视图由解析后的模型重渲染，用于“定位判据”。两者失败互不影响。答辩时不要把“预览 PDF”说成“证据截图”。</p>
+</div>
+
+<h2 id="复核-系统不确定时-人来签字">复核：系统不确定时，人来签字</h2>
+<p>复核队列按 <code>docx/xlsx</code> 和 <code>pending/reviewed/not_required</code> 分组。每份待复核报告在队列里直接显示“为什么进复核”：</p>
+<ul>
+<li><code>gate_failed</code> → 哪条关键操作没过；</li>
+<li>内容分 <code>low/empty</code> → 内容不足或空壳；</li>
+<li>其余 → 列出 fail/partial 的点。</li>
+</ul>
+<p>这个摘要只读 <code>detail_json</code>，不重算、不重新解析文档，所以队列几十份也不会卡。</p>
+<figure class="shot"><a class="shot-link" href="../assets/img/screens/teacher-review.png"><img src="../assets/img/screens/teacher-review.png" alt="复核队列截图，7 份待复核报告按“空壳闸门”原因分组" width="1440" height="1000"></a><figcaption>真实复核队列：系统分、为什么进复核、批改时间；右列直接进入报告。</figcaption></figure>
+
+<figure class="code-card" data-ref="app/services/grading.py:181-208" data-code="    return &quot; · &quot;.join(out)
+
+
+def pending_reason(detail_json: str) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;复核队列用的轻量摘要：这份报告为什么进复核、失败在哪儿。
+
+    只读已有 detail_json，不重算、不解析文档——队列可能有几十份，重算会很慢。
+    &quot;&quot;&quot;
+    try:
+        data = json.loads(detail_json or &quot;{}&quot;)
+    except (TypeError, ValueError):
+        return {&quot;gate&quot;: &quot;报告数据损坏，请打开报告查看&quot;, &quot;failed&quot;: [], &quot;failed_count&quot;: 0}
+    failed = [
+        {
+            &quot;desc&quot;: p.get(&quot;desc&quot;) or p.get(&quot;id&quot;) or &quot;&quot;,
+            &quot;status&quot;: p.get(&quot;status&quot;) or &quot;&quot;,
+            &quot;detail&quot;: p.get(&quot;detail&quot;) or &quot;&quot;,
+        }
+        for p in data.get(&quot;points&quot;) or []
+        if p.get(&quot;status&quot;) in (&quot;fail&quot;, &quot;partial&quot;)
+    ]
+    gate = &quot;&quot;
+    content = data.get(&quot;content&quot;) or {}
+    content_status = data.get(&quot;content_status&quot;) or &quot;&quot;
+    if data.get(&quot;gate_failed&quot;) or content_status in (&quot;low&quot;, &quot;empty&quot;):
+        gate = content.get(&quot;detail&quot;) or {
+            &quot;low&quot;: &quot;内容完成分低于闸门&quot;,
+            &quot;empty&quot;: &quot;作业内容为空&quot;,
+        }.get(content_status, &quot;内容闸门未通过&quot;)
+    return {&quot;gate&quot;: gate, &quot;short_gate&quot;: _gate_brief(gate),
+            &quot;failed&quot;: failed, &quot;failed_count&quot;: len(failed)}
+
+
+def report_detail(conn: sqlite3.Connection, report_id: int) -&gt; dict[str, Any] | None:"><div class="code-head"><span class="code-file">复核队列的轻量原因摘要</span><span class="code-range">178–211</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">178</span>    <span class="k">return</span> <span class="s2">&quot; · &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+<span class="linenos">179</span>
+<span class="linenos">180</span>
+<span class="linenos">181</span><span class="k">def</span> <span class="nf">pending_reason</span><span class="p">(</span><span class="n">detail_json</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="linenos">182</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;复核队列用的轻量摘要：这份报告为什么进复核、失败在哪儿。</span>
+<span class="linenos">183</span>
+<span class="linenos">184</span><span class="sd">    只读已有 detail_json，不重算、不解析文档——队列可能有几十份，重算会很慢。</span>
+<span class="linenos">185</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">186</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">187</span>        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">detail_json</span> <span class="ow">or</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">188</span>    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+<span class="linenos">189</span>        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="s2">&quot;报告数据损坏，请打开报告查看&quot;</span><span class="p">,</span> <span class="s2">&quot;failed&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;failed_count&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<span class="linenos">190</span>    <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">191</span>        <span class="p">{</span>
+<span class="linenos">192</span>            <span class="s2">&quot;desc&quot;</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;desc&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="linenos">193</span>            <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="linenos">194</span>            <span class="s2">&quot;detail&quot;</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;detail&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="linenos">195</span>        <span class="p">}</span>
+<span class="linenos">196</span>        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;points&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+<span class="linenos">197</span>        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;fail&quot;</span><span class="p">,</span> <span class="s2">&quot;partial&quot;</span><span class="p">)</span>
+<span class="linenos">198</span>    <span class="p">]</span>
+<span class="linenos">199</span>    <span class="n">gate</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">200</span>    <span class="n">content</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+<span class="linenos">201</span>    <span class="n">content_status</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content_status&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">202</span>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;gate_failed&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">content_status</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;low&quot;</span><span class="p">,</span> <span class="s2">&quot;empty&quot;</span><span class="p">):</span>
+<span class="linenos">203</span>        <span class="n">gate</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;detail&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{</span>
+<span class="linenos">204</span>            <span class="s2">&quot;low&quot;</span><span class="p">:</span> <span class="s2">&quot;内容完成分低于闸门&quot;</span><span class="p">,</span>
+<span class="linenos">205</span>            <span class="s2">&quot;empty&quot;</span><span class="p">:</span> <span class="s2">&quot;作业内容为空&quot;</span><span class="p">,</span>
+<span class="linenos">206</span>        <span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">content_status</span><span class="p">,</span> <span class="s2">&quot;内容闸门未通过&quot;</span><span class="p">)</span>
+<span class="linenos">207</span>    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="n">gate</span><span class="p">,</span> <span class="s2">&quot;short_gate&quot;</span><span class="p">:</span> <span class="n">_gate_brief</span><span class="p">(</span><span class="n">gate</span><span class="p">),</span>
+<span class="linenos">208</span>            <span class="s2">&quot;failed&quot;</span><span class="p">:</span> <span class="n">failed</span><span class="p">,</span> <span class="s2">&quot;failed_count&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">)}</span>
+<span class="linenos">209</span>
+<span class="linenos">210</span>
+<span class="linenos">211</span><span class="k">def</span> <span class="nf">report_detail</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</pre></div>
+</div></figure>
+
+<p>两个动作：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>动作</th>
+  <th>行为</th>
+  <th>留痕</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>accept</code></td>
+  <td>确认系统评分，<code>final_score = </code> 当前有效分</td>
+  <td>写 <code>reviews</code>，old = new</td>
+</tr>
+<tr>
+  <td><code>adjust</code></td>
+  <td>改分，必须填理由</td>
+  <td>写 <code>reviews</code>，记录原分、新分、理由、时间</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>apply_review()</code> 只允许 <code>accept/adjust</code>，分数必须在 0–100；如果新分和原分几乎相同，自动降级为 <code>accept</code>，避免“改了 0.0001 还要求理由”的噪音。</p>
+<figure class="code-card" data-ref="app/services/grading.py:287-313" data-code="    return data
+
+
+def apply_review(conn: sqlite3.Connection, report_id: int, new_score: float, reviewer: str, reason: str,
+                 action: str = &quot;adjust&quot;) -&gt; None:
+    if action not in (&quot;accept&quot;, &quot;adjust&quot;):
+        raise GradingError(&quot;未知的复核动作&quot;)
+    row = conn.execute(&quot;SELECT score, final_score, overall_score FROM reports WHERE id = ?&quot;, (report_id,)).fetchone()
+    if row is None:
+        raise GradingError(&quot;报告不存在&quot;)
+    old = row[&quot;final_score&quot;] if row[&quot;final_score&quot;] is not None else (row[&quot;overall_score&quot;] if row[&quot;overall_score&quot;] is not None else row[&quot;score&quot;])
+    if action == &quot;accept&quot;:
+        new_score = old
+    if not (0 &lt;= new_score &lt;= 100):
+        raise GradingError(&quot;分数必须在 0-100 之间&quot;)
+    reason = (reason or &quot;&quot;).strip()
+    if abs(new_score - old) &lt; 0.0001:
+        action = &quot;accept&quot;
+    elif action == &quot;adjust&quot; and not reason:
+        raise GradingError(&quot;调整分数时请填写理由&quot;)
+    conn.execute(
+        &quot;UPDATE reports SET final_score = ?, review_status = &#x27;reviewed&#x27;, &quot;
+        &quot;reviewed_at = datetime(&#x27;now&#x27;, &#x27;localtime&#x27;), reviewed_by = ? WHERE id = ?&quot;,
+        (new_score, reviewer, report_id),
+    )
+    conn.execute(
+        &quot;INSERT INTO reviews(report_id, reviewer, old_score, new_score, reason, action) VALUES (?,?,?,?,?,?)&quot;,
+        (report_id, reviewer, old, new_score, reason, action),
+    )
+    conn.commit()
+
+
+def assignment_stats(conn: sqlite3.Connection, assignment_id: int) -&gt; dict[str, Any]:"><div class="code-head"><span class="code-file">复核写 final_score 并留痕</span><span class="code-range">284–316</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">284</span>    <span class="k">return</span> <span class="n">data</span>
+<span class="linenos">285</span>
+<span class="linenos">286</span>
+<span class="linenos">287</span><span class="k">def</span> <span class="nf">apply_review</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">new_score</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">reviewer</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">reason</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="linenos">288</span>                 <span class="n">action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;adjust&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">289</span>    <span class="k">if</span> <span class="n">action</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;accept&quot;</span><span class="p">,</span> <span class="s2">&quot;adjust&quot;</span><span class="p">):</span>
+<span class="linenos">290</span>        <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="s2">&quot;未知的复核动作&quot;</span><span class="p">)</span>
+<span class="linenos">291</span>    <span class="n">row</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SELECT score, final_score, overall_score FROM reports WHERE id = ?&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">report_id</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="linenos">292</span>    <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">293</span>        <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="s2">&quot;报告不存在&quot;</span><span class="p">)</span>
+<span class="linenos">294</span>    <span class="n">old</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;final_score&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;final_score&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;overall_score&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;overall_score&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">])</span>
+<span class="linenos">295</span>    <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;accept&quot;</span><span class="p">:</span>
+<span class="linenos">296</span>        <span class="n">new_score</span> <span class="o">=</span> <span class="n">old</span>
+<span class="linenos">297</span>    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">new_score</span> <span class="o">&lt;=</span> <span class="mi">100</span><span class="p">):</span>
+<span class="linenos">298</span>        <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="s2">&quot;分数必须在 0-100 之间&quot;</span><span class="p">)</span>
+<span class="linenos">299</span>    <span class="n">reason</span> <span class="o">=</span> <span class="p">(</span><span class="n">reason</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="linenos">300</span>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">new_score</span> <span class="o">-</span> <span class="n">old</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0001</span><span class="p">:</span>
+<span class="linenos">301</span>        <span class="n">action</span> <span class="o">=</span> <span class="s2">&quot;accept&quot;</span>
+<span class="linenos">302</span>    <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;adjust&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reason</span><span class="p">:</span>
+<span class="linenos">303</span>        <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="s2">&quot;调整分数时请填写理由&quot;</span><span class="p">)</span>
+<span class="linenos">304</span>    <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<span class="linenos">305</span>        <span class="s2">&quot;UPDATE reports SET final_score = ?, review_status = &#39;reviewed&#39;, &quot;</span>
+<span class="linenos">306</span>        <span class="s2">&quot;reviewed_at = datetime(&#39;now&#39;, &#39;localtime&#39;), reviewed_by = ? WHERE id = ?&quot;</span><span class="p">,</span>
+<span class="linenos">307</span>        <span class="p">(</span><span class="n">new_score</span><span class="p">,</span> <span class="n">reviewer</span><span class="p">,</span> <span class="n">report_id</span><span class="p">),</span>
+<span class="linenos">308</span>    <span class="p">)</span>
+<span class="linenos">309</span>    <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<span class="linenos">310</span>        <span class="s2">&quot;INSERT INTO reviews(report_id, reviewer, old_score, new_score, reason, action) VALUES (?,?,?,?,?,?)&quot;</span><span class="p">,</span>
+<span class="linenos">311</span>        <span class="p">(</span><span class="n">report_id</span><span class="p">,</span> <span class="n">reviewer</span><span class="p">,</span> <span class="n">old</span><span class="p">,</span> <span class="n">new_score</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="n">action</span><span class="p">),</span>
+<span class="linenos">312</span>    <span class="p">)</span>
+<span class="linenos">313</span>    <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="linenos">314</span>
+<span class="linenos">315</span>
+<span class="linenos">316</span><span class="k">def</span> <span class="nf">assignment_stats</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">assignment_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</pre></div>
+</div></figure>
+
+<p>批量返还是另一条路：只处理 <code>review_status='pending'</code> 的报告，把提交打回 <code>returned</code>，学生重新提交后再批。已复核/无需复核的不动，避免误伤已定分的成绩。返还必须二次确认并填说明，说明会展示给学生。</p>
+<h2 id="导出-不让待复核报告冒充最终分">导出：不让待复核报告冒充最终分</h2>
+<p>CSV 和 Excel 都是 11 列：学号、姓名、文件名、状态、格式规范分、内容完成分、有效分、最终评分、复核状态、提交时间、建议分。</p>
+<p>关键在 SQL：</p>
+<pre><code class="language-sql">CASE WHEN r.review_status = 'pending' THEN NULL
+     ELSE COALESCE(r.final_score, r.overall_score, r.score) END AS final_score,
+CASE WHEN r.review_status = 'pending' THEN r.overall_score ELSE NULL END AS suggested_score
+</code></pre>
+<ul>
+<li>待复核 → “最终评分”留空，“建议分”填有效分；</li>
+<li>已复核 → 最终评分取 <code>final_score</code>；</li>
+<li>无需复核 → 取 <code>overall_score</code>，再回退 <code>score</code>。</li>
+</ul>
+<p>这样导出表里不会出现“系统分被当成老师确认分”的假象。老师可以在 Excel 里看到建议分，但必须自己确认。</p>
+<figure class="code-card" data-ref="app/services/export.py:37-51" data-code="_WIDTHS = (14, 20, 34, 10, 12, 12, 12, 12, 10, 22, 12)
+
+
+def _rows(conn: sqlite3.Connection, assignment_id: int):
+    return conn.execute(
+        &quot;SELECT s.student_no, s.student_name, s.file_name, s.status, &quot;
+        &quot;r.score, r.content_score, r.overall_score, &quot;
+        # 待复核报告不得把系统分当“最终评分”导出；系统分/有效分另有列。
+        &quot;CASE WHEN r.review_status = &#x27;pending&#x27; THEN NULL &quot;
+        &quot;ELSE COALESCE(r.final_score, r.overall_score, r.score) END AS final_score, &quot;
+        # 建议分：只给待复核的报告，取有效分（格式分与内容闸门之后的建议值），
+        # 方便老师在 Excel 里直接看到“系统建议给多少”，同时不把它冒充成最终成绩。
+        &quot;CASE WHEN r.review_status = &#x27;pending&#x27; THEN r.overall_score ELSE NULL END AS suggested_score, &quot;
+        &quot;r.review_status, s.submitted_at &quot;
+        &quot;FROM submissions s LEFT JOIN reports r ON r.submission_id = s.id &quot;
+        &quot;WHERE s.assignment_id = ? ORDER BY s.student_no&quot;,
+        (assignment_id,),
+    ).fetchall()
+
+
+def assignment_xlsx(conn: sqlite3.Connection, assignment_id: int) -&gt; bytes:"><div class="code-head"><span class="code-file">导出时待复核不写最终分</span><span class="code-range">34–54</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">34</span><span class="n">_WIDTHS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span><span class="k">def</span> <span class="nf">_rows</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">assignment_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="linenos">38</span>    <span class="k">return</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<span class="linenos">39</span>        <span class="s2">&quot;SELECT s.student_no, s.student_name, s.file_name, s.status, &quot;</span>
+<span class="linenos">40</span>        <span class="s2">&quot;r.score, r.content_score, r.overall_score, &quot;</span>
+<span class="linenos">41</span>        <span class="c1"># 待复核报告不得把系统分当“最终评分”导出；系统分/有效分另有列。</span>
+<span class="linenos">42</span>        <span class="s2">&quot;CASE WHEN r.review_status = &#39;pending&#39; THEN NULL &quot;</span>
+<span class="linenos">43</span>        <span class="s2">&quot;ELSE COALESCE(r.final_score, r.overall_score, r.score) END AS final_score, &quot;</span>
+<span class="linenos">44</span>        <span class="c1"># 建议分：只给待复核的报告，取有效分（格式分与内容闸门之后的建议值），</span>
+<span class="linenos">45</span>        <span class="c1"># 方便老师在 Excel 里直接看到“系统建议给多少”，同时不把它冒充成最终成绩。</span>
+<span class="linenos">46</span>        <span class="s2">&quot;CASE WHEN r.review_status = &#39;pending&#39; THEN r.overall_score ELSE NULL END AS suggested_score, &quot;</span>
+<span class="linenos">47</span>        <span class="s2">&quot;r.review_status, s.submitted_at &quot;</span>
+<span class="linenos">48</span>        <span class="s2">&quot;FROM submissions s LEFT JOIN reports r ON r.submission_id = s.id &quot;</span>
+<span class="linenos">49</span>        <span class="s2">&quot;WHERE s.assignment_id = ? ORDER BY s.student_no&quot;</span><span class="p">,</span>
+<span class="linenos">50</span>        <span class="p">(</span><span class="n">assignment_id</span><span class="p">,),</span>
+<span class="linenos">51</span>    <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<span class="linenos">52</span>
+<span class="linenos">53</span>
+<span class="linenos">54</span><span class="k">def</span> <span class="nf">assignment_xlsx</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">assignment_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+</pre></div>
+</div></figure>
+
+<p>CSV 带 UTF-8 BOM，Excel 直接打开不乱码；XLSX 用自研 <code>xlsx_writer</code> 写，提交时间强制文本格式，避免被识别成日期后显示 <code>####</code>。这两个细节都是被真实使用坑出来的。</p>
+<h2 id="一键预览-wps-导出-pdf-再抽首屏">一键预览：WPS 导出 PDF，再抽首屏</h2>
+<p>预览链路是：</p>
+<pre><code class="language-text">提交文件 → 复制到 ASCII 临时目录 → WPS COM 导出 PDF
+        → pypdfium2 抽首屏 PNG → data/previews/&lt;id&gt;.pdf / .png
+</code></pre>
+<p>它有三个边界：</p>
+<ul>
+<li><strong>只影响“想看排版”</strong>，不影响批改和成绩；失败只写 <code>preview_error</code>。</li>
+<li><strong>单线程队列</strong>：WPS COM 一次只能跑一个，复用 <code>legacy_convert</code> 的锁；子进程 + 超时，避免拖死 Flask。</li>
+<li><strong>源文件先复制到 ASCII 临时目录</strong>：WPS 对中文长路径不稳定，这是兼容性处理。</li>
+</ul>
+<p>没装 WPS 时，docx/xlsx 仍能批，预览会失败或不可用。答辩机最好装 WPS，但不要把“装 WPS”说成“批改的前提”。</p>
+<div class="callout quote"><p class="callout-title">一句话答辩</p><p>报告的说服力不在分数，而在“每个扣分都能点到位置”；复核不是系统算第二遍，而是老师签字；导出时待复核报告只给建议分，不冒充最终成绩。</p>
+</div>
+
+<div class="callout exam"><p class="callout-title">这一章最可能被问</p><p>“证据是截图吗？”——不是。证据是解析模型重渲染的 HTML，锚点可测；PDF 预览才是 WPS 导出的真实外观。“复核会不会改原始分？”——不会。<code>score</code> 保留系统分，<code>final_score</code> 另存，<code>reviews</code> 表留原分、新分、理由和时间。</p>
+</div>
+
+<p><a class="ch-link" href="../ch/09-stack.html">09 · 技术栈：为什么整套系统只有 Flask + SQLite</a> 到这里，生命周期讲完了。下一章换一个视角：这套系统到底用了什么技术，为什么是这些技术。</p>
+
+  </div>
+
+  <section class="inline-quiz" aria-labelledby="quiz-title">
+    <div class="section-head">
+      <p class="eyebrow">读完就验</p>
+      <h2 id="quiz-title">本章自测</h2>
+    </div>
+    <div class="quiz-card" data-quiz-id="q08-1">
+      <p class="quiz-q"><span class="q-index">1</span>报告里的证据锚点是怎么来的？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>WPS 截图后画红框</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>规则返回 evidence，render.py 按 scope 翻译成 p/t/sec/x 锚点</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>老师手工标注</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>数据库随机生成</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <div class="quiz-card" data-quiz-id="q08-2">
+      <p class="quiz-q"><span class="q-index">2</span>导出成绩时，待复核报告的“最终评分”列是什么？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>系统格式分</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>留空，另给“建议分”列</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>40</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>老师的上一次改分</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <p class="quiz-note">答案只在本页判定，不记录、不上传。</p>
+  </section>
+
+  <footer class="chapter-foot">
+    <a class="foot-nav prev" href="07-score.html">
+      <span>上一章</span>
+      <strong>07 · 算分：为什么权重加起来不是 100</strong>
+    </a>
+    <a class="foot-nav next" href="09-stack.html">
+      <span>下一章</span>
+      <strong>09 · 技术栈：为什么整套系统只有 Flask + SQLite</strong>
+    </a>
+  </footer>
+</article>
+  </main>
+
+<aside class="rail" aria-label="本章导航">
+  <div class="rail-inner">
+    <div class="rail-block">
+      <p class="rail-label">本章地图</p>
+      <nav class="toc" aria-label="本章小节">
+        <a class="toc-link toc-l2" href="#报告页的阅读顺序">报告页的阅读顺序</a>
+        <a class="toc-link toc-l2" href="#证据锚点-从-第-3-段-到可点击的位置">证据锚点：从“第 3 段”到可点击的位置</a>
+        <a class="toc-link toc-l2" href="#复核-系统不确定时-人来签字">复核：系统不确定时，人来签字</a>
+        <a class="toc-link toc-l2" href="#导出-不让待复核报告冒充最终分">导出：不让待复核报告冒充最终分</a>
+        <a class="toc-link toc-l2" href="#一键预览-wps-导出-pdf-再抽首屏">一键预览：WPS 导出 PDF，再抽首屏</a>
+      </nav>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">关键数字</p>
+      <ul class="num-list">
+<li>证据锚点 5 类</li><li>复核动作 2 种</li><li>导出列 11 列</li>      </ul>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">相关源码</p>
+      <ul class="ref-list">
+        <li><button class="ref ref-quiet" type="button" data-ref="app/web/render.py:409-449">app/web/render.py:409-449</button></li>
+        <li><button class="ref ref-quiet" type="button" data-ref="app/services/grading.py:181-208">app/services/grading.py:181-208</button></li>
+        <li><button class="ref ref-quiet" type="button" data-ref="app/services/grading.py:287-313">app/services/grading.py:287-313</button></li>
+        <li><button class="ref ref-quiet" type="button" data-ref="app/services/export.py:37-51">app/services/export.py:37-51</button></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="nav-scrim" data-nav-close hidden></div>
+
+<div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal-card search-card">
+    <h2 id="search-title" class="sr-only">搜索全站</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="search-input" placeholder="搜章节、概念、代码文件或答辩题…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-hint">↑↓ 选择 · Enter 打开 · 支持中文与代码路径</p>
+  </div>
+</div>
+
+<div class="modal ref-modal" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-title" hidden>
+  <div class="modal-card ref-card">
+    <div class="ref-head">
+      <div>
+        <p class="eyebrow">源码定位</p>
+        <h2 id="ref-title">app/…</h2>
+      </div>
+      <button class="icon-btn" type="button" data-ref-close aria-label="关闭源码窗口">✕</button>
+    </div>
+    <div class="ref-body" id="ref-body"></div>
+    <div class="ref-foot">
+      <button class="btn btn-ghost" type="button" data-copy-ref>复制代码</button>
+      <span class="muted small" id="ref-meta"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭大图">✕</button>
+  <img alt="">
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

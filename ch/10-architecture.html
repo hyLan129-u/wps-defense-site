@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架构与调用链：一次请求到底经过哪些层 · WPS 电子作业自动评阅系统 · 答辩学习站</title>
+<meta name="description" content="静态的分层图很容易画，难的是把“从点击到数据库”的路径说清楚。这一章用三条真实调用链，把入口、控制器、服务、解析器、规则、数据库串起来。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20h8l5 20 5-14h6l5 14 5-20h8l-8 28h-7l-5-13-5 13h-7z' fill='white'/></svg>">
+</head>
+<body data-page="chapter" data-root="../">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="../index.html" aria-label="回到知识地图">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text">
+      <strong>WPS 自动评阅</strong>
+      <small>答辩学习站 · 引擎 1.9.34</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅主题" title="切换深浅主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout layout--chapter">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <nav class="side-nav">
+      <section class="nav-group">
+        <p class="nav-label">零基础</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../index.html">
+              <span class="nav-num">起</span>
+              <span class="nav-title">一次批改的 7 步</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../start.html">
+              <span class="nav-num">认</span>
+              <span class="nav-title">先认 8 个词</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../walk.html">
+              <span class="nav-num">走</span>
+              <span class="nav-title">7 步走完一次批改</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">一次批改的生命周期</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/01-overview.html">
+              <span class="nav-num">01</span>
+              <span class="nav-title">系统全貌：一次提交，怎样变成一份可复核的分数</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/02-data.html">
+              <span class="nav-num">02</span>
+              <span class="nav-title">建题、布置与数据模型：分数在批改之前就已被决定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/03-submit.html">
+              <span class="nav-num">03</span>
+              <span class="nav-title">学生提交：一次上传要过几道门</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/04-parse.html">
+              <span class="nav-num">04</span>
+              <span class="nav-title">解析：把一份 WPS 文件变成可判定的特征</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/05-points.html">
+              <span class="nav-num">05</span>
+              <span class="nav-title">评分点：把“作业要求”翻译成可执行的判定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/06-rules.html">
+              <span class="nav-num">06</span>
+              <span class="nav-title">规则判定：34 条规则，为什么能覆盖真实作业</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/07-score.html">
+              <span class="nav-num">07</span>
+              <span class="nav-title">算分：为什么权重加起来不是 100</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/08-report.html">
+              <span class="nav-num">08</span>
+              <span class="nav-title">报告、证据、复核与导出</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">深入系统</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../ch/09-stack.html">
+              <span class="nav-num">09</span>
+              <span class="nav-title">技术栈：为什么整套系统只有 Flask + SQLite</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link is-active" href="../ch/10-architecture.html" aria-current="page">
+              <span class="nav-num">10</span>
+              <span class="nav-title">架构与调用链：一次请求到底经过哪些层</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/11-tradeoffs.html">
+              <span class="nav-num">11</span>
+              <span class="nav-title">设计取舍：每个“为什么”都有一笔账</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../ch/12-risk.html">
+              <span class="nav-num">12</span>
+              <span class="nav-title">风险与边界：哪些话不能说</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">答辩训练</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="../qa.html">
+              <span class="nav-num">问</span>
+              <span class="nav-title">答辩问答库</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../demo.html">
+              <span class="nav-num">演</span>
+              <span class="nav-title">8 分钟演示</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../quiz.html">
+              <span class="nav-num">测</span>
+              <span class="nav-title">自测题</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../flashcards.html">
+              <span class="nav-num">卡</span>
+              <span class="nav-title">概念闪卡</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../mock.html">
+              <span class="nav-num">模</span>
+              <span class="nav-title">模拟答辩</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <button class="nav-more" type="button" data-nav-more aria-expanded="false" aria-controls="sidebar" hidden>展开全部章节</button>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" class="side-foot-link">知识地图</a>
+      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+<article class="chapter" data-chapter="10">
+  <header class="chapter-head">
+    <p class="eyebrow">第 10 章 <span class="dot">·</span> 约 13 分钟</p>
+    <h1>架构与调用链：一次请求到底经过哪些层</h1>
+<p class="lede">静态的分层图很容易画，难的是把“从点击到数据库”的路径说清楚。这一章用三条真实调用链，把入口、控制器、服务、解析器、规则、数据库串起来。</p>    <div class="pitch">
+      <span class="pitch-label">一句话答辩</span>
+      <p>run.py 起两个 Flask app，共用一个 SQLite；server.py 是唯一控制器，services 承担业务编排，extract/rules 只做纯计算；登录、建作业、提交批改三条链覆盖了大部分代码。</p>
+    </div>
+  </header>
+
+  <div class="chapter-body prose">
+    <h2 id="启动-两个-app-一个库">启动：两个 app，一个库</h2>
+<p><code>run.py</code> 的 <code>main()</code> 做五件事：</p>
+<ol>
+<li>解析命令行（<code>--port/--student-port/--single/--demo/--data-dir/--open</code>）；</li>
+<li>把 <code>vendor/</code> 插到 <code>sys.path[0]</code>，让 <code>pypdfium2</code> 可导入；</li>
+<li>处理 <code>--data-dir</code>，必要时 seed 演示数据；</li>
+<li><code>create_app(&quot;teacher&quot;)</code> + <code>create_app(&quot;student&quot;)</code>；</li>
+<li>两个 <code>make_server()</code> 各起一个 WSGI server，主线程等待。</li>
+</ol>
+<pre><code class="language-python">teacher = make_server(&quot;127.0.0.1&quot;, args.port, create_app(&quot;teacher&quot;))
+student = make_server(&quot;127.0.0.1&quot;, args.student_port, create_app(&quot;student&quot;))
+</code></pre>
+<p>两个 app 共用 <code>config.DB_PATH</code>，不是两个库。<code>--single</code> 只起教师端；<code>--demo</code> 会重置演示数据。</p>
+<p><code>create_app(role)</code> 在 <code>app/server.py:218</code>：</p>
+<ul>
+<li>设置模板/静态绝对路径（<code>config.PKG_DIR/app/web</code>）；</li>
+<li><code>MAX_CONTENT_LENGTH = MAX_UPLOAD_BYTES * 10</code>（200MB 请求体，给多附件/批量留余量）；</li>
+<li>注册 <code>before_request</code>：加载当前用户、初始化 <code>g.db</code>、角色越界 <code>abort(404)</code>；</li>
+<li>注册所有路由；</li>
+<li><code>db.init_db()</code> 幂等建表。</li>
+</ul>
+<figure class="code-card" data-ref="app/server.py:218-253" data-code="_ANSWER_FILENAME_RE = re.compile(r&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;)
+
+
+def create_app(role: str | None = None) -&gt; Flask:
+    &quot;&quot;&quot;创建 Flask 应用。
+
+    role 为 None 时是 1.8 那样的单端口模式（一个端口同时服务教师与学生）；
+    传 &quot;teacher&quot; / &quot;student&quot; 时进入 1.9 的分端口模式：
+    - 两个端口的 cookie 名不同（浏览器 cookie 不按端口隔离，同名会互相顶掉登录态）；
+    - 教师端口只服务 /teacher/*，学生端口只服务 /student/*，越界一律 404；
+    - 登录时校验账号角色，走错端口会提示去另一个端口。
+    &quot;&quot;&quot;
+    # 模板/静态文件用绝对路径，打包成 exe 后也能找到（资源随 _MEIPASS 一起释放）
+    web_root = config.PKG_DIR / &quot;app&quot; / &quot;web&quot;
+    app = Flask(
+        __name__,
+        template_folder=str(web_root / &quot;templates&quot;),
+        static_folder=str(web_root / &quot;static&quot;),
+    )
+    app.secret_key = config.SECRET_KEY
+    app.config[&quot;MAX_CONTENT_LENGTH&quot;] = config.MAX_UPLOAD_BYTES * 10
+    app.config[&quot;JSON_AS_ASCII&quot;] = False
+    app.config[&quot;APP_ROLE&quot;] = role or &quot;&quot;
+    app.config[&quot;SESSION_COOKIE_NAME&quot;] = _session_cookie_name(role)
+    app.config[&quot;SESSION_COOKIE_SAMESITE&quot;] = &quot;Lax&quot;
+    # 表格题的文字素材在 JSON 里用竖线分隔单元格；展示时去掉竖线、一行一条
+    app.add_template_filter(material_text.flatten, &quot;material_text&quot;)
+    # 页面与下载统一用“作业名_文件名”，避免一叠同名文件分不清
+    app.add_template_filter(lambda name, prefix: _with_prefix(prefix, name), &quot;with_prefix&quot;)
+
+    db.init_db()
+
+    # ---------------- 请求生命周期 ----------------
+    @app.before_request
+    def _open_db():
+        # 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）
+        if role and _role_blocked(role, request.path):
+            abort(404)
+        g.db = db.connect()
+
+    @app.teardown_appcontext
+    def _close_db(exc):"><div class="code-head"><span class="code-file">create_app 的骨架</span><span class="code-range">215–256</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">215</span><span class="n">_ANSWER_FILENAME_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;</span><span class="p">)</span>
+<span class="linenos">216</span>
+<span class="linenos">217</span>
+<span class="linenos">218</span><span class="k">def</span> <span class="nf">create_app</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span>
+<span class="linenos">219</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;创建 Flask 应用。</span>
+<span class="linenos">220</span>
+<span class="linenos">221</span><span class="sd">    role 为 None 时是 1.8 那样的单端口模式（一个端口同时服务教师与学生）；</span>
+<span class="linenos">222</span><span class="sd">    传 &quot;teacher&quot; / &quot;student&quot; 时进入 1.9 的分端口模式：</span>
+<span class="linenos">223</span><span class="sd">    - 两个端口的 cookie 名不同（浏览器 cookie 不按端口隔离，同名会互相顶掉登录态）；</span>
+<span class="linenos">224</span><span class="sd">    - 教师端口只服务 /teacher/*，学生端口只服务 /student/*，越界一律 404；</span>
+<span class="linenos">225</span><span class="sd">    - 登录时校验账号角色，走错端口会提示去另一个端口。</span>
+<span class="linenos">226</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">227</span>    <span class="c1"># 模板/静态文件用绝对路径，打包成 exe 后也能找到（资源随 _MEIPASS 一起释放）</span>
+<span class="linenos">228</span>    <span class="n">web_root</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">PKG_DIR</span> <span class="o">/</span> <span class="s2">&quot;app&quot;</span> <span class="o">/</span> <span class="s2">&quot;web&quot;</span>
+<span class="linenos">229</span>    <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span>
+<span class="linenos">230</span>        <span class="vm">__name__</span><span class="p">,</span>
+<span class="linenos">231</span>        <span class="n">template_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;templates&quot;</span><span class="p">),</span>
+<span class="linenos">232</span>        <span class="n">static_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;static&quot;</span><span class="p">),</span>
+<span class="linenos">233</span>    <span class="p">)</span>
+<span class="linenos">234</span>    <span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">SECRET_KEY</span>
+<span class="linenos">235</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;MAX_CONTENT_LENGTH&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_UPLOAD_BYTES</span> <span class="o">*</span> <span class="mi">10</span>
+<span class="linenos">236</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;JSON_AS_ASCII&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">237</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROLE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">role</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">238</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_NAME&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_session_cookie_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+<span class="linenos">239</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_SAMESITE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Lax&quot;</span>
+<span class="linenos">240</span>    <span class="c1"># 表格题的文字素材在 JSON 里用竖线分隔单元格；展示时去掉竖线、一行一条</span>
+<span class="linenos">241</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="n">material_text</span><span class="o">.</span><span class="n">flatten</span><span class="p">,</span> <span class="s2">&quot;material_text&quot;</span><span class="p">)</span>
+<span class="linenos">242</span>    <span class="c1"># 页面与下载统一用“作业名_文件名”，避免一叠同名文件分不清</span>
+<span class="linenos">243</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">name</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="n">_with_prefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="s2">&quot;with_prefix&quot;</span><span class="p">)</span>
+<span class="linenos">244</span>
+<span class="linenos">245</span>    <span class="n">db</span><span class="o">.</span><span class="n">init_db</span><span class="p">()</span>
+<span class="linenos">246</span>
+<span class="linenos">247</span>    <span class="c1"># ---------------- 请求生命周期 ----------------</span>
+<span class="linenos">248</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">before_request</span>
+<span class="linenos">249</span>    <span class="k">def</span> <span class="nf">_open_db</span><span class="p">():</span>
+<span class="linenos">250</span>        <span class="c1"># 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）</span>
+<span class="linenos">251</span>        <span class="k">if</span> <span class="n">role</span> <span class="ow">and</span> <span class="n">_role_blocked</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">):</span>
+<span class="linenos">252</span>            <span class="n">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
+<span class="linenos">253</span>        <span class="n">g</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+<span class="linenos">254</span>
+<span class="linenos">255</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">teardown_appcontext</span>
+<span class="linenos">256</span>    <span class="k">def</span> <span class="nf">_close_db</span><span class="p">(</span><span class="n">exc</span><span class="p">):</span>
+</pre></div>
+</div></figure>
+
+<h2 id="分层不是目录洁癖">分层不是目录洁癖</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层</th>
+  <th>目录</th>
+  <th>职责</th>
+  <th>不该做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>入口</td>
+  <td><code>run.py</code></td>
+  <td>参数、端口、启动</td>
+  <td>业务判断</td>
+</tr>
+<tr>
+  <td>控制器</td>
+  <td><code>app/server.py</code></td>
+  <td>路由、鉴权、取参、渲染</td>
+  <td>解析文档、算分</td>
+</tr>
+<tr>
+  <td>服务</td>
+  <td><code>app/services/</code></td>
+  <td>业务编排、事务、状态机</td>
+  <td>直接拼 HTML</td>
+</tr>
+<tr>
+  <td>解析</td>
+  <td><code>app/extract/</code></td>
+  <td>文件 → 统一模型</td>
+  <td>知道评分规则</td>
+</tr>
+<tr>
+  <td>规则</td>
+  <td><code>app/rules/</code></td>
+  <td>模型 + 参数 → ratio</td>
+  <td>读写数据库</td>
+</tr>
+<tr>
+  <td>视图</td>
+  <td><code>app/web/</code></td>
+  <td>模板、静态、证据渲染</td>
+  <td>改业务状态</td>
+</tr>
+<tr>
+  <td>数据</td>
+  <td><code>app/db.py</code> + <code>schema.sql</code></td>
+  <td>连接、建表</td>
+  <td>业务逻辑</td>
+</tr>
+</tbody>
+</table></div>
+<p>这条边界不是形式主义：<code>app/rules/</code> 不 import <code>sqlite3</code>，所以 34 条规则可以喂构造对象做纯单测；<code>app/extract/</code> 不知道评分点，所以同一份解析结果可以被自由模式和题库模式复用。</p>
+<h2 id="链一-登录">链一：登录</h2>
+<pre><code class="language-text">GET /login → login.html
+POST /login → server.py:login()
+  → users 表按 login 查一行
+  → security.verify_password(明文, 存储 hash)
+  → session[&quot;uid&quot;] = id；按角色写 cookie
+  → redirect 到教师/学生首页
+</code></pre>
+<p>密码不是明文，也不是 bcrypt：<code>sha256(salt + password)</code>，salt 默认 <code>wps-grader-demo-salt</code>，可用 <code>GRADER_SALT</code> 覆盖。比对用 <code>hmac.compare_digest</code>，避免计时攻击。</p>
+<div class="callout warn"><p class="callout-title">这是演示级安全</p><p>固定 salt + 单轮 SHA-256 不适合真实生产；系统定位是单机教学工具。答辩时主动说“这是演示级，生产要换 bcrypt/Argon2 + 每用户 salt”，比被问出来好。</p>
+</div>
+
+<p>双端口下，浏览器可能同时带 <code>wps_teacher</code> 和 <code>wps_student</code> 两个 cookie。<code>current_user()</code> 按当前 app 的 role 取对应 cookie；<code>before_request</code> 再用 <code>ROLE_ONLY_PREFIXES</code> 检查路径前缀，越界直接 404，不泄露“这个页面存在但你没权限”。</p>
+<h2 id="链二-建作业-附件">链二：建作业 + 附件</h2>
+<pre><code class="language-text">POST /teacher/assignments
+  → 校验标题/班级/截止时间
+  → INSERT assignments（含 base_title/seq_no/dir_name）
+  → 保存题目附件/标准答案附件
+  → naming.py 生成上传目录 data/uploads/&lt;科目&gt;/&lt;班级&gt;/a&lt;id&gt;/
+  → INSERT attachments（相对路径）
+  → 若选题库题：写 bank_item_id + bank_version + bank_snapshot_json
+  → redirect 作业详情
+</code></pre>
+<p>关键设计是 <strong>快照</strong>：布置时把题库题 JSON 复制进 <code>assignments.bank_snapshot_json</code>，批改时读快照，不读当前题库。这样老师后来改题库，不会静默改变已布置作业的判分依据。</p>
+<p><code>naming.py</code> 是上传路径的唯一入口；数据库只存相对 <code>BASE_DIR</code> 的路径，换机器/换盘符不影响。附件表跟随 <code>attachments</code>，旧列 <code>attach_path/answer_path</code> 只是兜底。</p>
+<h2 id="链三-学生提交-批改-报告">链三：学生提交 → 批改 → 报告</h2>
+<p>这是系统最长的一条链，也是答辩最该讲的一条。</p>
+<pre><code class="language-text">POST /student/assignments/&lt;id&gt;/submit
+  → 校验登录/班级/截止/扩展名/大小
+  → 落盘 + INSERT submissions(status='pending')
+  → grading.grade_submission(conn, submission_id)
+       → 取提交、作业、快照、rubric
+       → 题库模式：build_points() + normalize_weights()
+       → parse_document(path)  →  DocxDoc / XlsxDoc
+       → 类型校验（docx 题交了 xlsx → error）
+       → bank_grade.grade_bank() 或 engine.grade()
+       → DELETE 旧 reports
+       → content_grade → effective_score
+       → INSERT reports + point_results
+       → UPDATE submissions.status='graded'
+  → preview_service.request_preview()
+  → redirect 报告页
+</code></pre>
+<figure class="code-card" data-ref="app/services/grading.py:24-60" data-code="    pass
+
+
+def grade_submission(conn: sqlite3.Connection, submission_id: int) -&gt; dict[str, Any]:
+    sub = conn.execute(&quot;SELECT * FROM submissions WHERE id = ?&quot;, (submission_id,)).fetchone()
+    if sub is None:
+        raise GradingError(&quot;提交记录不存在&quot;)
+
+    # 题库模式：assignments.bank_item_id 非空时走操作规格批改；否则完全走原有流程
+    assignment = conn.execute(
+        &quot;SELECT id, subject, bank_item_id, bank_snapshot_json FROM assignments WHERE id = ?&quot;,
+        (sub[&quot;assignment_id&quot;],),
+    ).fetchone()
+    bank_item = None
+    if assignment is not None and assignment[&quot;bank_item_id&quot;]:
+        # 只读布置时的快照；老作业没有快照时由 bank.item_for_assignment 回退并补写
+        bank_item = bank.item_for_assignment(conn, assignment)
+        if bank_item is None:
+            msg = &quot;该作业使用的题库题目已不存在，请从题库重新布置&quot;
+            conn.execute(&quot;UPDATE submissions SET status=&#x27;error&#x27;, error_msg=? WHERE id=?&quot;, (msg, submission_id))
+            conn.commit()
+            return {&quot;ok&quot;: False, &quot;error&quot;: msg}
+
+    rub = rubric_service.latest(conn, int(sub[&quot;assignment_id&quot;]))
+    if bank_item is None and rub is None:
+        raise GradingError(&quot;该作业还没有评分点方案，请先录入评分点&quot;)
+    target_type = bank_item[&quot;subject&quot;] if bank_item else rub[&quot;target_type&quot;]
+
+    points: list[dict[str, Any]] | None = None
+    op_map = None
+    if bank_item is not None:
+        points, op_map = operation_rubric.build_points(bank_item)
+        points = rubric_service.normalize_weights(points)
+        if rub is None or rub[&quot;points&quot;] != points:
+            try:
+                new_id = rubric_service.save(conn, int(sub[&quot;assignment_id&quot;]), target_type, points, &quot;bank&quot;)
+            except rubric_service.RubricError as exc:
+                raise GradingError(f&quot;题库评分点不合法：{exc}&quot;) from exc
+            rub = rubric_service.by_id(conn, new_id)
+
+    path = config.BASE_DIR / sub[&quot;file_path&quot;]
+    if not path.exists():
+        conn.execute(&quot;UPDATE submissions SET status=&#x27;error&#x27;, error_msg=? WHERE id=?&quot;,"><div class="code-head"><span class="code-file">批改入口的前半段</span><span class="code-range">21–63</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">21</span>    <span class="k">pass</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="k">def</span> <span class="nf">grade_submission</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">submission_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="linenos">25</span>    <span class="n">sub</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SELECT * FROM submissions WHERE id = ?&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">submission_id</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="linenos">26</span>    <span class="k">if</span> <span class="n">sub</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">27</span>        <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="s2">&quot;提交记录不存在&quot;</span><span class="p">)</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span>    <span class="c1"># 题库模式：assignments.bank_item_id 非空时走操作规格批改；否则完全走原有流程</span>
+<span class="linenos">30</span>    <span class="n">assignment</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<span class="linenos">31</span>        <span class="s2">&quot;SELECT id, subject, bank_item_id, bank_snapshot_json FROM assignments WHERE id = ?&quot;</span><span class="p">,</span>
+<span class="linenos">32</span>        <span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">&quot;assignment_id&quot;</span><span class="p">],),</span>
+<span class="linenos">33</span>    <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="linenos">34</span>    <span class="n">bank_item</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos">35</span>    <span class="k">if</span> <span class="n">assignment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">assignment</span><span class="p">[</span><span class="s2">&quot;bank_item_id&quot;</span><span class="p">]:</span>
+<span class="linenos">36</span>        <span class="c1"># 只读布置时的快照；老作业没有快照时由 bank.item_for_assignment 回退并补写</span>
+<span class="linenos">37</span>        <span class="n">bank_item</span> <span class="o">=</span> <span class="n">bank</span><span class="o">.</span><span class="n">item_for_assignment</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">assignment</span><span class="p">)</span>
+<span class="linenos">38</span>        <span class="k">if</span> <span class="n">bank_item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">39</span>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;该作业使用的题库题目已不存在，请从题库重新布置&quot;</span>
+<span class="linenos">40</span>            <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;UPDATE submissions SET status=&#39;error&#39;, error_msg=? WHERE id=?&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">submission_id</span><span class="p">))</span>
+<span class="linenos">41</span>            <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="linenos">42</span>            <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;ok&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="n">msg</span><span class="p">}</span>
+<span class="linenos">43</span>
+<span class="linenos">44</span>    <span class="n">rub</span> <span class="o">=</span> <span class="n">rubric_service</span><span class="o">.</span><span class="n">latest</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">&quot;assignment_id&quot;</span><span class="p">]))</span>
+<span class="linenos">45</span>    <span class="k">if</span> <span class="n">bank_item</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">rub</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">46</span>        <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="s2">&quot;该作业还没有评分点方案，请先录入评分点&quot;</span><span class="p">)</span>
+<span class="linenos">47</span>    <span class="n">target_type</span> <span class="o">=</span> <span class="n">bank_item</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">bank_item</span> <span class="k">else</span> <span class="n">rub</span><span class="p">[</span><span class="s2">&quot;target_type&quot;</span><span class="p">]</span>
+<span class="linenos">48</span>
+<span class="linenos">49</span>    <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos">50</span>    <span class="n">op_map</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos">51</span>    <span class="k">if</span> <span class="n">bank_item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">52</span>        <span class="n">points</span><span class="p">,</span> <span class="n">op_map</span> <span class="o">=</span> <span class="n">operation_rubric</span><span class="o">.</span><span class="n">build_points</span><span class="p">(</span><span class="n">bank_item</span><span class="p">)</span>
+<span class="linenos">53</span>        <span class="n">points</span> <span class="o">=</span> <span class="n">rubric_service</span><span class="o">.</span><span class="n">normalize_weights</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+<span class="linenos">54</span>        <span class="k">if</span> <span class="n">rub</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">rub</span><span class="p">[</span><span class="s2">&quot;points&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">points</span><span class="p">:</span>
+<span class="linenos">55</span>            <span class="k">try</span><span class="p">:</span>
+<span class="linenos">56</span>                <span class="n">new_id</span> <span class="o">=</span> <span class="n">rubric_service</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">&quot;assignment_id&quot;</span><span class="p">]),</span> <span class="n">target_type</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="s2">&quot;bank&quot;</span><span class="p">)</span>
+<span class="linenos">57</span>            <span class="k">except</span> <span class="n">rubric_service</span><span class="o">.</span><span class="n">RubricError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<span class="linenos">58</span>                <span class="k">raise</span> <span class="n">GradingError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;题库评分点不合法：</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span> <span class="nn">exc</span>
+<span class="linenos">59</span>            <span class="n">rub</span> <span class="o">=</span> <span class="n">rubric_service</span><span class="o">.</span><span class="n">by_id</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">new_id</span><span class="p">)</span>
+<span class="linenos">60</span>
+<span class="linenos">61</span>    <span class="n">path</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">BASE_DIR</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">&quot;file_path&quot;</span><span class="p">]</span>
+<span class="linenos">62</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+<span class="linenos">63</span>        <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;UPDATE submissions SET status=&#39;error&#39;, error_msg=? WHERE id=?&quot;</span><span class="p">,</span>
+</pre></div>
+</div></figure>
+
+<p>批改是<strong>同步</strong>的：学生在请求里等结果。单份解析毫秒级，规则是纯函数，所以一个班几十份可以几秒到十几秒跑完。预览是<strong>异步</strong>的：WPS COM 导出 PDF 慢且只能单线程，放进后台队列，失败不影响成绩。</p>
+<p>报告页由 <code>_render_report()</code> 组装：<code>grading.report_detail()</code> 取报告 + 明细 + 复核记录，<code>render.py</code> 把证据转成锚点，Jinja2 渲染 <code>report.html</code>。教师视图和学生视图共用模板，靠 <code>teacher_view</code> 和权限裁剪。</p>
+<h2 id="数据层-14-张表怎么分组">数据层：14 张表怎么分组</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>表</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>身份</td>
+  <td><code>classes</code>、<code>users</code></td>
+  <td>班级、教师/学生</td>
+</tr>
+<tr>
+  <td>作业</td>
+  <td><code>assignments</code>、<code>attachments</code>、<code>rubrics</code></td>
+  <td>作业、附件、评分方案</td>
+</tr>
+<tr>
+  <td>提交</td>
+  <td><code>submissions</code>、<code>reports</code>、<code>point_results</code>、<code>reviews</code></td>
+  <td>提交、报告、逐点结果、复核</td>
+</tr>
+<tr>
+  <td>题库</td>
+  <td><code>bank_items</code>、<code>rubric_templates</code>、<code>bank_references</code>、<code>bank_assets</code></td>
+  <td>题目、模板、参考、素材</td>
+</tr>
+<tr>
+  <td>辅助</td>
+  <td><code>llm_calls</code></td>
+  <td>可选 LLM 调用记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>只有 8 个显式索引；<code>class_id</code> 没有外键；<code>rubrics → reports</code> 不级联。这是单机 SQLite 的取舍：外键约束只保关键关系，历史报告不因为删 rubric 而消失。</p>
+<h2 id="三个-看起来像架构-的问题">三个“看起来像架构”的问题</h2>
+<p><strong>“为什么 server.py 3381 行不拆？”</strong> 它是控制器，路由集中在一个文件里，改一个功能不用在多个 blueprint 之间跳。代价是文件大；收益是入口唯一。真要拆，应该按“教师/学生/报告”拆 blueprint，而不是按表拆。</p>
+<p><strong>“为什么 service 之间会互相调用？”</strong> 例如 <code>grading</code> 调 <code>bank</code>、<code>operation_rubric</code>、<code>bank_grade</code>、<code>content_grade</code>。这是业务编排层，允许组合；但解析和规则层不允许反向依赖 service。</p>
+<p><strong>“双端口是不是微服务？”</strong> 不是。两个 Flask app 在同一进程、同一库、同一份代码，只是角色和端口不同。没有服务发现、没有 RPC、没有独立部署。</p>
+<div class="callout quote"><p class="callout-title">一句话答辩</p><p>架构是“一个入口 + 三层纯函数 + 一个事务边界”：server.py 收请求，services 编排，extract/rules 做纯计算，SQLite 落结果；双端口只是两个角色视图，不是两套系统。</p>
+</div>
+
+<div class="callout exam"><p class="callout-title">这一章最可能被问</p><p>“一次批改经过哪些函数？”——按链三背到 <code>grade_submission → parse_document → grade_bank/grade → INSERT reports</code>。“为什么解析和规则要分开？”——因为规则可以喂构造对象单测，解析器也可以独立测，不用互相造数据。“server.py 太大怎么办？”——承认入口集中是取舍，给出按角色拆 blueprint 的方案，不要说“这样挺好”。</p>
+</div>
+
+<p><a class="ch-link" href="../ch/11-tradeoffs.html">11 · 设计取舍：每个“为什么”都有一笔账</a> 架构讲完“怎么跑”，下一章讲“为什么这样设计”：几个关键取舍，以及它们各自的代价。</p>
+
+  </div>
+
+  <section class="inline-quiz" aria-labelledby="quiz-title">
+    <div class="section-head">
+      <p class="eyebrow">读完就验</p>
+      <h2 id="quiz-title">本章自测</h2>
+    </div>
+    <div class="quiz-card" data-quiz-id="q10-1">
+      <p class="quiz-q"><span class="q-index">1</span>一次批改的入口函数是哪个？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>app.server.grade_all</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>app.services.grading.grade_submission</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>app.rules.engine.grade</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>app.extract.reader.parse_document</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <div class="quiz-card" data-quiz-id="q10-2">
+      <p class="quiz-q"><span class="q-index">2</span>两个端口是不是两个数据库？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-opt="0"><span class="opt-key">A</span>是，教师库和学生库分开</button>
+        <button class="quiz-opt" type="button" data-opt="1"><span class="opt-key">B</span>不是，两个 Flask app 共用同一个 data/app.db</button>
+        <button class="quiz-opt" type="button" data-opt="2"><span class="opt-key">C</span>是，但会自动同步</button>
+        <button class="quiz-opt" type="button" data-opt="3"><span class="opt-key">D</span>只有 --single 时共用一个</button>
+      </div>
+      <div class="quiz-why" hidden></div>
+    </div>
+    <p class="quiz-note">答案只在本页判定，不记录、不上传。</p>
+  </section>
+
+  <footer class="chapter-foot">
+    <a class="foot-nav prev" href="09-stack.html">
+      <span>上一章</span>
+      <strong>09 · 技术栈：为什么整套系统只有 Flask + SQLite</strong>
+    </a>
+    <a class="foot-nav next" href="11-tradeoffs.html">
+      <span>下一章</span>
+      <strong>11 · 设计取舍：每个“为什么”都有一笔账</strong>
+    </a>
+  </footer>
+</article>
+  </main>
+
+<aside class="rail" aria-label="本章导航">
+  <div class="rail-inner">
+    <div class="rail-block">
+      <p class="rail-label">本章地图</p>
+      <nav class="toc" aria-label="本章小节">
+        <a class="toc-link toc-l2" href="#启动-两个-app-一个库">启动：两个 app，一个库</a>
+        <a class="toc-link toc-l2" href="#分层不是目录洁癖">分层不是目录洁癖</a>
+        <a class="toc-link toc-l2" href="#链一-登录">链一：登录</a>
+        <a class="toc-link toc-l2" href="#链二-建作业-附件">链二：建作业 + 附件</a>
+        <a class="toc-link toc-l2" href="#链三-学生提交-批改-报告">链三：学生提交 → 批改 → 报告</a>
+        <a class="toc-link toc-l2" href="#数据层-14-张表怎么分组">数据层：14 张表怎么分组</a>
+        <a class="toc-link toc-l2" href="#三个-看起来像架构-的问题">三个“看起来像架构”的问题</a>
+      </nav>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">关键数字</p>
+      <ul class="num-list">
+<li>82 个 @app.route</li><li>76 条去重路径</li><li>87 个路径+方法</li><li>14 张表</li><li>3381 行 server.py</li>      </ul>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">相关源码</p>
+      <ul class="ref-list">
+        <li><button class="ref ref-quiet" type="button" data-ref="app/server.py:218-253">app/server.py:218-253</button></li>
+        <li><button class="ref ref-quiet" type="button" data-ref="app/services/grading.py:24-60">app/services/grading.py:24-60</button></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="nav-scrim" data-nav-close hidden></div>
+
+<div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal-card search-card">
+    <h2 id="search-title" class="sr-only">搜索全站</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="search-input" placeholder="搜章节、概念、代码文件或答辩题…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-hint">↑↓ 选择 · Enter 打开 · 支持中文与代码路径</p>
+  </div>
+</div>
+
+<div class="modal ref-modal" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-title" hidden>
+  <div class="modal-card ref-card">
+    <div class="ref-head">
+      <div>
+        <p class="eyebrow">源码定位</p>
+        <h2 id="ref-title">app/…</h2>
+      </div>
+      <button class="icon-btn" type="button" data-ref-close aria-label="关闭源码窗口">✕</button>
+    </div>
+    <div class="ref-body" id="ref-body"></div>
+    <div class="ref-foot">
+      <button class="btn btn-ghost" type="button" data-copy-ref>复制代码</button>
+      <span class="muted small" id="ref-meta"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭大图">✕</button>
+  <img alt="">
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

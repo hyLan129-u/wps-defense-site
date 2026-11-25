@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>答辩问答库 · WPS 电子作业自动评阅系统 · 答辩学习站</title>
+<meta name="description" content="58 道题，按老师类型与难度分组">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20h8l5 20 5-14h6l5 14 5-20h8l-8 28h-7l-5-13-5 13h-7z' fill='white'/></svg>">
+</head>
+<body data-page="qa" data-root="">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html" aria-label="回到知识地图">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text">
+      <strong>WPS 自动评阅</strong>
+      <small>答辩学习站 · 引擎 1.9.34</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅主题" title="切换深浅主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
+
+<div class="layout layout--qa">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <nav class="side-nav">
+      <section class="nav-group">
+        <p class="nav-label">零基础</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="index.html">
+              <span class="nav-num">起</span>
+              <span class="nav-title">一次批改的 7 步</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="start.html">
+              <span class="nav-num">认</span>
+              <span class="nav-title">先认 8 个词</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="walk.html">
+              <span class="nav-num">走</span>
+              <span class="nav-title">7 步走完一次批改</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">一次批改的生命周期</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="ch/01-overview.html">
+              <span class="nav-num">01</span>
+              <span class="nav-title">系统全貌：一次提交，怎样变成一份可复核的分数</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/02-data.html">
+              <span class="nav-num">02</span>
+              <span class="nav-title">建题、布置与数据模型：分数在批改之前就已被决定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/03-submit.html">
+              <span class="nav-num">03</span>
+              <span class="nav-title">学生提交：一次上传要过几道门</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/04-parse.html">
+              <span class="nav-num">04</span>
+              <span class="nav-title">解析：把一份 WPS 文件变成可判定的特征</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/05-points.html">
+              <span class="nav-num">05</span>
+              <span class="nav-title">评分点：把“作业要求”翻译成可执行的判定</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/06-rules.html">
+              <span class="nav-num">06</span>
+              <span class="nav-title">规则判定：34 条规则，为什么能覆盖真实作业</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/07-score.html">
+              <span class="nav-num">07</span>
+              <span class="nav-title">算分：为什么权重加起来不是 100</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/08-report.html">
+              <span class="nav-num">08</span>
+              <span class="nav-title">报告、证据、复核与导出</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">深入系统</p>
+        <ul>
+          <li>
+            <a class="nav-link" href="ch/09-stack.html">
+              <span class="nav-num">09</span>
+              <span class="nav-title">技术栈：为什么整套系统只有 Flask + SQLite</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/10-architecture.html">
+              <span class="nav-num">10</span>
+              <span class="nav-title">架构与调用链：一次请求到底经过哪些层</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/11-tradeoffs.html">
+              <span class="nav-num">11</span>
+              <span class="nav-title">设计取舍：每个“为什么”都有一笔账</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="ch/12-risk.html">
+              <span class="nav-num">12</span>
+              <span class="nav-title">风险与边界：哪些话不能说</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="nav-group is-extra">
+        <p class="nav-label">答辩训练</p>
+        <ul>
+          <li>
+            <a class="nav-link is-active" href="qa.html" aria-current="page">
+              <span class="nav-num">问</span>
+              <span class="nav-title">答辩问答库</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="demo.html">
+              <span class="nav-num">演</span>
+              <span class="nav-title">8 分钟演示</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="quiz.html">
+              <span class="nav-num">测</span>
+              <span class="nav-title">自测题</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="flashcards.html">
+              <span class="nav-num">卡</span>
+              <span class="nav-title">概念闪卡</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="mock.html">
+              <span class="nav-num">模</span>
+              <span class="nav-title">模拟答辩</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <button class="nav-more" type="button" data-nav-more aria-expanded="false" aria-controls="sidebar" hidden>展开全部章节</button>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" class="side-foot-link">知识地图</a>
+      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+<div class="page-head">
+  <p class="eyebrow">答辩训练 · 问答库</p>
+  <h1>老师问的，不是功能清单，是判断依据</h1>
+  <p class="lede">每题按“30 秒口径”写：先给结论，再给一条证据，最后主动交代边界。按老师类型分组，因为教学老师问“有没有用”，技术老师问“怎么保证”，论文老师问“凭什么”。</p>
+  <div class="code-stats">
+    <span class="stat-chip"><b>58</b> 道题</span>
+    <span class="stat-chip"><b>3</b> 类老师</span>
+    <span class="stat-chip"><b>3</b> 档难度</span>
+  </div>
+</div>
+
+<div class="filter-bar" style="margin-top:30px">
+  <span class="filter-label">老师</span>
+  <button class="chip is-active" type="button" data-qa-aud="all">全部</button>
+  <button class="chip" type="button" data-qa-aud="教学">教学</button>
+  <button class="chip" type="button" data-qa-aud="技术">技术</button>
+  <button class="chip" type="button" data-qa-aud="论文">论文</button>
+  <span class="filter-label" style="margin-left:10px">难度</span>
+  <button class="chip is-active" type="button" data-qa-tier="all">全部</button>
+  <button class="chip" type="button" data-qa-tier="必答">必答</button>
+  <button class="chip" type="button" data-qa-tier="追问">追问</button>
+  <button class="chip" type="button" data-qa-tier="陷阱">陷阱</button>
+  <input class="qa-search" id="qa-search" type="search" placeholder="搜题目、答案或关键词…" aria-label="搜索答辩题">
+  <span class="qa-count" id="qa-count">58 题</span>
+</div>
+
+<section class="qa-group" data-qa-group="教学" style="margin-bottom:38px">
+  <div class="section-head" style="margin-bottom:16px">
+    <p class="eyebrow">教学老师 · 20 题</p>
+    <h2>“这东西上课真的能用吗？”</h2>
+  </div>
+  <div class="qa-list">
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="这系统到底替老师干什么？ 它替我做三件事——把学生交上来的 word/excel 按题面逐项检查格式和结构，告诉我哪一项没做对、在文件哪个位置，再把覆盖不足或明显空壳的作业挑出来让我复核。内容写得对不对，我不指望它判。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-01</span><span>这系统到底替老师干什么？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>它替我做三件事——把学生交上来的 Word/Excel 按题面逐项检查格式和结构，告诉我哪一项没做对、在文件哪个位置，再把覆盖不足或明显空壳的作业挑出来让我复核。内容写得对不对，我不指望它判。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那它判不了的，我是不是还得全看一遍？→ 教-11。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/web/templates/report.html:202">app/web/templates/report.html:202</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/01-overview.html">回到 01 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="我要准备什么才能用？ 一台 windows 电脑、浏览器就行；装 wps 是为了转旧格式和看 pdf 预览，不装也能批 docx/xlsx。题库里 15 道题可以直接布置，也可以自己建题、传标准作业。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-02</span><span>我要准备什么才能用？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>一台 Windows 电脑、浏览器就行；装 WPS 是为了转旧格式和看 PDF 预览，不装也能批 docx/xlsx。题库里 15 道题可以直接布置，也可以自己建题、传标准作业。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>我自己建题要写代码吗？→ 教-03。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/02-data.html">回到 02 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="我不会写评分规则怎么办？ 不用写代码。题库题直接布置；自己的题可以传一份标准作业，系统按结构生成评分点草稿，我再改权重；也可以让 ai 生成草稿，但它只是草稿，默认不参与判分。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-03</span><span>我不会写评分规则怎么办？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>不用写代码。题库题直接布置；自己的题可以传一份标准作业，系统按结构生成评分点草稿，我再改权重；也可以让 AI 生成草稿，但它只是草稿，默认不参与判分。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>生成的评分点准吗？→ 教-09。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/05-points.html">回到 05 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="追问" data-text="题库只有 15 道，我的课不止这些题？ 15 道是答辩用的收敛样板，不是能力上限。规则有 34 种、操作原子 28 个，自由建题可以建任意 office 题；题库只是把最常见的题型先做好。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-04</span><span>题库只有 15 道，我的课不止这些题？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>15 道是答辩用的收敛样板，不是能力上限。规则有 34 种、操作原子 28 个，自由建题可以建任意 Office 题；题库只是把最常见的题型先做好。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那为什么答辩只留 15 道？→ 论-11。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/bank.py:25">app/services/bank.py:25</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/02-data.html">回到 02 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="学生交 .doc 或 wps 格式怎么办？ 支持 .doc/.wps/.et 这些旧格式，系统会调本机 wps 转成 docx/xlsx 再批。转失败只标记这一份，不影响其他作业；所以答辩机最好装 wps。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-05</span><span>学生交 .doc 或 WPS 格式怎么办？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>支持 .doc/.wps/.et 这些旧格式，系统会调本机 WPS 转成 docx/xlsx 再批。转失败只标记这一份，不影响其他作业；所以答辩机最好装 WPS。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>没装 WPS 会怎样？→ 教-19。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/legacy_convert.py:106">app/services/legacy_convert.py:106</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/04-parse.html">回到 04 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="追问" data-text="一个班 50 份要批多久？ 单份解析是毫秒级，我实测 docx 4.3 毫秒、xlsx 4.0 毫秒；批改是串行排队，50 份的量级是秒到十几秒。但我没做 50 份的正式压测，不敢给承诺。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-06</span><span>一个班 50 份要批多久？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>单份解析是毫秒级，我实测 docx 4.3 毫秒、xlsx 4.0 毫秒；批改是串行排队，50 份的量级是秒到十几秒。但我没做 50 份的正式压测，不敢给承诺。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>能多个人同时批吗？→ 技-16。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/10-architecture.html">回到 10 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="分数怎么算？权重加起来为什么不是 100？ 权重是相对值，不是百分比。系统只把“能判定的项”放进分母，按权重归一到 100；所以页面上权重合计 79.98 是正常的，它表示相对重要性。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-07</span><span>分数怎么算？权重加起来为什么不是 100？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>权重是相对值，不是百分比。系统只把“能判定的项”放进分母，按权重归一到 100；所以页面上权重合计 79.98 是正常的，它表示相对重要性。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那没判的项去哪了？→ 技-10。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:108-109">app/rules/engine.py:108-109</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="追问" data-text="同一道题两个人差 30 分合理吗？ 先看差在哪。报告会拆到每个评分点：是整条规则没过、还是规则里错了几项按比例扣、还是触发了封顶。差 30 分通常不是“感觉”，是某条高权重规则或 gate。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-08</span><span>同一道题两个人差 30 分合理吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>先看差在哪。报告会拆到每个评分点：是整条规则没过、还是规则里错了几项按比例扣、还是触发了封顶。差 30 分通常不是“感觉”，是某条高权重规则或 gate。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>会不会是系统判错？→ 教-09。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:84">app/rules/engine.py:84</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="系统判错了怎么办？ 进复核队列，点开这份作业，看它指的证据；确认判错就改分，系统会记下原分、新分、理由和时间。导出时用我确认后的最终分。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-09</span><span>系统判错了怎么办？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>进复核队列，点开这份作业，看它指的证据；确认判错就改分，系统会记下原分、新分、理由和时间。导出时用我确认后的最终分。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>改了分会不会影响统计？→ 教-16。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/grading.py:287-313">app/services/grading.py:287-313</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="为什么这份在待复核？ 四种情况：可判定覆盖不到 60%、有关键点没过、内容分在 40 到 69 之间、或者整份是空壳。它不是“判错了”，是“我不敢自己签字”。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-10</span><span>为什么这份在待复核？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>四种情况：可判定覆盖不到 60%、有关键点没过、内容分在 40 到 69 之间、或者整份是空壳。它不是“判错了”，是“我不敢自己签字”。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>覆盖不到 60% 是什么意思？→ 技-10。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:112">app/rules/engine.py:112</button><button class="ref" type="button" data-ref="app/services/content_grade.py:103-119">app/services/content_grade.py:103-119</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="内容分是什么？算成绩吗？ 内容分只做闸门，不是教学分。唯一的教学分是格式规范分；内容分低会触发复核或把有效分封到 40，避免“格式全对、内容是空壳”直接拿满分。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-11</span><span>内容分是什么？算成绩吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>内容分只做闸门，不是教学分。唯一的教学分是格式规范分；内容分低会触发复核或把有效分封到 40，避免“格式全对、内容是空壳”直接拿满分。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那内容分高是不是说明写得好？→ 教-15。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/web/templates/report.html:97">app/web/templates/report.html:97</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="学生说冤，我怎么解释？ 我不跟他争“我觉得”，直接点证据：这一项要求是什么、文件里实际是什么、在第几段第几个单元格。规则和权重都写在题库里，他可以自己看。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-12</span><span>学生说冤，我怎么解释？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>我不跟他争“我觉得”，直接点证据：这一项要求是什么、文件里实际是什么、在第几段第几个单元格。规则和权重都写在题库里，他可以自己看。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>学生不认呢？→ 教-18。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/web/templates/report.html:229">app/web/templates/report.html:229</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="陷阱" data-text="空白作业为什么不是 0 分？ 因为空白 docx 默认就是 a4、默认页边距、默认宋体，这些项本来就合规，会拿到“合规比例”的分，大概 11 到 18 分。所以我加了空壳闸门：正文不到 20 字或有效单元格不到 5 个，内容分 0、强制复核、有效分封顶 40。它不是 0，但也不会被当成好作业。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-13</span><span>空白作业为什么不是 0 分？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>因为空白 docx 默认就是 A4、默认页边距、默认宋体，这些项本来就合规，会拿到“合规比例”的分，大概 11 到 18 分。所以我加了空壳闸门：正文不到 20 字或有效单元格不到 5 个，内容分 0、强制复核、有效分封顶 40。它不是 0，但也不会被当成好作业。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那这个分数会不会被人拿去做排名？→ 教-16。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/content_grade.py:54-89">app/services/content_grade.py:54-89</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="“封顶 40”是什么？ 每道题有一两个“关键操作”，比如必须插一张表、必须把工作表改名。这些没做，后面的格式再漂亮也只给到 40，不是清零。40 是“明显不及格但保留区分度”的经验值。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-14</span><span>“封顶 40”是什么？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>每道题有一两个“关键操作”，比如必须插一张表、必须把工作表改名。这些没做，后面的格式再漂亮也只给到 40，不是清零。40 是“明显不及格但保留区分度”的经验值。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>为什么是 40 不是 0？→ 论-10。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:71">app/rules/engine.py:71</button><button class="ref" type="button" data-ref="app/web/templates/report.html:51-57">app/web/templates/report.html:51-57</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="陷阱" data-text="图表画得对不对能判吗？ 只能判“有没有图、图类型对不对、标题和系列数对不对”，图里的数据对不对、结论对不对，判不了。这是静态检查的边界，我在报告里也不会假装它判了。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-15</span><span>图表画得对不对能判吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>只能判“有没有图、图类型对不对、标题和系列数对不对”，图里的数据对不对、结论对不对，判不了。这是静态检查的边界，我在报告里也不会假装它判了。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那这类题怎么打分？→ 教-11。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/06-rules.html">回到 06 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="成绩怎么导出？待复核的怎么办？ 导出 excel，一人一行。待复核的那几行“最终分”是空的，另给一列“建议分”，并标状态；我不会偷偷把建议分写成最终分。教务汇总时要先处理待复核。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-16</span><span>成绩怎么导出？待复核的怎么办？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>导出 Excel，一人一行。待复核的那几行“最终分”是空的，另给一列“建议分”，并标状态；我不会偷偷把建议分写成最终分。教务汇总时要先处理待复核。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>为什么不在导出时自动用建议分？→ 论-14。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/export.py:42-46">app/services/export.py:42-46</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="学生能看到别人的分吗？ 不能。教师端和学生端是两个端口、两套 cookie；学生只能看自己的报告，接口也做了归属校验，学号对不上直接 403。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-17</span><span>学生能看到别人的分吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>不能。教师端和学生端是两个端口、两套 cookie；学生只能看自己的报告，接口也做了归属校验，学号对不上直接 403。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>学生能改自己的提交吗？→ 教-18。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/03-submit.html">回到 03 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="能改分、返还重交吗？留痕吗？ 能改分，也能返还让学生重交；改分记原分、新分、理由、时间，重交会生成新的提交记录，旧报告不覆盖。这样月底查账能说清。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-18</span><span>能改分、返还重交吗？留痕吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>能改分，也能返还让学生重交；改分记原分、新分、理由、时间，重交会生成新的提交记录，旧报告不覆盖。这样月底查账能说清。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>重交后旧分还算吗？→ 教-16。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="换电脑、断网能用吗？ 能。它是单机 exe，数据在本地，断网不影响批改；只有两件事要本机 wps：旧格式转换和 pdf 预览。预览失败不影响分数。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-19</span><span>换电脑、断网能用吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>能。它是单机 exe，数据在本地，断网不影响批改；只有两件事要本机 WPS：旧格式转换和 PDF 预览。预览失败不影响分数。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>数据怎么备份？→ 教-02。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="教学" data-tier="必答" data-text="这系统会取代老师吗？ 不会，也不该。它取代的是“逐份量页边距、数字号、数表格”这种重复劳动；判断内容对不对、给不给分、怎么反馈，仍然是我。系统只是把可疑的挑出来，让我把时间花在判断上。">
+      <summary>
+        <div class="qa-q"><span class="q-id">教-20</span><span>这系统会取代老师吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-教学">教学</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>不会，也不该。它取代的是“逐份量页边距、数字号、数表格”这种重复劳动；判断内容对不对、给不给分、怎么反馈，仍然是我。系统只是把可疑的挑出来，让我把时间花在判断上。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那它的价值怎么衡量？→ 论-04。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="qa-group" data-qa-group="技术" style="margin-bottom:38px">
+  <div class="section-head" style="margin-bottom:16px">
+    <p class="eyebrow">技术老师 · 20 题</p>
+    <h2>“你怎么保证它判得对？”</h2>
+  </div>
+  <div class="qa-list">
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="整体架构是什么？ 浏览器 + flask 服务端渲染，sqlite 存数据，教师端 5000、学生端 5001 两个端口。请求进来先解析 office 文件成统一特征模型，再跑规则，算分、落库、渲染报告。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-01</span><span>整体架构是什么？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>浏览器 + Flask 服务端渲染，SQLite 存数据，教师端 5000、学生端 5001 两个端口。请求进来先解析 Office 文件成统一特征模型，再跑规则，算分、落库、渲染报告。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>为什么不用前后端分离？→ 技-02。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/server.py:218">app/server.py:218</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/10-architecture.html">回到 10 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="为什么不用 vue/react？ 交付目标是“老师双击就能用”，不想带 node 构建链。页面以表单、表格、报告为主，jinja2 + 一个 app.js 够用，也少一层部署故障。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-02</span><span>为什么不用 Vue/React？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>交付目标是“老师双击就能用”，不想带 Node 构建链。页面以表单、表格、报告为主，Jinja2 + 一个 app.js 够用，也少一层部署故障。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>交互复杂了怎么办？→ 技-03。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="为什么 sqlite 不是 mysql？ 单机、单教师、一个班几十人，sqlite 零安装最合适。开了 wal，读不挡写；短板是多人同时写，这也不是当前场景。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-03</span><span>为什么 SQLite 不是 MySQL？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>单机、单教师、一个班几十人，SQLite 零安装最合适。开了 WAL，读不挡写；短板是多人同时写，这也不是当前场景。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>多教师一起用会怎样？→ 技-16。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="为什么手写 ooxml 解析，不用 python-docx/openpyxl？ 两个原因。一是部署环境装不了第三方包，只能带 flask；二是判分要看到样式继承、主题字体、域、修订这些底层信息，通用库反而挡着。代价是边角要自己补。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-04</span><span>为什么手写 OOXML 解析，不用 python-docx/openpyxl？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>两个原因。一是部署环境装不了第三方包，只能带 Flask；二是判分要看到样式继承、主题字体、域、修订这些底层信息，通用库反而挡着。代价是边角要自己补。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>手写的解析靠谱吗？→ 技-05。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="docx 样式继承怎么处理？ 从 styles.xml 的 basedon 链往上找，叠加 docdefaults，再叠直接格式；主题字体去 theme1.xml 查。wps 存的文件主题字体经常空着，这块专门打了补丁。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-05</span><span>docx 样式继承怎么处理？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>从 <code>styles.xml</code> 的 basedOn 链往上找，叠加 docDefaults，再叠直接格式；主题字体去 <code>theme1.xml</code> 查。WPS 存的文件主题字体经常空着，这块专门打了补丁。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那还是会看错吧？→ 风险 R1/R5。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/extract/docx.py:78-140">app/extract/docx.py:78-140</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/04-parse.html">回到 04 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="xlsx 怎么解析？ 解共享字符串、样式表、合并单元格、图表和 sheet 关系；公式读 excel 缓存的计算结果，不自己执行公式。合并区域按左上角取值，样式按单元格样式索引还原。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-06</span><span>xlsx 怎么解析？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>解共享字符串、样式表、合并单元格、图表和 sheet 关系；公式读 Excel 缓存的计算结果，不自己执行公式。合并区域按左上角取值，样式按单元格样式索引还原。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>公式没缓存呢？→ 技-07。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/04-parse.html">回到 04 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="陷阱" data-text="公式判得准吗？ 有缓存值就按明细重算比对；没有缓存时只能判“公式写法/引用对不对”，判不了结果。这是静态检查的边界，我不会说它执行了公式。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-07</span><span>公式判得准吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>有缓存值就按明细重算比对；没有缓存时只能判“公式写法/引用对不对”，判不了结果。这是静态检查的边界，我不会说它执行了公式。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那学生手填一个数能骗过吗？→ 风险 R4。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="规则引擎怎么工作？ 每条规则用 @rule 注册，输入是解析后的特征模型，输出 pass/partial/fail/unverifiable 和一个比例。引擎按权重加权，只把可判定的权重放进分母，归一到 100。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-08</span><span>规则引擎怎么工作？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>每条规则用 <code>@rule</code> 注册，输入是解析后的特征模型，输出 pass/partial/fail/unverifiable 和一个比例。引擎按权重加权，只把可判定的权重放进分母，归一到 100。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>部分分怎么来的？→ 技-09。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:58">app/rules/engine.py:58</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/06-rules.html">回到 06 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="部分分怎么算？ 规则内部先算通过项除以总项，比如页边距四条边错一条就是 3/4；再乘这条规则的权重。所以“权重 20”不代表错一点扣 20，可能只扣 5。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-09</span><span>部分分怎么算？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>规则内部先算通过项除以总项，比如页边距四条边错一条就是 3/4；再乘这条规则的权重。所以“权重 20”不代表错一点扣 20，可能只扣 5。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>老师能看懂吗？→ 风险 R6。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="覆盖率、复核阈值是什么？ 覆盖率 = 能判定的权重 / 总权重。低于 0.6 就强制复核；另外有关键点没过也复核。覆盖率 100% 只说明“都判了”，跟得多少分没关系。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-10</span><span>覆盖率、复核阈值是什么？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>覆盖率 = 能判定的权重 / 总权重。低于 0.6 就强制复核；另外有关键点没过也复核。覆盖率 100% 只说明“都判了”，跟得多少分没关系。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那 100% 覆盖还可能是低分？→ 技-11。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:19">app/rules/engine.py:19</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="gate 怎么实现？ 操作目录里给两个操作标了 gate=true：插表、改工作表名。题库聚合时只要这两个操作整体失败，就记 gate_failed，总分封顶 40。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-11</span><span>gate 怎么实现？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>操作目录里给两个操作标了 <code>gate=True</code>：插表、改工作表名。题库聚合时只要这两个操作整体失败，就记 <code>gate_failed</code>，总分封顶 40。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>一个表名错一个字也封顶？→ 风险 R7。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/bank.py:25-87">app/services/bank.py:25-87</button><button class="ref" type="button" data-ref="app/rules/engine.py:110-111">app/rules/engine.py:110-111</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="内容闸门怎么算？ 15 题里 6 题有关键点覆盖，其余只做空壳检查。空壳是 docx 正文不到 20 字、xlsx 有效单元格不到 5 个；内容分低于 40 封顶 40，40 到 69 强制复核，70 以上不拦。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-12</span><span>内容闸门怎么算？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>15 题里 6 题有关键点覆盖，其余只做空壳检查。空壳是 docx 正文不到 20 字、xlsx 有效单元格不到 5 个；内容分低于 40 封顶 40，40 到 69 强制复核，70 以上不拦。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>内容分是语义理解吗？→ 技-13。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/content_grade.py:24-31">app/services/content_grade.py:24-31</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="陷阱" data-text="内容分是 ai 判的吗？ 不是。内容分是确定性的：关键点覆盖、空壳、重复度，全是可枚举的。它不判断“这句话说得对不对”，所以叫闸门，不叫内容评分。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-13</span><span>内容分是 AI 判的吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>不是。内容分是确定性的：关键点覆盖、空壳、重复度，全是可枚举的。它不判断“这句话说得对不对”，所以叫闸门，不叫内容评分。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那为什么还要内容分？→ 教-11。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/content_grade.py:1-10">app/services/content_grade.py:1-10</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/05-points.html">回到 05 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="证据怎么定位到段落/单元格？ 解析时每个段落、表格、单元格、工作表都带锚点；规则输出证据时记下锚点；报告页把它还原成可点的位置，点“跳到证据”就定位到那一段或那一格。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-14</span><span>证据怎么定位到段落/单元格？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>解析时每个段落、表格、单元格、工作表都带锚点；规则输出证据时记下锚点；报告页把它还原成可点的位置，点“跳到证据”就定位到那一段或那一格。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>这个视图是 WPS 截图吗？→ 技-18。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="为什么 14 张表？ 按职责分：班级、用户、作业、附件、评分点、提交、报告、逐点结果、复核、llm 调用、题库、模板、题库引用、题库素材。报告和逐点分开，是为了重批时只换结果、不动提交。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-15</span><span>为什么 14 张表？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>按职责分：班级、用户、作业、附件、评分点、提交、报告、逐点结果、复核、LLM 调用、题库、模板、题库引用、题库素材。报告和逐点分开，是为了重批时只换结果、不动提交。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>会不会过度设计？→ 论-04。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/02-data.html">回到 02 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="性能瓶颈在哪？能并发吗？ 瓶颈在解析和报告渲染，单份毫秒到几十毫秒；批量是串行排队，两个端口各一个线程。没做并发压测，定位就是单机单教师、一个班几十份。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-16</span><span>性能瓶颈在哪？能并发吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>瓶颈在解析和报告渲染，单份毫秒到几十毫秒；批量是串行排队，两个端口各一个线程。没做并发压测，定位就是单机单教师、一个班几十份。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>50 个人同时交呢？→ 风险 R11。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/10-architecture.html">回到 10 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="上传安全怎么防？ 后缀白名单只收 docx/xlsx/docm/xlsm，单文件 20mb，解压总大小 200mb、最多 5000 个条目，zip 内路径做校验防穿越；解析失败只标记该份。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-17</span><span>上传安全怎么防？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>后缀白名单只收 docx/xlsx/docm/xlsm，单文件 20MB，解压总大小 200MB、最多 5000 个条目，zip 内路径做校验防穿越；解析失败只标记该份。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>还有别的安全问题吗？→ 风险 R12。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/03-submit.html">回到 03 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="陷阱" data-text="预览是 wps 截图吗？ 不是。预览是把解析出来的特征重新渲染成 html/首页图，用于定位证据，不是像素级还原；分页可能和 wps 不一样，xlsx 没设打印区域还可能多页。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-18</span><span>预览是 WPS 截图吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>不是。预览是把解析出来的特征重新渲染成 HTML/首页图，用于定位证据，不是像素级还原；分页可能和 WPS 不一样，xlsx 没设打印区域还可能多页。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那学生看到的版式会变吗？→ 风险 R15。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/web/render.py:383">app/web/render.py:383</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/08-report.html">回到 08 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="必答" data-text="大模型用在哪？关了会怎样？ 只用在评分点草稿和评语建议，默认关闭，不参与自动分。关了系统照常批改，只是少一个“帮我起草”的入口。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-19</span><span>大模型用在哪？关了会怎样？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>只用在评分点草稿和评语建议，默认关闭，不参与自动分。关了系统照常批改，只是少一个“帮我起草”的入口。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>为什么不用大模型直接打分？→ 论-15。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="技术" data-tier="追问" data-text="怎么打包部署？ pyinstaller 打成 exe，双击起服务并自动开浏览器，数据在 exe 同目录；换机整目录拷，不装 python 也能跑。">
+      <summary>
+        <div class="qa-q"><span class="q-id">技-20</span><span>怎么打包部署？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-技术">技术</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>PyInstaller 打成 exe，双击起服务并自动开浏览器，数据在 exe 同目录；换机整目录拷，不装 Python 也能跑。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>答辩机要准备什么？→ 第 3 节演示清单。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="qa-group" data-qa-group="论文" style="margin-bottom:38px">
+  <div class="section-head" style="margin-bottom:16px">
+    <p class="eyebrow">论文老师 · 18 题</p>
+    <h2>“你的贡献到底是什么？”</h2>
+  </div>
+  <div class="qa-list">
+    <details class="qa-item" data-audience="论文" data-tier="必答" data-text="你的创新点是什么？ 三点。第一，把题库的“操作”映射成可解释的评分点，操作、规则、证据是一条链；第二，每条判定都能指到文件里的具体位置，不是只给一个分；第三，用“内容闸门 + 强制复核”处理判不了的部分，而不是假装能判。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-01</span><span>你的创新点是什么？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>三点。第一，把题库的“操作”映射成可解释的评分点，操作、规则、证据是一条链；第二，每条判定都能指到文件里的具体位置，不是只给一个分；第三，用“内容闸门 + 强制复核”处理判不了的部分，而不是假装能判。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>这算方法创新还是工程创新？→ 论-14。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="和 blackboard、雨课堂的自动判分比呢？ 它们主要判客观题、选择题；我判的是 office 文件的终态格式和结构——页边距、样式、表格、公式、图表。场景不同，不直接替代。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-02</span><span>和 Blackboard、雨课堂的自动判分比呢？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>它们主要判客观题、选择题；我判的是 Office 文件的终态格式和结构——页边距、样式、表格、公式、图表。场景不同，不直接替代。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>和格式检查工具比呢？→ 论-03。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="和查重、格式检查工具比呢？ 查重看文本相似度，格式检查给修改建议；我给的是“按题面评分 + 证据 + 复核闭环”，面向的是课程作业打分，不是论文查重。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-03</span><span>和查重、格式检查工具比呢？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>查重看文本相似度，格式检查给修改建议；我给的是“按题面评分 + 证据 + 复核闭环”，面向的是课程作业打分，不是论文查重。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那你的对比实验呢？→ 论-05。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="必答" data-text="工作量怎么体现？ 55 个 python 文件 1.6 万行、34 条规则、28 个操作原子、14 张表、82 条路由、472 条测试；从解析、规则、算分、报告到复核、导出是完整闭环，不是 demo 脚本。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-04</span><span>工作量怎么体现？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>55 个 Python 文件 1.6 万行、34 条规则、28 个操作原子、14 张表、82 条路由、472 条测试；从解析、规则、算分、报告到复核、导出是完整闭环，不是 demo 脚本。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>代码多就等于工作量大吗？→ 论-14。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="陷阱" data-text="对比实验怎么设计的？ 这里我要先纠正一个旧口径：1.7 材料里的 mae 0.02 对 12.03 已经过期，不能再用。现在能说的是：1.9.1 那批 26 道标准作业全满分、对抗集 8/8 拦、9/9 合规满分、10 份教师构造样本格式 mae 10.16；真实课堂的双盲对比还没做。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-05</span><span>对比实验怎么设计的？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>这里我要先纠正一个旧口径：1.7 材料里的 MAE 0.02 对 12.03 已经过期，不能再用。现在能说的是：1.9.1 那批 26 道标准作业全满分、对抗集 8/8 拦、9/9 合规满分、10 份教师构造样本格式 MAE 10.16；真实课堂的双盲对比还没做。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>样本是不是太少？→ 论-07。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="评测指标为什么用操作级，不用分数？ 分数受权重和题面影响，跨题不可比；操作级召回和误杀能归因到“哪个操作没识别出来”。分数只作为一致性参考，不作为主指标。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-06</span><span>评测指标为什么用操作级，不用分数？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>分数受权重和题面影响，跨题不可比；操作级召回和误杀能归因到“哪个操作没识别出来”。分数只作为一致性参考，不作为主指标。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那操作级指标现在是多少？→ 论-05。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="陷阱" data-text="真实课堂验证做了吗？ 没有。我做的是演示库 120 份、评测集 117 条、10 份教师构造样本和三次走查，都是构造或角色扮演。真实课堂的双盲评分，是我下一步最想补的。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-07</span><span>真实课堂验证做了吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>没有。我做的是演示库 120 份、评测集 117 条、10 份教师构造样本和三次走查，都是构造或角色扮演。真实课堂的双盲评分，是我下一步最想补的。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那你怎么证明它有用？→ 论-13。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="为什么选 wps，不是 office？ 学校环境以 wps 为主，而且 wps 和 office 都是 ooxml，解析层是同一套。wps 只在两处出现：旧格式转换和 pdf 预览，都是可选的。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-08</span><span>为什么选 WPS，不是 Office？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>学校环境以 WPS 为主，而且 WPS 和 Office 都是 OOXML，解析层是同一套。WPS 只在两处出现：旧格式转换和 PDF 预览，都是可选的。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>WPS 特有的坑怎么处理？→ 风险 R8。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/09-stack.html">回到 09 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="自由模式和题库模式的依据？ 老师有两种备课习惯：有标准题就布置题库，没有就自己传标准作业。题库模式在布置时冻结快照，保证改题不追溯已交作业；自由模式则按我当时的评分点判。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-09</span><span>自由模式和题库模式的依据？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>老师有两种备课习惯：有标准题就布置题库，没有就自己传标准作业。题库模式在布置时冻结快照，保证改题不追溯已交作业；自由模式则按我当时的评分点判。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>快照会不会让新题失效？→ 教-04。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/services/grading.py:35-37">app/services/grading.py:35-37</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="权重怎么定？有科学性吗？ 权重是我按教学重点人工定的，题内相对权重，没有做学习优化。40 分封顶也是经验值，不是理论推导——这一点我在论文里会写成设计选择，不写成结论。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-10</span><span>权重怎么定？有科学性吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>权重是我按教学重点人工定的，题内相对权重，没有做学习优化。40 分封顶也是经验值，不是理论推导——这一点我在论文里会写成设计选择，不写成结论。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那凭什么说分数可信？→ 论-06。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <p class="qa-label">证据 · 点开看源码</p>
+          <div class="qa-evidence">
+<button class="ref" type="button" data-ref="app/rules/engine.py:71">app/rules/engine.py:71</button>          </div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/07-score.html">回到 07 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="陷阱" data-text="15 道题是不是太少了？ 15 道是答辩收敛的结果，只留操作数不超过 6 的题，为的是 8 分钟能讲完；被删的 11 道归档在 samples/题库_归档/。能力上规则有 34 种，不是只有 15 题。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-11</span><span>15 道题是不是太少了？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-陷阱">陷阱</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>15 道是答辩收敛的结果，只留操作数不超过 6 的题，为的是 8 分钟能讲完；被删的 11 道归档在 <code>samples/题库_归档/</code>。能力上规则有 34 种，不是只有 15 题。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那你的覆盖面怎么证明？→ 论-12。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="系统可推广吗？ 适合“终态可枚举”的 office 作业：格式规范、表格、公式、图表结构。开放语义题——作文、案例分析——不适合，那需要另一套内容评分，我不假装它能做。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-12</span><span>系统可推广吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>适合“终态可枚举”的 Office 作业：格式规范、表格、公式、图表结构。开放语义题——作文、案例分析——不适合，那需要另一套内容评分，我不假装它能做。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那你怎么处理开放题？→ 论-15。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="做过用户研究吗？ 做了三次走查：一次新老师 10 份作业的首次使用、一次三条建题路径、一次教师视角全流程。都是角色扮演，不是正式可用性测试；发现的问题都改了，但样本不代表真实老师群体。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-13</span><span>做过用户研究吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>做了三次走查：一次新老师 10 份作业的首次使用、一次三条建题路径、一次教师视角全流程。都是角色扮演，不是正式可用性测试；发现的问题都改了，但样本不代表真实老师群体。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>走查发现了什么？→ 风险 R7/R14。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="必答" data-text="贡献是工程还是方法？ 以工程为主：一套零第三方依赖的 ooxml 解析、规则引擎、证据定位和复核闭环。方法上的贡献是把“可判定性”分级，用闸门和复核对不可判定部分做治理，而不是用一个总分假装全判了。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-14</span><span>贡献是工程还是方法？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>以工程为主：一套零第三方依赖的 OOXML 解析、规则引擎、证据定位和复核闭环。方法上的贡献是把“可判定性”分级，用闸门和复核对不可判定部分做治理，而不是用一个总分假装全判了。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那论文的创新点够吗？→ 论-01。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="和 llm 自动评分路线比呢？ llm 适合语义、开放题，但不可复现、成本高、证据弱；我的系统确定性、可解释、离线，适合格式和结构。两者是互补：我判可枚举的，llm 只做草稿和评语，默认关。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-15</span><span>和 LLM 自动评分路线比呢？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>LLM 适合语义、开放题，但不可复现、成本高、证据弱；我的系统确定性、可解释、离线，适合格式和结构。两者是互补：我判可枚举的，LLM 只做草稿和评语，默认关。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>那为什么不干脆全用 LLM？→ 论-16。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="必答" data-text="结果可复现吗？ 可以。代码、题库 json、种子数据都在仓库，reset_demo 能重建 15 题 120 份的演示库，472 条测试跑一遍就知道有没有回归；同一份文件同一版本永远同一分。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-16</span><span>结果可复现吗？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-必答">必答</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>可以。代码、题库 JSON、种子数据都在仓库，<code>reset_demo</code> 能重建 15 题 120 份的演示库，472 条测试跑一遍就知道有没有回归；同一份文件同一版本永远同一分。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>换了引擎版本分数会变吗？→ 风险 R13。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/10-architecture.html">回到 10 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="下一步工作？ 三条：真实课堂双盲校准、把内容评分点从 6 题扩到更多题、把 2.0 的雷同/学情接进来。最优先的是真实语料，不然所有数字都只是“按设计工作”。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-17</span><span>下一步工作？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>三条：真实课堂双盲校准、把内容评分点从 6 题扩到更多题、把 2.0 的雷同/学情接进来。最优先的是真实语料，不然所有数字都只是“按设计工作”。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>为什么先做真实语料？→ 论-07。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/12-risk.html">回到 12 章 →</a>
+        </div>
+      </div>
+    </details>
+    <details class="qa-item" data-audience="论文" data-tier="追问" data-text="如果重做会改什么？ 先定“内容判据”再写规则，而不是先把格式规则写完再补闸门；早点拿真实作业跑，别用自己生成的标准件自评；40 分封顶这种魔法数要么有依据，要么做成可配置。">
+      <summary>
+        <div class="qa-q"><span class="q-id">论-18</span><span>如果重做会改什么？</span></div>
+        <div class="qa-badges">
+          <span class="badge aud-论文">论文</span>
+          <span class="badge tier-追问">追问</span>
+        </div>
+      </summary>
+      <div class="qa-body">
+        <div class="qa-answer"><p>先定“内容判据”再写规则，而不是先把格式规则写完再补闸门；早点拿真实作业跑，别用自己生成的标准件自评；40 分封顶这种魔法数要么有依据，要么做成可配置。</p>
+</div>
+        <div class="qa-block">
+          <p class="qa-label">可能的追问</p>
+          <div class="qa-followup"><p>这些现在能改吗？→ 风险 R7。</p>
+</div>
+        </div>
+        <div class="qa-block">
+          <a class="card-link" href="ch/11-tradeoffs.html">回到 11 章 →</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<p class="empty-state" id="qa-empty" hidden>没有匹配的题。放宽筛选或换个关键词。</p>
+  </main>
+
+</div>
+
+<div class="nav-scrim" data-nav-close hidden></div>
+
+<div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal-card search-card">
+    <h2 id="search-title" class="sr-only">搜索全站</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="search-input" placeholder="搜章节、概念、代码文件或答辩题…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-hint">↑↓ 选择 · Enter 打开 · 支持中文与代码路径</p>
+  </div>
+</div>
+
+<div class="modal ref-modal" id="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-title" hidden>
+  <div class="modal-card ref-card">
+    <div class="ref-head">
+      <div>
+        <p class="eyebrow">源码定位</p>
+        <h2 id="ref-title">app/…</h2>
+      </div>
+      <button class="icon-btn" type="button" data-ref-close aria-label="关闭源码窗口">✕</button>
+    </div>
+    <div class="ref-body" id="ref-body"></div>
+    <div class="ref-foot">
+      <button class="btn btn-ghost" type="button" data-copy-ref>复制代码</button>
+      <span class="muted small" id="ref-meta"></span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭大图">✕</button>
+  <img alt="">
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
