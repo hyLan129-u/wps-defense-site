@@ -199,7 +199,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
   padding: 0 32px;
 }
 .layout--home, .layout--start, .layout--code, .layout--qa, .layout--demo,
-.layout--quiz, .layout--flashcards, .layout--mock {
+.layout--quiz, .layout--flashcards, .layout--mock, .layout--graph {
   grid-template-columns: var(--sidebar) minmax(0, 1fr);
 }
 .layout--home .main { padding-top: 0; }
@@ -979,7 +979,7 @@ body.presenter .cue-script { font-size: 18px; }
 @media (max-width: 980px) {
   :root { --sidebar: 0px; }
   .layout, .layout--home, .layout--code, .layout--qa, .layout--demo,
-  .layout--quiz, .layout--flashcards, .layout--mock { grid-template-columns: minmax(0, 1fr); padding: 0 24px; }
+  .layout--quiz, .layout--flashcards, .layout--mock, .layout--graph, .layout--stack { grid-template-columns: minmax(0, 1fr); padding: 0 24px; }
   .sidebar {
     position: fixed; left: 0; top: var(--topbar); z-index: 50;
     width: 300px; max-width: 86vw; height: calc(100vh - var(--topbar));
@@ -1018,6 +1018,10 @@ body.presenter .cue-script { font-size: 18px; }
   .chapter-head h1 { font-size: 34px; }
   .chapter-head .lede { font-size: 17px; }
   .prose { font-size: 16px; }
+  .layout--stack .prose pre code { font-size: 11px; }
+  .layout--stack .table-wrap table { min-width: 0; width: 100%; font-size: 12px; }
+  .layout--stack .table-wrap th, .layout--stack .table-wrap td { padding: 8px 4px; overflow-wrap: anywhere; }
+  .layout--stack .table-wrap td:first-child { white-space: normal; overflow-wrap: normal; word-break: keep-all; }
   .prose h2 { font-size: 24px; }
   .prose h3 { font-size: 18px; }
   .pitch { grid-template-columns: 1fr; gap: 4px; }
@@ -1221,4 +1225,137 @@ body[data-page="start"] .prose th:first-child { white-space: nowrap; }
   .walk-card { padding: 22px 20px; }
   .walk-head h2 { font-size: 21px; }
   .next-card { padding: 22px 20px; }
+}
+
+/* ------------------------------------------------------------ 知识图谱 */
+.graph-head { max-width: 820px; }
+
+.graph-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.graph-app.has-panel { grid-template-columns: minmax(0, 1fr); }
+.graph-app [hidden] { display: none !important; }
+
+.graph-stage {
+  position: relative;
+  height: clamp(560px, 78vh, 780px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--accent-soft) 60%, transparent), transparent 64%),
+    var(--surface);
+  overflow: hidden;
+}
+.graph-svg { display: block; width: 100%; height: 100%; }
+
+.graph-edge { fill: none; stroke-linecap: round; }
+.graph-edge--member { stroke: var(--line-strong); stroke-width: 1.1; stroke-dasharray: 3 5; opacity: .7; }
+.graph-edge--follow { stroke: var(--accent); stroke-width: 1.3; opacity: .32; }
+.graph-arrow { fill: var(--accent); stroke: none; }
+
+.graph-node { cursor: pointer; outline: none; }
+.graph-node circle.graph-hit { fill: transparent !important; stroke: none !important; pointer-events: all; }
+.graph-node text { stroke: none; }
+.graph-node circle { transition: stroke-width .12s, fill .12s; }
+.graph-node--chapter circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+.graph-node--chapter .graph-ch-num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; fill: var(--accent-2); }
+[data-theme="dark"] .graph-node--chapter .graph-ch-num { fill: var(--accent); }
+.graph-node--chapter .graph-ch-label { font-size: 10.5px; font-weight: 600; fill: var(--ink-2); }
+.graph-node--qa circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+.graph-node--qa.aud-教学 circle { fill: var(--green-soft); stroke: var(--green); }
+.graph-node--qa.aud-技术 circle { fill: var(--blue-soft); stroke: var(--blue); }
+.graph-node--qa.aud-论文 circle { fill: var(--amber-soft); stroke: var(--amber); }
+.graph-label { font-family: var(--font-mono); font-size: 11.5px; fill: var(--muted); pointer-events: none; }
+.graph-node--qa .graph-label { opacity: 0; transition: opacity .12s; }
+.graph-node--qa:hover .graph-label,
+.graph-node--qa.is-selected .graph-label { opacity: 1; }
+.graph-node:focus-visible circle { stroke-width: 3.2; }
+.graph-node.is-selected circle { stroke-width: 3.2; }
+.graph-node.is-selected .graph-label { fill: var(--ink); font-weight: 600; }
+
+.graph-svg.is-focusing .graph-edge { opacity: .08; }
+.graph-svg.is-focusing .graph-edge.is-hot { opacity: .95; stroke-width: 2; }
+.graph-svg.is-focusing .graph-node { opacity: .3; }
+.graph-svg.is-focusing .graph-node.is-hot,
+.graph-svg.is-focusing .graph-node.is-near { opacity: 1; }
+
+.graph-panel {
+  position: sticky;
+  top: calc(var(--topbar) + 20px);
+  max-height: calc(100vh - var(--topbar) - 40px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.graph-panel-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.graph-panel-head .icon-btn { margin-left: auto; }
+.graph-panel-id { margin: 0 0 4px; font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); }
+.graph-panel h2 { margin: 0 0 14px; font-family: var(--font-serif); font-size: 21px; line-height: 1.42; }
+.graph-panel .qa-answer { font-size: 14px; }
+.graph-panel .card-link { display: inline-block; margin-top: 16px; }
+.graph-chapter-questions { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.graph-next {
+  display: flex; gap: 8px; width: 100%; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface-2); color: var(--ink-2);
+  text-align: left; cursor: pointer; font: inherit; font-size: 12.5px; line-height: 1.5;
+}
+.graph-next:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.graph-next b { flex: 0 0 auto; padding-top: 1px; font-family: var(--font-mono); font-size: 10px; color: var(--accent); }
+.graph-next span { min-width: 0; }
+
+.graph-legend {
+  display: flex; gap: 16px; margin: 0 0 18px;
+  font-size: 11px; color: var(--muted);
+}
+.graph-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lg-line { display: inline-block; width: 18px; border-top: 1.5px solid var(--accent); }
+.lg-member { border-top-style: dashed; border-color: var(--line-strong); }
+
+.graph-mobile-list { display: none; }
+.graph-chapter-card {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); text-align: left; cursor: pointer;
+}
+.graph-chapter-card:hover { border-color: var(--accent); }
+.graph-chapter-num { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--accent); }
+.graph-chapter-title { font-size: 15px; font-weight: 600; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.graph-chapter-count { font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
+.graph-back { position: absolute; top: 12px; left: 12px; z-index: 2; height: 34px; padding: 0 12px; font-size: 12px; }
+
+@media (min-width: 981px) {
+  .graph-app.has-panel .graph-panel {
+    position: fixed; right: 24px; top: calc(var(--topbar) + 200px);
+    width: 360px; max-height: calc(100vh - var(--topbar) - 224px);
+    z-index: 70; box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (max-width: 980px) {
+  .graph-app, .graph-app.has-panel { grid-template-columns: minmax(0, 1fr); }
+  .graph-mobile-list { display: flex; flex-direction: column; gap: 8px; }
+  .graph-stage { height: auto; aspect-ratio: 1 / 1; max-height: 68vh; }
+  .graph-svg { height: 100%; }
+  .graph-node--qa .graph-label { opacity: 1; }
+  .graph-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 80;
+    max-height: 72vh; padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0; border-bottom: 0; box-shadow: var(--shadow-lg);
+  }
+  .graph-panel h2 { font-size: 19px; }
+  .graph-legend { display: none; }
+}
+
+@media (max-width: 720px) {
+  .graph-head .lede { font-size: 16px; }
+  .graph-chapter-card { padding: 13px 14px; }
+  .graph-stage { max-height: 62vh; }
 }
