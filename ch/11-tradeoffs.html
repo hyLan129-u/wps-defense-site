@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="../demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="../index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -245,7 +245,7 @@
 <p><strong>代价</strong>：内容分高的学生不会因此加分；内容分低的解释比较粗（“内容不足”而不是“论点缺失”）；空壳闸门对“正文 20 字以上但全是废话”无能为力。</p>
 <p><strong>什么时候会改</strong>：如果有了可靠的内容评分模型，并且做过真实课堂校准，才考虑加权；否则保持闸门。</p>
 <h2 id="取舍六-双端口-不是双系统">取舍六：双端口，不是双系统</h2>
-<p><strong>选择</strong>：教师 5000、学生 5001，两个 Flask app，共用一个 SQLite。</p>
+<p><strong>选择</strong>：教师 5070、学生 5071，两个 Flask app，共用一个 SQLite。</p>
 <p><strong>为什么</strong>：演示时两个窗口同时开，cookie 自然分开；角色边界用端口强化，减少误点。</p>
 <p><strong>代价</strong>：浏览器不按端口隔离 cookie，服务端仍要做角色校验；多占一个端口；部署时要开两个防火墙规则。</p>
 <p><strong>什么时候会改</strong>：如果部署到服务器，单端口 + 角色路由更常规；双端口是单机演示的优化。</p>

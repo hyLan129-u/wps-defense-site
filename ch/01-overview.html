@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="../demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="../index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -280,7 +280,7 @@ import io"><div class="code-head"><span class="code-file">控制器文件开头�
 <p>依据：<code>app/extract/docx.py</code> 与 <code>app/extract/xlsx.py</code> 的导入区；<code>app/extract/model.py</code> 的注释只是说“日后若换库，只需替换解析器”，是设计留白，不是现状。</p>
 </div>
 
-<div class="callout warn"><p class="callout-title">误解四：两个端口是两个系统</p><p>教师 5000、学生 5001 是两个 Flask app，但<strong>共用同一个 SQLite 文件</strong>。隔离靠 cookie 名、路径前缀和请求钩子，不靠两套代码。</p>
+<div class="callout warn"><p class="callout-title">误解四：两个端口是两个系统</p><p>教师 5070、学生 5071 是两个 Flask app，但<strong>共用同一个 SQLite 文件</strong>。隔离靠 cookie 名、路径前缀和请求钩子，不靠两套代码。</p>
 <p>依据：<code>run.py</code> 双端口启动段；<code>app/server.py</code> 的 <code>ROLE_ONLY_PREFIXES</code> 与 <code>_role_blocked</code>。</p>
 </div>
 
@@ -340,7 +340,7 @@ import io"><div class="code-head"><span class="code-file">控制器文件开头�
 </tr>
 </tbody>
 </table></div>
-<p>这条链有一个很重要的性质：<strong>每一步都可以单独测试</strong>。解析器喂一个固定 zip 包，规则喂一个假 <code>Document</code>，算分喂一组 <code>CheckResult</code>，批改喂一个临时库。472 个测试就是沿这条链分布的。</p>
+<p>这条链有一个很重要的性质：<strong>每一步都可以单独测试</strong>。解析器喂一个固定 zip 包，规则喂一个假 <code>Document</code>，算分喂一组 <code>CheckResult</code>，批改喂一个临时库。514 个测试就是沿这条链分布的。</p>
 <h2 id="三句话总览">三句话总览</h2>
 <p>如果只允许记三句，记这三句：</p>
 <ol>
@@ -420,7 +420,7 @@ import io"><div class="code-head"><span class="code-file">控制器文件开头�
     <div class="rail-block">
       <p class="rail-label">关键数字</p>
       <ul class="num-list">
-<li>15 道题</li><li>34 条规则</li><li>28 个操作</li><li>472 个测试</li><li>87 个路由组合</li>      </ul>
+<li>15 道题</li><li>34 条规则</li><li>28 个操作</li><li>514 个测试</li><li>89 个路由组合</li>      </ul>
     </div>
     <div class="rail-block">
       <p class="rail-label">相关源码</p>

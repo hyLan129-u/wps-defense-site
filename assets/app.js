@@ -336,11 +336,11 @@
     });
   }
 
-  /* ---------------------------------------------------------- 8 分钟演示 */
+  /* ---------------------------------------------------------- 5 分钟演示 */
   const demoRoot = $("#demo");
   if (demoRoot && DATA.demo && DATA.demo.segments && DATA.demo.segments.length) {
     const segments = DATA.demo.segments;
-    const TOTAL = 8 * 60;
+    const TOTAL = Number(DATA.demo.total) || 300;
     let index = 0;
     let elapsed = 0;
     let running = false;
@@ -517,6 +517,7 @@
     let answered = 0;
     let got = 0;
     let missed = [];
+    let rated = false;
 
     function shuffle(list) {
       const a = list.slice();
@@ -527,6 +528,20 @@
       return a;
     }
     function fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+    function renderPlan() {
+      const plan = $("#mock-plan");
+      if (!plan) return;
+      const count = Number($("#mock-count").value) || 0;
+      const secs = Number($("#mock-time").value) || 60;
+      plan.textContent = count > 0
+        ? `本轮 ${count} 题 × ${secs} 秒 ≈ ${fmt(count * secs)}`
+        : `本轮全部题 × ${secs} 秒`;
+    }
+    ["mock-count", "mock-time"].forEach((id) => {
+      const el = $(`#${id}`);
+      if (el) el.addEventListener("change", renderPlan);
+    });
+    renderPlan();
     function stopTimer() { running = false; if (timerId) clearInterval(timerId); timerId = null; }
     function tick() {
       seconds -= 1;
@@ -555,6 +570,9 @@
       rateEl.hidden = true;
       revealBtn.hidden = false;
       nextBtn.hidden = true;
+      nextBtn.textContent = index === pool.length - 1 ? "看结果 →" : "下一题 →";
+      rated = false;
+      $$("[data-rate]", rateEl).forEach((btn) => { btn.disabled = false; });
       startTimer();
     }
     function reveal() {
@@ -586,8 +604,10 @@
     function start() {
       const audience = $("#mock-audience").value;
       const tier = $("#mock-tier").value;
+      const count = Number($("#mock-count").value) || 0;
       limit = Number($("#mock-time").value) || 60;
       pool = shuffle(DATA.qa.filter((q) => (audience === "all" || q.audience === audience) && (tier === "all" || q.tier === tier)));
+      if (count > 0) pool = pool.slice(0, count);
       if (!pool.length) return;
       index = 0; answered = 0; got = 0; missed = [];
       setup.hidden = true;
@@ -600,11 +620,13 @@
     nextBtn.addEventListener("click", next);
     $$("[data-rate]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (rated) return;
+        rated = true;
         const q = pool[index];
         answered += 1;
         if (btn.dataset.rate === "got") got += 1;
         else missed.push(q);
-        next();
+        $$("[data-rate]", rateEl).forEach((b) => { b.disabled = true; });
       });
     });
     $("#mock-again").addEventListener("click", () => {
@@ -650,6 +672,17 @@
       applyQa();
     }));
     if (qaSearch) qaSearch.addEventListener("input", applyQa);
+    const openHashQa = () => {
+      if (!location.hash.startsWith("#qa-")) return;
+      let qaId = location.hash.slice(1);
+      try { qaId = decodeURIComponent(qaId); } catch (_) {}
+      const target = document.getElementById(qaId);
+      if (!target || !target.matches("details")) return;
+      target.open = true;
+      target.scrollIntoView({ block: "center" });
+    };
+    openHashQa();
+    window.addEventListener("hashchange", openHashQa);
   }
 
   /* ---------------------------------------------------------- 全局键盘 */

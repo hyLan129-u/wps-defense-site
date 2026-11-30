@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="../demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="../index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -234,7 +234,10 @@ student = make_server(&quot;127.0.0.1&quot;, args.student_port, create_app(&quot
 <li>注册所有路由；</li>
 <li><code>db.init_db()</code> 幂等建表。</li>
 </ul>
-<figure class="code-card" data-ref="app/server.py:218-253" data-code="_ANSWER_FILENAME_RE = re.compile(r&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;)
+<figure class="code-card" data-ref="app/server.py:218-253" data-code="    r&quot;排序|筛选|图表|命名|提交|完成|制作|插入|删除|计算|统计|至少|不得|请&quot;
+)
+_SENTENCE_PUNCT_RE = re.compile(r&quot;[。；！？]&quot;)
+_ANSWER_FILENAME_RE = re.compile(r&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;)
 
 
 def create_app(role: str | None = None) -&gt; Flask:
@@ -272,51 +275,48 @@ def create_app(role: str | None = None) -&gt; Flask:
         # 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）
         if role and _role_blocked(role, request.path):
             abort(404)
-        g.db = db.connect()
-
-    @app.teardown_appcontext
-    def _close_db(exc):"><div class="code-head"><span class="code-file">create_app 的骨架</span><span class="code-range">215–256</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">215</span><span class="n">_ANSWER_FILENAME_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;</span><span class="p">)</span>
-<span class="linenos">216</span>
-<span class="linenos">217</span>
-<span class="linenos">218</span><span class="k">def</span> <span class="nf">create_app</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span>
-<span class="linenos">219</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;创建 Flask 应用。</span>
+        g.db = db.connect()"><div class="code-head"><span class="code-file">create_app 的骨架</span><span class="code-range">215–256</span><button class="code-copy" type="button" data-copy aria-label="复制代码">复制</button></div><div class="code-body"><div class="hl"><pre><span></span><span class="linenos">215</span>    <span class="sa">r</span><span class="s2">&quot;排序|筛选|图表|命名|提交|完成|制作|插入|删除|计算|统计|至少|不得|请&quot;</span>
+<span class="linenos">216</span><span class="p">)</span>
+<span class="linenos">217</span><span class="n">_SENTENCE_PUNCT_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[。；！？]&quot;</span><span class="p">)</span>
+<span class="linenos">218</span><span class="n">_ANSWER_FILENAME_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;答案|参考答案|标准答案|标准作业|示例作业|样例答案|作业样例&quot;</span><span class="p">)</span>
+<span class="linenos">219</span>
 <span class="linenos">220</span>
-<span class="linenos">221</span><span class="sd">    role 为 None 时是 1.8 那样的单端口模式（一个端口同时服务教师与学生）；</span>
-<span class="linenos">222</span><span class="sd">    传 &quot;teacher&quot; / &quot;student&quot; 时进入 1.9 的分端口模式：</span>
-<span class="linenos">223</span><span class="sd">    - 两个端口的 cookie 名不同（浏览器 cookie 不按端口隔离，同名会互相顶掉登录态）；</span>
-<span class="linenos">224</span><span class="sd">    - 教师端口只服务 /teacher/*，学生端口只服务 /student/*，越界一律 404；</span>
-<span class="linenos">225</span><span class="sd">    - 登录时校验账号角色，走错端口会提示去另一个端口。</span>
-<span class="linenos">226</span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos">227</span>    <span class="c1"># 模板/静态文件用绝对路径，打包成 exe 后也能找到（资源随 _MEIPASS 一起释放）</span>
-<span class="linenos">228</span>    <span class="n">web_root</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">PKG_DIR</span> <span class="o">/</span> <span class="s2">&quot;app&quot;</span> <span class="o">/</span> <span class="s2">&quot;web&quot;</span>
-<span class="linenos">229</span>    <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span>
-<span class="linenos">230</span>        <span class="vm">__name__</span><span class="p">,</span>
-<span class="linenos">231</span>        <span class="n">template_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;templates&quot;</span><span class="p">),</span>
-<span class="linenos">232</span>        <span class="n">static_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;static&quot;</span><span class="p">),</span>
-<span class="linenos">233</span>    <span class="p">)</span>
-<span class="linenos">234</span>    <span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">SECRET_KEY</span>
-<span class="linenos">235</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;MAX_CONTENT_LENGTH&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_UPLOAD_BYTES</span> <span class="o">*</span> <span class="mi">10</span>
-<span class="linenos">236</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;JSON_AS_ASCII&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="linenos">237</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROLE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">role</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
-<span class="linenos">238</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_NAME&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_session_cookie_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
-<span class="linenos">239</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_SAMESITE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Lax&quot;</span>
-<span class="linenos">240</span>    <span class="c1"># 表格题的文字素材在 JSON 里用竖线分隔单元格；展示时去掉竖线、一行一条</span>
-<span class="linenos">241</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="n">material_text</span><span class="o">.</span><span class="n">flatten</span><span class="p">,</span> <span class="s2">&quot;material_text&quot;</span><span class="p">)</span>
-<span class="linenos">242</span>    <span class="c1"># 页面与下载统一用“作业名_文件名”，避免一叠同名文件分不清</span>
-<span class="linenos">243</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">name</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="n">_with_prefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="s2">&quot;with_prefix&quot;</span><span class="p">)</span>
-<span class="linenos">244</span>
-<span class="linenos">245</span>    <span class="n">db</span><span class="o">.</span><span class="n">init_db</span><span class="p">()</span>
-<span class="linenos">246</span>
-<span class="linenos">247</span>    <span class="c1"># ---------------- 请求生命周期 ----------------</span>
-<span class="linenos">248</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">before_request</span>
-<span class="linenos">249</span>    <span class="k">def</span> <span class="nf">_open_db</span><span class="p">():</span>
-<span class="linenos">250</span>        <span class="c1"># 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）</span>
-<span class="linenos">251</span>        <span class="k">if</span> <span class="n">role</span> <span class="ow">and</span> <span class="n">_role_blocked</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">):</span>
-<span class="linenos">252</span>            <span class="n">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
-<span class="linenos">253</span>        <span class="n">g</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
-<span class="linenos">254</span>
-<span class="linenos">255</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">teardown_appcontext</span>
-<span class="linenos">256</span>    <span class="k">def</span> <span class="nf">_close_db</span><span class="p">(</span><span class="n">exc</span><span class="p">):</span>
+<span class="linenos">221</span><span class="k">def</span> <span class="nf">create_app</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flask</span><span class="p">:</span>
+<span class="linenos">222</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;创建 Flask 应用。</span>
+<span class="linenos">223</span>
+<span class="linenos">224</span><span class="sd">    role 为 None 时是 1.8 那样的单端口模式（一个端口同时服务教师与学生）；</span>
+<span class="linenos">225</span><span class="sd">    传 &quot;teacher&quot; / &quot;student&quot; 时进入 1.9 的分端口模式：</span>
+<span class="linenos">226</span><span class="sd">    - 两个端口的 cookie 名不同（浏览器 cookie 不按端口隔离，同名会互相顶掉登录态）；</span>
+<span class="linenos">227</span><span class="sd">    - 教师端口只服务 /teacher/*，学生端口只服务 /student/*，越界一律 404；</span>
+<span class="linenos">228</span><span class="sd">    - 登录时校验账号角色，走错端口会提示去另一个端口。</span>
+<span class="linenos">229</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">230</span>    <span class="c1"># 模板/静态文件用绝对路径，打包成 exe 后也能找到（资源随 _MEIPASS 一起释放）</span>
+<span class="linenos">231</span>    <span class="n">web_root</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">PKG_DIR</span> <span class="o">/</span> <span class="s2">&quot;app&quot;</span> <span class="o">/</span> <span class="s2">&quot;web&quot;</span>
+<span class="linenos">232</span>    <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span>
+<span class="linenos">233</span>        <span class="vm">__name__</span><span class="p">,</span>
+<span class="linenos">234</span>        <span class="n">template_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;templates&quot;</span><span class="p">),</span>
+<span class="linenos">235</span>        <span class="n">static_folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">web_root</span> <span class="o">/</span> <span class="s2">&quot;static&quot;</span><span class="p">),</span>
+<span class="linenos">236</span>    <span class="p">)</span>
+<span class="linenos">237</span>    <span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">SECRET_KEY</span>
+<span class="linenos">238</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;MAX_CONTENT_LENGTH&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_UPLOAD_BYTES</span> <span class="o">*</span> <span class="mi">10</span>
+<span class="linenos">239</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;JSON_AS_ASCII&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">240</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROLE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">role</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">241</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_NAME&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_session_cookie_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+<span class="linenos">242</span>    <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SESSION_COOKIE_SAMESITE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Lax&quot;</span>
+<span class="linenos">243</span>    <span class="c1"># 表格题的文字素材在 JSON 里用竖线分隔单元格；展示时去掉竖线、一行一条</span>
+<span class="linenos">244</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="n">material_text</span><span class="o">.</span><span class="n">flatten</span><span class="p">,</span> <span class="s2">&quot;material_text&quot;</span><span class="p">)</span>
+<span class="linenos">245</span>    <span class="c1"># 页面与下载统一用“作业名_文件名”，避免一叠同名文件分不清</span>
+<span class="linenos">246</span>    <span class="n">app</span><span class="o">.</span><span class="n">add_template_filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">name</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="n">_with_prefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="s2">&quot;with_prefix&quot;</span><span class="p">)</span>
+<span class="linenos">247</span>
+<span class="linenos">248</span>    <span class="n">db</span><span class="o">.</span><span class="n">init_db</span><span class="p">()</span>
+<span class="linenos">249</span>
+<span class="linenos">250</span>    <span class="c1"># ---------------- 请求生命周期 ----------------</span>
+<span class="linenos">251</span>    <span class="nd">@app</span><span class="o">.</span><span class="n">before_request</span>
+<span class="linenos">252</span>    <span class="k">def</span> <span class="nf">_open_db</span><span class="p">():</span>
+<span class="linenos">253</span>        <span class="c1"># 分端口模式：教师端口不暴露学生页，学生端口不暴露教师页（越界按不存在处理）</span>
+<span class="linenos">254</span>        <span class="k">if</span> <span class="n">role</span> <span class="ow">and</span> <span class="n">_role_blocked</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">):</span>
+<span class="linenos">255</span>            <span class="n">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
+<span class="linenos">256</span>        <span class="n">g</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 </pre></div>
 </div></figure>
 
@@ -548,7 +548,7 @@ def grade_submission(conn: sqlite3.Connection, submission_id: int) -&gt; dict[st
 </table></div>
 <p>只有 8 个显式索引；<code>class_id</code> 没有外键；<code>rubrics → reports</code> 不级联。这是单机 SQLite 的取舍：外键约束只保关键关系，历史报告不因为删 rubric 而消失。</p>
 <h2 id="三个-看起来像架构-的问题">三个“看起来像架构”的问题</h2>
-<p><strong>“为什么 server.py 3381 行不拆？”</strong> 它是控制器，路由集中在一个文件里，改一个功能不用在多个 blueprint 之间跳。代价是文件大；收益是入口唯一。真要拆，应该按“教师/学生/报告”拆 blueprint，而不是按表拆。</p>
+<p><strong>“为什么 server.py 3593 行不拆？”</strong> 它是控制器，路由集中在一个文件里，改一个功能不用在多个 blueprint 之间跳。代价是文件大；收益是入口唯一。真要拆，应该按“教师/学生/报告”拆 blueprint，而不是按表拆。</p>
 <p><strong>“为什么 service 之间会互相调用？”</strong> 例如 <code>grading</code> 调 <code>bank</code>、<code>operation_rubric</code>、<code>bank_grade</code>、<code>content_grade</code>。这是业务编排层，允许组合；但解析和规则层不允许反向依赖 service。</p>
 <p><strong>“双端口是不是微服务？”</strong> 不是。两个 Flask app 在同一进程、同一库、同一份代码，只是角色和端口不同。没有服务发现、没有 RPC、没有独立部署。</p>
 <div class="callout quote"><p class="callout-title">一句话答辩</p><p>架构是“一个入口 + 三层纯函数 + 一个事务边界”：server.py 收请求，services 编排，extract/rules 做纯计算，SQLite 落结果；双端口只是两个角色视图，不是两套系统。</p>
@@ -619,7 +619,7 @@ def grade_submission(conn: sqlite3.Connection, submission_id: int) -&gt; dict[st
     <div class="rail-block">
       <p class="rail-label">关键数字</p>
       <ul class="num-list">
-<li>82 个 @app.route</li><li>76 条去重路径</li><li>87 个路径+方法</li><li>14 张表</li><li>3381 行 server.py</li>      </ul>
+<li>84 个 @app.route</li><li>78 条去重路径</li><li>89 个路径+方法</li><li>14 张表</li><li>3593 行 server.py</li>      </ul>
     </div>
     <div class="rail-block">
       <p class="rail-label">相关源码</p>

@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="../demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="../index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -214,9 +214,9 @@
 
   <div class="chapter-body prose">
     <h2 id="为什么有教师端和学生端两个端口">为什么有教师端和学生端两个端口</h2>
-<p>教师 5000、学生 5001，默认双端口启动。两个端口不是两个应用，而是两个 <code>create_app(role)</code>：模板、静态资源、数据库完全相同，只有角色和 cookie 名不同。</p>
+<p>教师 5070、学生 5071，默认双端口启动。两个端口不是两个应用，而是两个 <code>create_app(role)</code>：模板、静态资源、数据库完全相同，只有角色和 cookie 名不同。</p>
 <p>这么做的直接原因是<strong>同一台教师机上要同时演示两种视角</strong>：老师在自己的窗口建题、看报告；学生在另一个窗口提交。如果只有一个端口，切换账号要反复登录，演示会断。</p>
-<div class="callout note"><p class="callout-title">浏览器不按端口隔离 cookie</p><p><code>localhost:5000</code> 和 <code>localhost:5001</code> 共享同一个 cookie 域。如果两个端口用同一个 cookie 名，登录学生端会把教师端踢下线。所以系统给每个角色单独命名：<code>wps_teacher</code>、<code>wps_student</code>，单端口模式用 <code>wps_grader</code>。</p>
+<div class="callout note"><p class="callout-title">浏览器不按端口隔离 cookie</p><p><code>localhost:5070</code> 和 <code>localhost:5071</code> 共享同一个 cookie 域。如果两个端口用同一个 cookie 名，登录学生端会把教师端踢下线。所以系统给每个角色单独命名：<code>wps_teacher</code>、<code>wps_student</code>，单端口模式用 <code>wps_grader</code>。</p>
 </div>
 
 <p>隔离不只靠 cookie。<code>server.py</code> 定义了 <code>ROLE_ONLY_PREFIXES</code>：教师角色访问 <code>/student/...</code>、学生角色访问 <code>/teacher/...</code> 时，<code>before_request</code> 直接 <code>abort(404)</code>。注意是 404 不是 403——不告诉对方“这里有个你不能看的页面”，减少探测面。</p>

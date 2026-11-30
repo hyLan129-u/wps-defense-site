@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="../demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="../index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -436,6 +436,70 @@ OPERATION_CATALOG: dict[str, dict[str, Any]] = {
 </pre></div>
 </div></figure>
 
+<h2 id="反推建题-从一份标准作业到一道题">反推建题：从一份标准作业到一道题</h2>
+<p>出题最费时间的不是写题面，而是把标准作业里的格式翻译成操作和检查项：页边距要写成磅、表头底纹要写成 RGB、表格要数行列，还要给每个操作分权重。凭记忆填，参数错一位，整道题的判定就偏了。</p>
+<p>1.9.4 加了一条反推路径：选一份自己做的标准作业，系统先按 <code>reference_rubric</code> 出评分点草稿，再由 <code>bank_from_reference</code> 把评分点按 <code>kind</code> 翻成操作，同一个 <code>kind</code> 落在多个操作时用评分点自带的 <code>group</code>（版面/结构/格式/标题/内容/篇幅）区分。老师看到的是候选清单，不是一屏 JSON：</p>
+<figure class="shot"><a class="shot-link" href="../assets/img/screens/create-reverse-dialog.png"><img src="../assets/img/screens/create-reverse-dialog.png" alt="反推建题弹窗，按标准作业列出候选检查项" width="1440" height="1000"></a><figcaption>反推弹窗：17 条候选，默认勾 11 条；结构、版面、标题默认勾，示例数据不勾。</figcaption></figure>
+
+<p>默认勾选有三条规则：</p>
+<ul>
+<li><strong>结构类默认勾。</strong> 页面、标题、表格、合并、底纹、边框这些只要样例里有，通常就是要考的。</li>
+<li><strong>内容点只默认勾表头出现过的标签。</strong> 表格里的“今天吃饭了吗”这种示例数据默认不勾；要考“照抄这段文字”才手动勾。</li>
+<li><strong>篇幅点用正文字数。</strong> 与 <code>docx.word_count</code> 同一口径，跳过目录和表格；正文不足 50 字就不生成篇幅点，只在提示里说明。</li>
+</ul>
+<p>勾完点“填入操作规格”，生成的是可直接编辑的操作和检查项，权重已经按操作分好：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>操作</th>
+  <th style="text-align:right">权重</th>
+  <th>检查要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设置页面</td>
+  <td style="text-align:right">6</td>
+  <td>纸张 A4、纵向、上边距 2.54 厘米</td>
+</tr>
+<tr>
+  <td>设置标题格式</td>
+  <td style="text-align:right">10</td>
+  <td>字体黑体、字号 18、居中</td>
+</tr>
+<tr>
+  <td>插入表格（关键）</td>
+  <td style="text-align:right">10</td>
+  <td>1 张表、至少 5 列、表头结构</td>
+</tr>
+<tr>
+  <td>合并单元格</td>
+  <td style="text-align:right">12</td>
+  <td>第 1 行第 1 列跨全部列</td>
+</tr>
+<tr>
+  <td>设置单元格底纹</td>
+  <td style="text-align:right">8</td>
+  <td>表头底纹 D4F4F1</td>
+</tr>
+<tr>
+  <td>设置表格边框</td>
+  <td style="text-align:right">8</td>
+  <td>外框线、内部线均为 single</td>
+</tr>
+<tr>
+  <td>填写指定文字</td>
+  <td style="text-align:right">4</td>
+  <td>姓名、星期、菜品 1、菜品 2、汤</td>
+</tr>
+</tbody>
+</table></div>
+<p>合计 7 个操作、11 条检查、总权重 58；每个操作下面的“检查规则”可以逐条展开改参数，不用手写 JSON。</p>
+<p>写入前还有一道硬闸：<code>dry_run()</code> 拿这份标准作业自己逐条跑规则，覆盖率不到 0.999 就整批不写入。反推的参数连标准作业自己都判不过，说明识别错了，不能进题库。保存时这份文件顺手存成 <code>bank_references</code> 的标准作业，下次建题可以直接选。</p>
+<p>反推也有明确的不翻项：条件格式和数据验证目前不在映射表里，会列在提示中让人手动补。它给的是起点，不是“一键出题”。</p>
+<div class="callout note"><p class="callout-title">素材图片就是作业效果图</p><p>1.9.4 起，学生页素材区里的图片（png/jpg/jpeg/webp/gif）会直接显示成“作业效果图”，与题库布置的效果图走同一条渲染；题目区再传图片会被指路到素材区。自由布置和题库布置的学生页因此长得一样，不需要老师记两套规则。</p>
+</div>
+
 <h2 id="从题库到评分点-op--op---n">从题库到评分点：<code>OP-&lt;op&gt;-&lt;n&gt;</code></h2>
 <p>布置题库作业时，<code>operation_rubric.build_points()</code> 把每个 operation 展开成评分点。命名规则是 <code>OP-&lt;operation id&gt;-&lt;序号&gt;</code>，例如 <code>OP-docx.page_setup-1</code>。</p>
 <p>为什么保留点号？因为报告、证据、复核都靠这个 id 串联；如果把 <code>docx.page_setup</code> 改成 <code>docx_page_setup</code>，历史报告里的 id 就对不上了。</p>
@@ -527,6 +591,7 @@ OPERATION_CATALOG: dict[str, dict[str, Any]] = {
         <a class="toc-link toc-l2" href="#先把-题-拆开">先把“题”拆开</a>
         <a class="toc-link toc-l2" href="#14-张表-五组关系">14 张表，五组关系</a>
         <a class="toc-link toc-l2" href="#题库题目长什么样">题库题目长什么样</a>
+        <a class="toc-link toc-l2" href="#反推建题-从一份标准作业到一道题">反推建题：从一份标准作业到一道题</a>
         <a class="toc-link toc-l2" href="#从题库到评分点-op--op---n">从题库到评分点：OP-&lt;op&gt;-&lt;n&gt;</a>
         <a class="toc-link toc-l2" href="#评分点方案为什么要版本化">评分点方案为什么要版本化</a>
         <a class="toc-link toc-l2" href="#文件路径-数据库只存相对路径">文件路径：数据库只存相对路径</a>

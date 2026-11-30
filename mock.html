@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>模拟答辩 · WPS 电子作业自动评阅系统 · 答辩学习站</title>
-<meta name="description" content="随机抽题、60 秒作答、自评">
+<meta name="description" content="3 题 × 60 秒，匹配现场 3 分钟问答">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem("wps-learn-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -205,13 +205,20 @@
 <div class="page-head">
   <p class="eyebrow">答辩训练 · 模拟</p>
   <h1>先开口，再看答案</h1>
-  <p class="lede">随机抽题、倒计时、自评“会/卡住”。计时结束自动摊开 30 秒口径与可能的追问。刷新即清空，不记录成绩，也不给你“复习进度”的错觉。</p>
+  <p class="lede">答辩现场一般是 5 分钟展示 + 3 分钟问答。抽 3 题 × 60 秒，正好练一轮；计时结束自动摊开 30 秒口径与可能的追问。刷新即清空，不记录成绩。</p>
 </div>
 
 <div id="mock">
   <div class="mock-setup" id="mock-setup">
     <h2>设置这一轮</h2>
-    <p>建议先用“全部老师 + 必答 + 60 秒”走一轮，再按最虚的一类加练。</p>
+    <div class="setup-row">
+      <label for="mock-count">题量</label>
+      <select class="qa-search" id="mock-count">
+        <option value="3" selected>3 题（约 3 分钟）</option>
+        <option value="5">5 题</option>
+        <option value="0">全部</option>
+      </select>
+    </div>
     <div class="setup-row">
       <label for="mock-audience">老师类型</label>
       <select class="qa-search" id="mock-audience">
@@ -239,7 +246,8 @@
       </select>
     </div>
     <button class="btn btn-primary" type="button" id="mock-start">开始模拟</button>
-    <p class="small muted" style="margin-top:14px">题库共 58 题；本轮只抽取符合筛选条件的题，顺序随机。</p>
+    <p class="small muted" id="mock-plan" style="margin-top:14px"></p>
+    <p class="small muted">题库 60 题，按筛选条件随机抽。</p>
   </div>
 
   <div class="mock-stage" id="mock-stage">

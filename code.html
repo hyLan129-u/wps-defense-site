@@ -170,7 +170,7 @@
           <li>
             <a class="nav-link" href="demo.html">
               <span class="nav-num">演</span>
-              <span class="nav-title">8 分钟演示</span>
+              <span class="nav-title">5 分钟演示</span>
             </a>
           </li>
           <li>
@@ -197,7 +197,7 @@
     </nav>
     <div class="side-foot">
       <a href="index.html" class="side-foot-link">知识地图</a>
-      <span>只读引用 1.9.3 · 引擎 1.9.34</span>
+      <span>只读引用 1.9.4 · 引擎 1.9.34</span>
     </div>
   </aside>
 
@@ -207,10 +207,10 @@
   <h1>源码不是按目录读，是按请求读</h1>
   <p class="lede">先认层，再认入口，最后跟一条调用链。下面每个文件都标了真实行数、模块职责和顶层符号；点开就能看到它在系统里的位置。所有路径与行号在构建时校验。</p>
   <div class="code-stats">
-    <span class="stat-chip"><b>55</b> 个 Python 文件</span>
-    <span class="stat-chip"><b>18,070</b> 行</span>
-    <span class="stat-chip"><b>87</b> 个路由</span>
-    <span class="stat-chip"><b>472</b> 个测试</span>
+    <span class="stat-chip"><b>56</b> 个 Python 文件</span>
+    <span class="stat-chip"><b>18,599</b> 行</span>
+    <span class="stat-chip"><b>89</b> 个路由</span>
+    <span class="stat-chip"><b>514</b> 个测试</span>
   </div>
 </div>
 
@@ -236,7 +236,7 @@
   </div>
 
   <div class="layer-map" aria-label="代码分层">
-    <div class="layer-row"><span class="layer-name">app/server.py</span><span class="layer-desc">HTTP 路由 · 会话 · 模板上下文 · 87 个端点</span></div>
+    <div class="layer-row"><span class="layer-name">app/server.py</span><span class="layer-desc">HTTP 路由 · 会话 · 模板上下文 · 89 个端点</span></div>
     <div class="layer-row"><span class="layer-name">app/services/</span><span class="layer-desc">业务编排 · 批改唯一入口 · 题库/评分点/报告/导出</span></div>
     <div class="layer-row"><span class="layer-name">app/rules/</span><span class="layer-desc">注册表 + 引擎 + 34 条规则 + 评分点 schema</span></div>
     <div class="layer-row"><span class="layer-name">app/extract/</span><span class="layer-desc">OOXML 解析 · docx/xlsx → 统一特征模型</span></div>
@@ -245,7 +245,7 @@
 
   <div class="code-tools">
     <input class="code-filter" id="code-filter" type="search" placeholder="过滤文件：输入 grading、extract、server…" aria-label="过滤代码文件">
-    <span class="code-count" id="code-count">55 个 Python 文件</span>
+    <span class="code-count" id="code-count">56 个 Python 文件</span>
   </div>
 
   <details class="module-group" open>
@@ -296,7 +296,7 @@
       <details class="file-row" data-search="app/server.py flask 应用：教师端 / 学生端 / json api。">
         <summary>
           <span class="file-path">app/server.py</span>
-          <span class="file-lines">3381 行</span>
+          <span class="file-lines">3593 行</span>
           <span class="file-doc">Flask 应用：教师端 / 学生端 / JSON API。</span>
         </summary>
         <ul class="symbol-list">
@@ -1161,7 +1161,7 @@
       <details class="file-row" data-search="app/services/bank.py 题库：题目读写、操作规格校验、覆盖矩阵。">
         <summary>
           <span class="file-path">app/services/bank.py</span>
-          <span class="file-lines">505 行</span>
+          <span class="file-lines">526 行</span>
           <span class="file-doc">题库：题目读写、操作规格校验、覆盖矩阵。</span>
         </summary>
         <ul class="symbol-list">
@@ -1389,10 +1389,69 @@
           </li>
         </ul>
       </details>
+      <details class="file-row" data-search="app/services/bank_from_reference.py 从标准作业反推操作规格（1.9.4）。">
+        <summary>
+          <span class="file-path">app/services/bank_from_reference.py</span>
+          <span class="file-lines">282 行</span>
+          <span class="file-doc">从标准作业反推操作规格（1.9.4）。</span>
+        </summary>
+        <ul class="symbol-list">
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_params</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">op_for_row</span>
+            <span class="symbol-doc">把一条评分点映射到操作 id；映射不到返回 None。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_header_texts</span>
+            <span class="symbol-doc">标准作业表头行里的文字：只有这些「标签」默认勾选，数据文字默认不勾。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">default_selected</span>
+            <span class="symbol-doc">默认勾不勾：结构类勾，数据文字/字数不勾。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">preview</span>
+            <span class="symbol-doc">给前端预览用的候选点列表：每条带上归到的操作、中文规则名、默认勾选状态。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_even_shares</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_join_desc</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">build_operations</span>
+            <span class="symbol-doc">把勾中的评分点组装成 operations；返回 (operations, errors, notes)。</span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_run_check</span>
+            <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">dry_run</span>
+            <span class="symbol-doc">用标准作业本身跑一遍操作规格，全部通过才允许写进题目。</span>
+          </li>
+        </ul>
+      </details>
       <details class="file-row" data-search="app/services/bank_grade.py 题库批改：复用现有引擎，再按&#34;操作&#34;聚合。">
         <summary>
           <span class="file-path">app/services/bank_grade.py</span>
-          <span class="file-lines">230 行</span>
+          <span class="file-lines">228 行</span>
           <span class="file-doc">题库批改：复用现有引擎，再按&#34;操作&#34;聚合。</span>
         </summary>
         <ul class="symbol-list">
@@ -1988,7 +2047,7 @@
       <details class="file-row" data-search="app/services/operation_rubric.py 操作规格 → 评分点。">
         <summary>
           <span class="file-path">app/services/operation_rubric.py</span>
-          <span class="file-lines">169 行</span>
+          <span class="file-lines">167 行</span>
           <span class="file-doc">操作规格 → 评分点。</span>
         </summary>
         <ul class="symbol-list">
@@ -2106,7 +2165,7 @@
       <details class="file-row" data-search="app/services/reference_rubric.py 从“标准作业 / 示例成品”反推候选评分点。">
         <summary>
           <span class="file-path">app/services/reference_rubric.py</span>
-          <span class="file-lines">781 行</span>
+          <span class="file-lines">799 行</span>
           <span class="file-doc">从“标准作业 / 示例成品”反推候选评分点。</span>
         </summary>
         <ul class="symbol-list">
@@ -2129,6 +2188,11 @@
             <span class="symbol-kind">function</span>
             <span class="symbol-name">_table_text</span>
             <span class="symbol-doc"></span>
+          </li>
+          <li>
+            <span class="symbol-kind">function</span>
+            <span class="symbol-name">_body_word_count</span>
+            <span class="symbol-doc">正文字数：与 `docx.word_count` 规则同口径（不含表格里的字、不含目录条目）。</span>
           </li>
           <li>
             <span class="symbol-kind">function</span>
@@ -2174,11 +2238,6 @@
             <span class="symbol-kind">function</span>
             <span class="symbol-name">_effective_outer</span>
             <span class="symbol-doc">外框线型：表格外框 + 首行/末行单元格显式覆盖。</span>
-          </li>
-          <li>
-            <span class="symbol-kind">function</span>
-            <span class="symbol-name">_norm_label</span>
-            <span class="symbol-doc"></span>
           </li>
         </ul>
       </details>
@@ -2735,100 +2794,102 @@
 <section class="home-section">
   <details class="module-group">
     <summary>
-      <h2>全部 87 个路由</h2>
+      <h2>全部 89 个路由</h2>
       <span class="layer-desc">按路径排序，行号指向 <code>app/server.py</code></span>
     </summary>
     <div class="routes-table table-wrap">
       <table>
         <thead><tr><th>方法</th><th>路径</th><th>处理函数</th><th>行</th></tr></thead>
         <tbody>
-          <tr><td><code>GET</code></td><td><code>/</code></td><td><code>index</code></td><td>336</td></tr>
-          <tr><td><code>GET</code></td><td><code>/account/password</code></td><td><code>account_password</code></td><td>665</td></tr>
-          <tr><td><code>POST</code></td><td><code>/account/password</code></td><td><code>account_password</code></td><td>665</td></tr>
-          <tr><td><code>GET</code></td><td><code>/api/reports/&lt;int:report_id&gt;</code></td><td><code>api_report</code></td><td>2992</td></tr>
-          <tr><td><code>GET</code></td><td><code>/attachments/&lt;int:attachment_id&gt;/download</code></td><td><code>download_attachment_file</code></td><td>2327</td></tr>
-          <tr><td><code>GET</code></td><td><code>/bank/assets/&lt;int:asset_id&gt;</code></td><td><code>bank_asset_file</code></td><td>1115</td></tr>
-          <tr><td><code>GET</code></td><td><code>/help/rules</code></td><td><code>rules_help</code></td><td>3026</td></tr>
-          <tr><td><code>GET</code></td><td><code>/login</code></td><td><code>login</code></td><td>343</td></tr>
-          <tr><td><code>POST</code></td><td><code>/login</code></td><td><code>login</code></td><td>343</td></tr>
-          <tr><td><code>GET</code></td><td><code>/logout</code></td><td><code>logout</code></td><td>363</td></tr>
-          <tr><td><code>GET</code></td><td><code>/reports/&lt;int:report_id&gt;/preview</code></td><td><code>report_preview_pdf</code></td><td>2705</td></tr>
-          <tr><td><code>POST</code></td><td><code>/reports/&lt;int:report_id&gt;/preview</code></td><td><code>request_report_preview</code></td><td>2745</td></tr>
-          <tr><td><code>GET</code></td><td><code>/reports/&lt;int:report_id&gt;/preview/image</code></td><td><code>report_preview_image</code></td><td>2731</td></tr>
-          <tr><td><code>GET</code></td><td><code>/student</code></td><td><code>student_home</code></td><td>2854</td></tr>
-          <tr><td><code>GET</code></td><td><code>/student/assignments/&lt;int:assignment_id&gt;</code></td><td><code>student_assignment</code></td><td>2884</td></tr>
-          <tr><td><code>GET</code></td><td><code>/student/assignments/&lt;int:assignment_id&gt;/files.zip</code></td><td><code>download_student_assignment_zip</code></td><td>2929</td></tr>
-          <tr><td><code>GET</code></td><td><code>/student/downloads/&lt;subject&gt;.zip</code></td><td><code>download_student_zip</code></td><td>2499</td></tr>
-          <tr><td><code>GET</code></td><td><code>/student/reports/&lt;int:report_id&gt;</code></td><td><code>student_report</code></td><td>2986</td></tr>
-          <tr><td><code>POST</code></td><td><code>/student/submissions</code></td><td><code>student_submit</code></td><td>2942</td></tr>
-          <tr><td><code>GET</code></td><td><code>/submissions/&lt;int:submission_id&gt;/download</code></td><td><code>download_submission</code></td><td>2521</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher</code></td><td><code>teacher_home</code></td><td>399</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments</code></td><td><code>teacher_assignments</code></td><td>692</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments</code></td><td><code>create_assignment</code></td><td>758</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;</code></td><td><code>assignment_detail</code></td><td>1649</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/attachment/&lt;kind&gt;</code></td><td><code>download_attachment</code></td><td>2311</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/bank-upgrade</code></td><td><code>apply_bank_version</code></td><td>2138</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/delete</code></td><td><code>delete_assignment_confirm</code></td><td>1849</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/delete</code></td><td><code>delete_assignment</code></td><td>1865</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/download/&lt;kind&gt;.zip</code></td><td><code>download_assignment_zip</code></td><td>2428</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/export.csv</code></td><td><code>export_csv</code></td><td>2678</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/export.xlsx</code></td><td><code>export_xlsx</code></td><td>2689</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/extract-problem</code></td><td><code>extract_problem_text</code></td><td>1999</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/grade</code></td><td><code>grade_assignment</code></td><td>2537</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/import-samples</code></td><td><code>import_samples</code></td><td>2652</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/reassign</code></td><td><code>reassign_assignment</code></td><td>1787</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/reassign</code></td><td><code>reassign_assignment_submit</code></td><td>1799</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric</code></td><td><code>save_rubric</code></td><td>2039</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/from-diff</code></td><td><code>rubric_from_diff</code></td><td>2263</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/from-reference</code></td><td><code>rubric_from_reference</code></td><td>2187</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/suggest</code></td><td><code>suggest_rubric</code></td><td>2178</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates</code></td><td><code>rubric_template_list</code></td><td>2078</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates</code></td><td><code>rubric_template_save</code></td><td>2103</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates/apply</code></td><td><code>rubric_template_apply</code></td><td>2089</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload</code></td><td><code>teacher_upload</code></td><td>2588</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload-conflicts</code></td><td><code>teacher_upload_conflicts</code></td><td>2553</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload/&lt;kind&gt;</code></td><td><code>upload_assignment_files</code></td><td>1885</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/assignments/inspect-problem</code></td><td><code>inspect_problem_document</code></td><td>1634</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/attachments/&lt;int:attachment_id&gt;/delete</code></td><td><code>delete_assignment_attachment</code></td><td>1943</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank</code></td><td><code>teacher_bank</code></td><td>853</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;</code></td><td><code>teacher_bank_detail</code></td><td>881</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assets</code></td><td><code>teacher_bank_asset_upload</code></td><td>1079</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assets/&lt;int:asset_id&gt;/delete</code></td><td><code>teacher_bank_asset_delete</code></td><td>1102</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assign</code></td><td><code>teacher_bank_assign</code></td><td>1331</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/cases</code></td><td><code>teacher_bank_cases</code></td><td>948</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/cases</code></td><td><code>teacher_bank_cases</code></td><td>948</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/download.zip</code></td><td><code>teacher_bank_package</code></td><td>933</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/edit</code></td><td><code>teacher_bank_edit</code></td><td>1236</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/edit</code></td><td><code>teacher_bank_edit</code></td><td>1236</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/export.json</code></td><td><code>teacher_bank_export</code></td><td>1257</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/extract-material</code></td><td><code>teacher_bank_extract_material</code></td><td>1047</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/delete</code></td><td><code>teacher_bank_reference_delete</code></td><td>1032</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/file</code></td><td><code>teacher_bank_reference_file</code></td><td>1007</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/primary</code></td><td><code>teacher_bank_reference_primary</code></td><td>1021</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/upload</code></td><td><code>teacher_bank_reference_upload</code></td><td>988</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/status</code></td><td><code>teacher_bank_status</code></td><td>1308</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/task.docx</code></td><td><code>teacher_bank_task_docx</code></td><td>912</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/export/all.json</code></td><td><code>teacher_bank_export_all</code></td><td>1270</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/import</code></td><td><code>teacher_bank_import</code></td><td>1283</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/bank/new</code></td><td><code>teacher_bank_new</code></td><td>1218</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/bank/new</code></td><td><code>teacher_bank_new</code></td><td>1218</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/classes</code></td><td><code>teacher_class_create</code></td><td>417</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;</code></td><td><code>teacher_class_detail</code></td><td>482</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/delete</code></td><td><code>teacher_class_delete_confirm</code></td><td>437</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/delete</code></td><td><code>teacher_class_delete</code></td><td>446</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students</code></td><td><code>teacher_class_add_student</code></td><td>523</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/&lt;int:user_id&gt;/delete</code></td><td><code>teacher_student_delete</code></td><td>634</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/&lt;int:user_id&gt;/password</code></td><td><code>teacher_student_password</code></td><td>605</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/import</code></td><td><code>teacher_class_import_students</code></td><td>558</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/downloads/&lt;kind&gt;.zip</code></td><td><code>download_batch_zip</code></td><td>2454</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/reports/&lt;int:report_id&gt;</code></td><td><code>teacher_report</code></td><td>2700</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/reports/&lt;int:report_id&gt;/review</code></td><td><code>review_report</code></td><td>2758</td></tr>
-          <tr><td><code>GET</code></td><td><code>/teacher/reviews</code></td><td><code>review_queue</code></td><td>2780</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/reviews/return</code></td><td><code>review_return_batch</code></td><td>2809</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/rubric-templates/&lt;int:template_id&gt;/delete</code></td><td><code>rubric_template_delete</code></td><td>2129</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/students/&lt;int:user_id&gt;/class</code></td><td><code>teacher_student_assign_class</code></td><td>506</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/submissions/&lt;int:submission_id&gt;/delete</code></td><td><code>delete_submission</code></td><td>1955</td></tr>
-          <tr><td><code>POST</code></td><td><code>/teacher/submissions/&lt;int:submission_id&gt;/return</code></td><td><code>return_submission</code></td><td>1983</td></tr>
+          <tr><td><code>GET</code></td><td><code>/</code></td><td><code>index</code></td><td>339</td></tr>
+          <tr><td><code>GET</code></td><td><code>/account/password</code></td><td><code>account_password</code></td><td>668</td></tr>
+          <tr><td><code>POST</code></td><td><code>/account/password</code></td><td><code>account_password</code></td><td>668</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/reports/&lt;int:report_id&gt;</code></td><td><code>api_report</code></td><td>3204</td></tr>
+          <tr><td><code>GET</code></td><td><code>/attachments/&lt;int:attachment_id&gt;/download</code></td><td><code>download_attachment_file</code></td><td>2531</td></tr>
+          <tr><td><code>GET</code></td><td><code>/bank/assets/&lt;int:asset_id&gt;</code></td><td><code>bank_asset_file</code></td><td>1120</td></tr>
+          <tr><td><code>GET</code></td><td><code>/help/rules</code></td><td><code>rules_help</code></td><td>3238</td></tr>
+          <tr><td><code>GET</code></td><td><code>/login</code></td><td><code>login</code></td><td>346</td></tr>
+          <tr><td><code>POST</code></td><td><code>/login</code></td><td><code>login</code></td><td>346</td></tr>
+          <tr><td><code>GET</code></td><td><code>/logout</code></td><td><code>logout</code></td><td>366</td></tr>
+          <tr><td><code>GET</code></td><td><code>/reports/&lt;int:report_id&gt;/preview</code></td><td><code>report_preview_pdf</code></td><td>2912</td></tr>
+          <tr><td><code>POST</code></td><td><code>/reports/&lt;int:report_id&gt;/preview</code></td><td><code>request_report_preview</code></td><td>2952</td></tr>
+          <tr><td><code>GET</code></td><td><code>/reports/&lt;int:report_id&gt;/preview/image</code></td><td><code>report_preview_image</code></td><td>2938</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student</code></td><td><code>student_home</code></td><td>3061</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/assignments/&lt;int:assignment_id&gt;</code></td><td><code>student_assignment</code></td><td>3091</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/assignments/&lt;int:assignment_id&gt;/files.zip</code></td><td><code>download_student_assignment_zip</code></td><td>3141</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/downloads/&lt;subject&gt;.zip</code></td><td><code>download_student_zip</code></td><td>2706</td></tr>
+          <tr><td><code>GET</code></td><td><code>/student/reports/&lt;int:report_id&gt;</code></td><td><code>student_report</code></td><td>3198</td></tr>
+          <tr><td><code>POST</code></td><td><code>/student/submissions</code></td><td><code>student_submit</code></td><td>3154</td></tr>
+          <tr><td><code>GET</code></td><td><code>/submissions/&lt;int:submission_id&gt;/download</code></td><td><code>download_submission</code></td><td>2728</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher</code></td><td><code>teacher_home</code></td><td>402</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments</code></td><td><code>teacher_assignments</code></td><td>695</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments</code></td><td><code>create_assignment</code></td><td>761</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;</code></td><td><code>assignment_detail</code></td><td>1850</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/attachment/&lt;kind&gt;</code></td><td><code>download_attachment</code></td><td>2515</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/bank-upgrade</code></td><td><code>apply_bank_version</code></td><td>2342</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/delete</code></td><td><code>delete_assignment_confirm</code></td><td>2050</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/delete</code></td><td><code>delete_assignment</code></td><td>2066</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/download/&lt;kind&gt;.zip</code></td><td><code>download_assignment_zip</code></td><td>2635</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/export.csv</code></td><td><code>export_csv</code></td><td>2885</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/export.xlsx</code></td><td><code>export_xlsx</code></td><td>2896</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/extract-problem</code></td><td><code>extract_problem_text</code></td><td>2203</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/grade</code></td><td><code>grade_assignment</code></td><td>2744</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/import-samples</code></td><td><code>import_samples</code></td><td>2859</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/reassign</code></td><td><code>reassign_assignment</code></td><td>1988</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/reassign</code></td><td><code>reassign_assignment_submit</code></td><td>2000</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric</code></td><td><code>save_rubric</code></td><td>2243</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/from-diff</code></td><td><code>rubric_from_diff</code></td><td>2467</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/from-reference</code></td><td><code>rubric_from_reference</code></td><td>2391</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/suggest</code></td><td><code>suggest_rubric</code></td><td>2382</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates</code></td><td><code>rubric_template_list</code></td><td>2282</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates</code></td><td><code>rubric_template_save</code></td><td>2307</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/rubric/templates/apply</code></td><td><code>rubric_template_apply</code></td><td>2293</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload</code></td><td><code>teacher_upload</code></td><td>2795</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload-conflicts</code></td><td><code>teacher_upload_conflicts</code></td><td>2760</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/&lt;int:assignment_id&gt;/upload/&lt;kind&gt;</code></td><td><code>upload_assignment_files</code></td><td>2086</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/assignments/inspect-problem</code></td><td><code>inspect_problem_document</code></td><td>1835</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/attachments/&lt;int:attachment_id&gt;/delete</code></td><td><code>delete_assignment_attachment</code></td><td>2147</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank</code></td><td><code>teacher_bank</code></td><td>859</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;</code></td><td><code>teacher_bank_detail</code></td><td>885</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assets</code></td><td><code>teacher_bank_asset_upload</code></td><td>1084</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assets/&lt;int:asset_id&gt;/delete</code></td><td><code>teacher_bank_asset_delete</code></td><td>1107</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/assign</code></td><td><code>teacher_bank_assign</code></td><td>1491</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/cases</code></td><td><code>teacher_bank_cases</code></td><td>953</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/cases</code></td><td><code>teacher_bank_cases</code></td><td>953</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/download.zip</code></td><td><code>teacher_bank_package</code></td><td>938</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/edit</code></td><td><code>teacher_bank_edit</code></td><td>1263</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/edit</code></td><td><code>teacher_bank_edit</code></td><td>1263</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/export.json</code></td><td><code>teacher_bank_export</code></td><td>1417</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/extract-material</code></td><td><code>teacher_bank_extract_material</code></td><td>1052</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/delete</code></td><td><code>teacher_bank_reference_delete</code></td><td>1037</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/file</code></td><td><code>teacher_bank_reference_file</code></td><td>1012</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/&lt;int:ref_id&gt;/primary</code></td><td><code>teacher_bank_reference_primary</code></td><td>1026</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/references/upload</code></td><td><code>teacher_bank_reference_upload</code></td><td>993</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/&lt;code&gt;/status</code></td><td><code>teacher_bank_status</code></td><td>1468</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/&lt;code&gt;/task.docx</code></td><td><code>teacher_bank_task_docx</code></td><td>917</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/export/all.json</code></td><td><code>teacher_bank_export_all</code></td><td>1430</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/import</code></td><td><code>teacher_bank_import</code></td><td>1443</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/bank/new</code></td><td><code>teacher_bank_new</code></td><td>1236</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/new</code></td><td><code>teacher_bank_new</code></td><td>1236</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/reverse</code></td><td><code>teacher_bank_reverse</code></td><td>1334</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/bank/reverse/build</code></td><td><code>teacher_bank_reverse_build</code></td><td>1381</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes</code></td><td><code>teacher_class_create</code></td><td>420</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;</code></td><td><code>teacher_class_detail</code></td><td>485</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/delete</code></td><td><code>teacher_class_delete_confirm</code></td><td>440</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/delete</code></td><td><code>teacher_class_delete</code></td><td>449</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students</code></td><td><code>teacher_class_add_student</code></td><td>526</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/&lt;int:user_id&gt;/delete</code></td><td><code>teacher_student_delete</code></td><td>637</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/&lt;int:user_id&gt;/password</code></td><td><code>teacher_student_password</code></td><td>608</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/classes/&lt;int:class_id&gt;/students/import</code></td><td><code>teacher_class_import_students</code></td><td>561</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/downloads/&lt;kind&gt;.zip</code></td><td><code>download_batch_zip</code></td><td>2661</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/reports/&lt;int:report_id&gt;</code></td><td><code>teacher_report</code></td><td>2907</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/reports/&lt;int:report_id&gt;/review</code></td><td><code>review_report</code></td><td>2965</td></tr>
+          <tr><td><code>GET</code></td><td><code>/teacher/reviews</code></td><td><code>review_queue</code></td><td>2987</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/reviews/return</code></td><td><code>review_return_batch</code></td><td>3016</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/rubric-templates/&lt;int:template_id&gt;/delete</code></td><td><code>rubric_template_delete</code></td><td>2333</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/students/&lt;int:user_id&gt;/class</code></td><td><code>teacher_student_assign_class</code></td><td>509</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/submissions/&lt;int:submission_id&gt;/delete</code></td><td><code>delete_submission</code></td><td>2159</td></tr>
+          <tr><td><code>POST</code></td><td><code>/teacher/submissions/&lt;int:submission_id&gt;/return</code></td><td><code>return_submission</code></td><td>2187</td></tr>
         </tbody>
       </table>
     </div>
